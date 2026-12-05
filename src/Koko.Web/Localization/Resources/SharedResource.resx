@@ -149,4 +149,28 @@
   <data name="Vets_WeeklySchedule" xml:space="preserve"><value>Haftalık Müsaitlik Saatleri</value></data>
   <data name="Common_BackToList" xml:space="preserve"><value>Listeye Dön</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Kapat</value></data>
+  <data name="Contact_InfoTitle" xml:space="preserve"><value>İletişim Bilgilerimiz</value></data>
+  <data name="Contact_InfoSubtitle" xml:space="preserve"><value>Sorularınız, önerileriniz veya bilgi talepleriniz için bize ulaşabilirsiniz.</value></data>
+  <data name="Contact_FormTitle" xml:space="preserve"><value>Bize Mesaj Gönderin</value></data>
+  <data name="Contact_SendButton" xml:space="preserve"><value>Mesajı Gönder</value></data>
+  <data name="Contact_SuccessMessage" xml:space="preserve"><value>Mesajınız başarıyla iletildi. En kısa sürede size dönüş yapacağız.</value></data>
+  <data name="IletisimHata_GecersizVeri" xml:space="preserve"><value>Lütfen form alanlarını eksiksiz ve geçerli biçimde doldurunuz.</value></data>
+  <data name="Field_Sifre" xml:space="preserve"><value>Şifre</value></data>
+  <data name="Field_SifreTekrar" xml:space="preserve"><value>Şifre Tekrar</value></data>
+  <data name="Field_BeniHatirla" xml:space="preserve"><value>Beni hatırla</value></data>
+  <data name="Validation_PasswordLength" xml:space="preserve"><value>{0} en az {2}, en fazla {1} karakter olmalıdır.</value></data>
+  <data name="Validation_PasswordMismatch" xml:space="preserve"><value>Şifre ve şifre tekrarı eşleşmiyor.</value></data>
+  <data name="Auth_LoginSubtitle" xml:space="preserve"><value>Randevularınızı ve evcil dostlarınızı yönetmek için giriş yapın.</value></data>
+  <data name="Auth_NoAccountPrompt" xml:space="preserve"><value>Hesabınız yok mu?</value></data>
+  <data name="Auth_HaveAccountPrompt" xml:space="preserve"><value>Zaten hesabınız var mı?</value></data>
+  <data name="Auth_RegisterSubtitle" xml:space="preserve"><value>Yeni üye hesabı oluşturarak hemen online randevu alabilirsiniz.</value></data>
+  <data name="Auth_InvalidLogin" xml:space="preserve"><value>E-posta veya şifre hatalı.</value></data>
+  <data name="Auth_EmailAlreadyUsed" xml:space="preserve"><value>Bu e-posta adresi zaten kayıtlı.</value></data>
+  <data name="Auth_RegistrationFailed" xml:space="preserve"><value>Kayıt işlemi tamamlanamadı.</value></data>
+  <data name="Auth_LogoutConfirm" xml:space="preserve"><value>Oturumunuzu kapatmak istediğinize emin misiniz?</value></data>
+  <data name="Auth_AccessDeniedTitle" xml:space="preserve"><value>Erişim Engellendi</value></data>
+  <data name="Auth_AccessDeniedMessage" xml:space="preserve"><value>Bu sayfayı görüntülemek için yetkiniz bulunmamaktadır.</value></data>
+  <data name="Profile_Title" xml:space="preserve"><value>Profil Bilgilerim</value></data>
+  <data name="Profile_SaveButton" xml:space="preserve"><value>Değişiklikleri Kaydet</value></data>
+  <data name="Profile_SavedSuccess" xml:space="preserve"><value>Profil bilgileriniz güncellendi.</value></data>
 </root>

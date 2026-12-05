@@ -1,0 +1,13 @@
+@page
+@model Koko.Web.Areas.Identity.Pages.Account.LogoutModel
+@{
+    ViewData["Title"] = L["Nav_Logout"].Value;
+}
+
+<div class="card koko-card shadow-sm p-4 p-md-5 mx-auto text-center" style="max-width: 440px;">
+    <h2 class="h4 koko-section-title mb-3">@L["Nav_Logout"]</h2>
+    <p class="text-muted mb-4">@L["Auth_LogoutConfirm"]</p>
+    <form method="post" asp-route-returnUrl="/">
+        <button type="submit" class="btn btn-primary px-4 rounded-pill">@L["Nav_Logout"]</button>
+    </form>
+</div>

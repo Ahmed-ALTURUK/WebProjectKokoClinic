@@ -1,0 +1,86 @@
+@model IletisimFormViewModel
+@{
+    ViewData["Title"] = L["Nav_Contact"].Value;
+    var klinik = ViewBag.Klinik as LayoutBilgiViewModel ?? new LayoutBilgiViewModel();
+}
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card koko-card p-4 h-100">
+            <h2 class="h4 koko-section-title mb-3">@L["Contact_InfoTitle"]</h2>
+            <p class="text-muted">@L["Contact_InfoSubtitle"]</p>
+            <hr />
+            <ul class="list-unstyled mb-0">
+                <li class="mb-3">
+                    <div class="fw-bold small text-uppercase text-muted">@L["Field_Adres"]</div>
+                    <div>@klinik.Adres</div>
+                </li>
+                <li class="mb-3">
+                    <div class="fw-bold small text-uppercase text-muted">@L["Field_Telefon"]</div>
+                    <a href="tel:@klinik.Telefon.Replace(" ", "")" class="text-decoration-none fw-semibold">@klinik.Telefon</a>
+                </li>
+                <li class="mb-3">
+                    <div class="fw-bold small text-uppercase text-muted">@L["Field_AcilTelefon"]</div>
+                    <span class="badge rounded-pill" style="background-color: var(--koko-red);">@klinik.AcilTelefon</span>
+                </li>
+                <li>
+                    <div class="fw-bold small text-uppercase text-muted">@L["Field_Eposta"]</div>
+                    <a href="mailto:@klinik.Eposta" class="text-decoration-none">@klinik.Eposta</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card koko-card p-4">
+            <h2 class="h4 koko-section-title mb-3">@L["Contact_FormTitle"]</h2>
+
+            @if (TempData["IletisimBasarili"] is true)
+            {
+                <div class="alert alert-success" role="alert">
+                    @L["Contact_SuccessMessage"]
+                </div>
+            }
+
+            <form asp-action="Index" method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="AdSoyad" class="form-label fw-semibold"></label>
+                        <input asp-for="AdSoyad" class="form-control" />
+                        <span asp-validation-for="AdSoyad" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Eposta" class="form-label fw-semibold"></label>
+                        <input asp-for="Eposta" type="email" class="form-control" />
+                        <span asp-validation-for="Eposta" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Konu" class="form-label fw-semibold"></label>
+                        <input asp-for="Konu" class="form-control" />
+                        <span asp-validation-for="Konu" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Mesaj" class="form-label fw-semibold"></label>
+                        <textarea asp-for="Mesaj" rows="5" class="form-control"></textarea>
+                        <span asp-validation-for="Mesaj" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit" class="btn koko-btn-green px-4 py-2 rounded-pill">
+                            @L["Contact_SendButton"]
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,5 @@
+@{
+    // Override Identity UI RCL's Manage/_ViewStart.cshtml so Manage/Index uses our main KOKO layout directly
+    // without rendering links to unused Identity features (TwoFactor, PersonalData, etc.).
+    Layout = "/Views/Shared/_Layout.cshtml";
+}

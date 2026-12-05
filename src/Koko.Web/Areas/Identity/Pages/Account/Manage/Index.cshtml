@@ -1,0 +1,41 @@
+@page
+@model Koko.Web.Areas.Identity.Pages.Account.Manage.IndexModel
+@{
+    ViewData["Title"] = L["Profile_Title"].Value;
+}
+
+<div class="card koko-card shadow-sm p-4 p-md-5 mx-auto" style="max-width: 540px;">
+    <h2 class="h4 koko-section-title mb-3">@L["Profile_Title"]</h2>
+
+    @if (TempData["ProfilGuncellendi"] is true)
+    {
+        <div class="alert alert-success" role="alert">@L["Profile_SavedSuccess"]</div>
+    }
+
+    <form method="post" novalidate>
+        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">@L["Field_Eposta"]</label>
+            <input type="email" value="@Model.Eposta" class="form-control" disabled />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Input.AdSoyad" class="form-label fw-semibold"></label>
+            <input asp-for="Input.AdSoyad" class="form-control" />
+            <span asp-validation-for="Input.AdSoyad" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Input.Telefon" class="form-label fw-semibold"></label>
+            <input asp-for="Input.Telefon" class="form-control" />
+            <span asp-validation-for="Input.Telefon" class="text-danger small"></span>
+        </div>
+
+        <button type="submit" class="btn koko-btn-green px-4 py-2 rounded-pill">@L["Profile_SaveButton"]</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

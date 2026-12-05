@@ -149,4 +149,28 @@
   <data name="Vets_WeeklySchedule" xml:space="preserve"><value>Weekly Availability</value></data>
   <data name="Common_BackToList" xml:space="preserve"><value>Back to List</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Contact_InfoTitle" xml:space="preserve"><value>Contact Information</value></data>
+  <data name="Contact_InfoSubtitle" xml:space="preserve"><value>Reach out to us for any questions, suggestions, or inquiries.</value></data>
+  <data name="Contact_FormTitle" xml:space="preserve"><value>Send Us a Message</value></data>
+  <data name="Contact_SendButton" xml:space="preserve"><value>Send Message</value></data>
+  <data name="Contact_SuccessMessage" xml:space="preserve"><value>Your message has been sent successfully. We will get back to you soon.</value></data>
+  <data name="IletisimHata_GecersizVeri" xml:space="preserve"><value>Please fill out all form fields validly.</value></data>
+  <data name="Field_Sifre" xml:space="preserve"><value>Password</value></data>
+  <data name="Field_SifreTekrar" xml:space="preserve"><value>Confirm Password</value></data>
+  <data name="Field_BeniHatirla" xml:space="preserve"><value>Remember me</value></data>
+  <data name="Validation_PasswordLength" xml:space="preserve"><value>{0} must be between {2} and {1} characters.</value></data>
+  <data name="Validation_PasswordMismatch" xml:space="preserve"><value>Password and confirmation password do not match.</value></data>
+  <data name="Auth_LoginSubtitle" xml:space="preserve"><value>Sign in to manage your pets and appointments.</value></data>
+  <data name="Auth_NoAccountPrompt" xml:space="preserve"><value>Don&apos;t have an account?</value></data>
+  <data name="Auth_HaveAccountPrompt" xml:space="preserve"><value>Already have an account?</value></data>
+  <data name="Auth_RegisterSubtitle" xml:space="preserve"><value>Create a member account to book appointments online.</value></data>
+  <data name="Auth_InvalidLogin" xml:space="preserve"><value>Invalid email or password.</value></data>
+  <data name="Auth_EmailAlreadyUsed" xml:space="preserve"><value>This email address is already registered.</value></data>
+  <data name="Auth_RegistrationFailed" xml:space="preserve"><value>Registration could not be completed.</value></data>
+  <data name="Auth_LogoutConfirm" xml:space="preserve"><value>Are you sure you want to sign out?</value></data>
+  <data name="Auth_AccessDeniedTitle" xml:space="preserve"><value>Access Denied</value></data>
+  <data name="Auth_AccessDeniedMessage" xml:space="preserve"><value>You do not have permission to view this page.</value></data>
+  <data name="Profile_Title" xml:space="preserve"><value>My Profile</value></data>
+  <data name="Profile_SaveButton" xml:space="preserve"><value>Save Changes</value></data>
+  <data name="Profile_SavedSuccess" xml:space="preserve"><value>Your profile has been updated.</value></data>
 </root>

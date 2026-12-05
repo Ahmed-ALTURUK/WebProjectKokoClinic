@@ -1,9 +1,9 @@
 # KOKO — Progress
 
 ## Current status
-- Current day: Day 3 — Design & public pages (In progress: steps 1-3 of 6 done)
+- Current day: Day 3 — Design & public pages (In progress: steps 1-5 of 6 done)
 - Last updated: 2026-12-06 by Antigravity
-- Build: OK (0 warnings) · Tests: 16/16 · Last migration: DomainModel
+- Build: OK (0 warnings) · Tests: 18/18 · Last migration: DomainModel
 
 ## Day checklist
 - [x] Day 1 — Foundation
@@ -79,11 +79,13 @@
   - Added `ViewModels/LayoutBilgiViewModel.cs`, `Services/IKlinikOkumaService.cs`, and `Services/KlinikOkumaService.cs` (`GetLayoutBilgiAsync` using `AsNoTracking()`), registered in `Program.cs`, and synced 15 new header/footer keys in `SharedResource(.en/.ar).resx` (93 keys total).
   - Step 2: Implemented all 8 Home page sections in exact order in `Views/Home/Index.cshtml` + `ViewModels/HomeViewModel.cs` + `KlinikOkumaService.GetHomeAsync()` (`AsNoTracking` + projections): 3-slide hero carousel (`@section Hero`), quick appointment widget (`service` + `date` -> `Randevu/Al`), "Neden KOKO?", services grid from DB, vets grid from DB, published testimonials (`YayindaMi`), latest 3 blog posts, and CTA banner. Added `[Authorize] RandevuController.Al(hizmetId, tarih)` + `Views/Randevu/Al.cshtml` (enforces login now; full slot booking on Day 6), removed unused `Privacy` action/view, and synced 38 new keys across `SharedResource(.en/.ar).resx` (131 keys total).
   - Step 3: Added `ViewModels/PublicPagesViewModels.cs`, expanded `IKlinikOkumaService` / `KlinikOkumaService` (all queries async + `AsNoTracking()` + `Select` projections), and built all 6 public controllers + 9 views: `Hakkimizda` (clinic info + 7-day working hours table ordered Mon–Sun), `Hizmetler` (`Index` with search `q` + `Detay` showing vets offering that service), `Veterinerler` (`Index` + `Detay` showing specialties, services, weekly availability), `Galeri` (`Index` grid + Bootstrap 5 Modal Lightbox), `Blog` (`Index` + `Detay`), and `Sss` (`Index` Bootstrap 5 Accordion). Synced 12 new keys across `SharedResource(.en/.ar).resx` (143 keys total).
-- Not done: steps 4–6 (Contact form; Identity pages + `Roles.Uye` on Register; role-based navbar).
-- Verification: build OK (0 warnings), tests 16/16, no model changes; verified all 10 public routes return 200 and unknown id returns 404.
+  - Step 4: Added `Models/Result.cs` (`Result` and `Result<T>` carrying `Enum? Hata`), `Models/Enums/IletisimHata.cs`, `ViewModels/IletisimFormViewModel.cs`, `Services/IIletisimService.cs` + `Services/IletisimService.cs`, `Controllers/IletisimController.cs` (`[ValidateAntiForgeryToken]`, PRG + `TempData["IletisimBasarili"]`), `Views/Iletisim/Index.cshtml` (client unobtrusive validation + localized success alert), and `tests/Koko.Tests/IletisimServiceTests.cs` (2 tests). Synced 6 new keys across `SharedResource(.en/.ar).resx` (149 keys total).
+  - Step 5: Created ONLY the 5 required Identity Razor Pages under `Areas/Identity/Pages/`: `Account/Login`, `Account/Register` (adds required `AdSoyad` + `Telefon` and assigns `Roles.Uye` automatically), `Account/Logout`, `Account/AccessDenied`, and `Account/Manage/Index` (edit `AdSoyad` and `Telefon`). Added `Areas/Identity/Pages/_ViewStart.cshtml`, `_ViewImports.cshtml`, and `Account/Manage/_ViewStart.cshtml` (overrides RCL `Manage/_Layout` so unused Identity links like TwoFactor/PersonalData/ForgotPassword are completely absent), restyled all 5 pages with KOKO cards, added `.validation-summary-valid { display: none; }` in `site.css`, and synced 18 new keys across `SharedResource(.en/.ar).resx` (167 keys total). Also resolves the Day 1 deferred item (`Register` assigns role `Uye`).
+- Not done: step 6 (role-based navbar + end-of-day verification).
+- Verification: build OK (0 warnings), tests 18/18, no model changes; verified live self-registration assigns `Uye` in DB, Login/Logout/AccessDenied/Manage render in KOKO layout with zero links to unused Identity features.
 - Decisions: `_Layout.cshtml` injects `IKlinikOkumaService` to load clinic contact info and active footer service links asynchronously with `AsNoTracking()` instead of querying `AppDbContext` in views.
 - How to test: `dotnet run --project src/Koko.Web` and switch TR | EN | AR in the top bar.
-- Suggested commit message(s): `KOKO tema tasarımı, _Layout, SVG ikonlar ve altbilgi eklendi` · `Ana sayfa bölümleri ve hızlı randevu aracı eklendi` · `Hakkımızda, Hizmetler, Hekimler, Galeri, Blog ve SSS sayfaları eklendi`
+- Suggested commit message(s): `KOKO tema tasarımı, _Layout, SVG ikonlar ve altbilgi eklendi` · `Ana sayfa bölümleri ve hızlı randevu aracı eklendi` · `Hakkımızda, Hizmetler, Hekimler, Galeri, Blog ve SSS sayfaları eklendi` · `İletişim sayfası, servis ve doğrulama eklendi` · `Identity sayfaları (Login, Register, Logout, AccessDenied, Profil) ve Uye rol ataması eklendi`
 
 ## Key locations
 - Business rules: Domain entities in `src/Koko.Web/Models/Entities/`, enums in `Models/Enums/`, EF configurations in `Data/Configurations/`, ER diagram in `docs/ER.md`
@@ -98,6 +100,5 @@
 - (Resolved 2026-12-06: Node.js installed; LocalDB works via full path; Day 1 committed as `31d7f96`.)
 
 ## Next steps
-1. Day 3 step 4: `Iletisim` page & service (`form -> IletisimMesaji`, client + server validation, success message, `[ValidateAntiForgeryToken]`).
-2. Then steps 5–6 of Day 3 (scaffold/restyle Identity pages + `Roles.Uye` on Register; role-based navbar).
+1. Day 3 step 6: role-based navbar (`Uye` -> Hayvanlarım, Randevularım; `Veteriner` -> Hekim Paneli; `Admin` -> Yönetim Paneli; plus login/logout) + final Day 3 verification and summary.
 3. Later: localize built-in model-binding error messages (e.g. "value is invalid") — not covered yet.

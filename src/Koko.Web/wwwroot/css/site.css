@@ -397,3 +397,7 @@ a {
   color: #ffffff;
   border-radius: 1.5rem;
 }
+
+.validation-summary-valid {
+  display: none;
+}

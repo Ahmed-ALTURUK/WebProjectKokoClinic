@@ -29,8 +29,9 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<AppDbContext>();
 
-// Public read service
+// Public read & contact services
 builder.Services.AddScoped<IKlinikOkumaService, KlinikOkumaService>();
+builder.Services.AddScoped<IIletisimService, IletisimService>();
 
 // Localization: texts come from Localization/Resources/SharedResource*.resx
 builder.Services.AddLocalization(options => options.ResourcesPath = "Localization/Resources");

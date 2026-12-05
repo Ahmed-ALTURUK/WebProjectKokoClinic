@@ -1,0 +1,47 @@
+@page
+@model Koko.Web.Areas.Identity.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = L["Nav_Login"].Value;
+}
+
+<div class="card koko-card shadow-sm p-4 p-md-5 mx-auto" style="max-width: 480px;">
+    <div class="text-center mb-4">
+        <img src="~/img/logo.svg" alt="@L["App_Name"]" height="48" class="mb-2" />
+        <h2 class="h4 koko-section-title mb-1">@L["Nav_Login"]</h2>
+        <p class="text-muted small mb-0">@L["Auth_LoginSubtitle"]</p>
+    </div>
+
+    <form method="post" asp-route-returnUrl="@Model.ReturnUrl" novalidate>
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+
+        <div class="mb-3">
+            <label asp-for="Input.Eposta" class="form-label fw-semibold"></label>
+            <input asp-for="Input.Eposta" type="email" autocomplete="username" class="form-control" />
+            <span asp-validation-for="Input.Eposta" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Input.Sifre" class="form-label fw-semibold"></label>
+            <input asp-for="Input.Sifre" autocomplete="current-password" class="form-control" />
+            <span asp-validation-for="Input.Sifre" class="text-danger small"></span>
+        </div>
+
+        <div class="form-check mb-4">
+            <input asp-for="Input.BeniHatirla" class="form-check-input" />
+            <label asp-for="Input.BeniHatirla" class="form-check-label"></label>
+        </div>
+
+        <div class="d-grid mb-3">
+            <button type="submit" class="btn btn-primary py-2 rounded-pill">@L["Nav_Login"]</button>
+        </div>
+
+        <div class="text-center small text-muted">
+            @L["Auth_NoAccountPrompt"]
+            <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl" class="fw-bold text-decoration-none">@L["Nav_Register"]</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
