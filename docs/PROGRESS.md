@@ -1,13 +1,13 @@
 # KOKO — Progress
 
 ## Current status
-- Current day: Day 2 — Data model & seed (In progress: steps 1-3 of 5 done)
+- Current day: Day 2 — Data model & seed (Done) — next: Day 3
 - Last updated: 2026-12-06 by Antigravity
-- Build: OK (0 warnings) · Tests: 15/15 · Last migration: DomainModel
+- Build: OK (0 warnings) · Tests: 16/16 · Last migration: DomainModel
 
 ## Day checklist
 - [x] Day 1 — Foundation
-- [ ] Day 2 — Data model & seed
+- [x] Day 2 — Data model & seed
 - [ ] Day 3 — Design & public pages
 - [ ] Day 4 — Admin panel
 - [ ] Day 5 — Pets, vaccines, ownership
@@ -56,21 +56,24 @@
 - How to test: `dotnet build Koko.sln` then `dotnet test Koko.sln`.
 - Suggested commit message(s): single end-of-day commit (student's choice): `Proje iskeleti, Identity, roller ve çoklu dil altyapısı`
 
-### Day 2 — Data model & seed — 2026-12-06 (in progress)
+### Day 2 — Data model & seed — 2026-12-06 (Done)
 - Done:
   - Step 1: Created all domain enums in `Models/Enums/` (`EvcilHayvanTuru`, `RandevuDurumu`) and all 16 domain entities in `Models/Entities/` (`KisiselErisimAnahtari`, `KlinikBilgi`, `KlinikCalismaSaati`, `Hizmet`, `UzmanlikAlani`, `Veteriner`, `VeterinerMusaitlik`, `EvcilHayvan`, `AsiKaydi`, `Randevu`, `MuayeneNotu`, `BlogYazisi`, `Sss`, `MusteriYorumu`, `GaleriFoto`, `IletisimMesaji`) with DataAnnotations using resource keys (`Validation_Required`, `Validation_MaxLength`, `Validation_Range`, `Validation_Email`, `Field_*`) and culture-safe `[Range]` on decimal properties (`ParseLimitsInInvariantCulture = true, ConvertValueInInvariantCulture = true`).
   - Added localized validation, enum (`EvcilHayvanTuru_*`, `RandevuDurumu_*`, `DayOfWeek_*`), and field (`Field_*`) keys across `SharedResource.resx`, `SharedResource.en.resx`, and `SharedResource.ar.resx` (78 keys in sync).
   - Added `tests/Koko.Tests/EntityValidationTests.cs` (4 tests verifying decimal & int range validation across `tr`, `en`, `ar`).
   - Step 2: Added navigation properties on `ApplicationUser`, 16 `DbSet` properties + `ApplyConfigurationsFromAssembly` in `Data/AppDbContext.cs`, and 16 Fluent API classes in `Data/Configurations/*Configuration.cs`. Configured `decimal(10,2)` (`Hizmet.Ucret`, `EvcilHayvan.Kilo`, `Randevu.Ucret`), unique indexes (`KlinikCalismaSaati.Gun`, `UzmanlikAlani.Ad`, `Veteriner.KullaniciId`, `MuayeneNotu.RandevuId`, `KisiselErisimAnahtari.TokenHash`), schedule indexes (`Randevu(VeterinerId, Baslangic)`, `Randevu(EvcilHayvanId, Baslangic)`, `VeterinerMusaitlik(VeterinerId, Gun)`), join tables `VeterinerHizmet` and `VeterinerUzmanlik`, `DeleteBehavior.Restrict` on history relations (`Randevu`, `MuayeneNotu`, `EvcilHayvan -> Sahip`, `Veteriner -> Kullanici`, `AsiKaydi -> Veteriner`), and `Cascade` only on owned child rows (`KisiselErisimAnahtari`, `VeterinerMusaitlik`, `AsiKaydi -> EvcilHayvan`, join rows). Created and applied migration `20261205215441_DomainModel` (26 tables in `KokoVet`).
   - Step 3: Extended `Data/Seed/DbSeeder.cs` (idempotent; passwords read from `Seed:VetPassword` and `Seed:MemberPassword` in `appsettings.json`, never hardcoded). Seeds `KlinikBilgi` (Serdivan/Sakarya), 7 `KlinikCalismaSaati` (Mon–Fri 09–19, Sat 10–16, Sun closed), 5 `Hizmet` (Muayene 20dk 500₺, Aşı 15dk 350₺, Kısırlaştırma 90dk 3500₺, Diş Temizliği 45dk 1500₺, Tıraş ve Bakım 60dk 800₺), 4 `UzmanlikAlani` (Küçük Hayvan, Egzotik Hayvan, Cerrahi, Dermatoloji), 3 vets (`vet1..3@koko.local`) with specialties, services, and availability windows partly differing from clinic hours, 2 members (`uye1@koko.local` -> Pamuk/Karabaş, `uye2@koko.local` -> Maviş), 3 `AsiKaydi` (including upcoming dose for Pamuk), 6 `Randevu` across `Tamamlandi` (+ `MuayeneNotu`), `Onaylandi`, `Reddedildi`, and future `Bekliyor`, plus 3 `BlogYazisi`, 5 `Sss`, 4 `MusteriYorumu`, 6 `GaleriFoto` and 15 local placeholder SVGs in `wwwroot/img/`.
-- Not done: steps 4–5 (SQLite seeder idempotency test; `docs/ER.md`).
-- Verification: build OK (0 warnings), tests 15/15, migration `DomainModel` applied; ran app twice on LocalDB -> HTTP 200 both times and exact row counts without duplicates (`1/7/5/4/3/3/3/6/1/3/5/4/6`).
+  - Step 4: Added `tests/Koko.Tests/DbSeederTests.cs` (`SeedAsync_RunTwiceOnSqliteInMemory_CreatesExpectedDataWithoutDuplicates`) — runs `DbSeeder.SeedAsync` twice on SQLite `:memory:` and asserts exact counts across all 15 tables/Identity sets plus upcoming vaccine dose for `Pamuk` and all 4 `RandevuDurumu` states.
+  - Step 5: Created `docs/ER.md` with a GitHub-renderable Mermaid `erDiagram` covering all domain & Identity tables, PK/FK/UK keys, join tables (`VeterinerHizmet`, `VeterinerUzmanlik`), and Turkish design notes.
+- Not done: nothing in Day 2.
+- Verification (end of day): clean build OK (0 warnings, 0 errors), tests 16/16, dropped `KokoVet` and ran `dotnet ef database update` from empty DB (`Initial_Identity` + `DomainModel` applied cleanly), ran app twice -> HTTP 200 both times and exact seeded row counts without duplicates.
+- Done-when check: migration applies on an empty DB ✅ · seed runs twice without duplicates ✅ · ER diagram matches the model ✅. Checklist: all tables & demo data in DB ✅ · running twice creates no duplicates ✅ · ER diagram renders on GitHub ✅.
 - Decisions: used `DateOnly` for `AsiKaydi.YapildigiTarih` and `DateOnly?` for `SonrakiDozTarihi` (matches `EvcilHayvan.DogumTarihi` and HTML `<input type="date">`); used `ParseLimitsInInvariantCulture` + `ConvertValueInInvariantCulture` on decimal `[Range]` attributes so validation works identically in `tr`, `en`, and `ar`.
 - How to test: `dotnet build Koko.sln` and `dotnet test Koko.sln`.
-- Suggested commit message(s): `Domain varlıkları, enum'lar ve doğrulama çevirileri eklendi` · `EF Core ilişkileri, yapılandırmalar ve DomainModel migration eklendi` · `Örnek veriler (DbSeeder) ve yerel görsel yer tutucular eklendi`
+- Suggested commit message(s): `Veri modeli, ilişkiler, örnek veriler ve ER diyagramı`
 
 ## Key locations
-- Business rules: —
+- Business rules: Domain entities in `src/Koko.Web/Models/Entities/`, enums in `Models/Enums/`, EF configurations in `Data/Configurations/`, ER diagram in `docs/ER.md`
 - Auth/ownership: Identity in `src/Koko.Web/Program.cs`; roles in `Models/Roles.cs`; seeding in `Data/Seed/DbSeeder.cs`
 - API: —
 - MCP: —
@@ -82,7 +85,5 @@
 - (Resolved 2026-12-06: Node.js installed; LocalDB works via full path; Day 1 committed as `31d7f96`.)
 
 ## Next steps
-1. Day 2 step 4: add xUnit test running `DbSeeder.SeedAsync` twice on SQLite in-memory and asserting no duplicates.
-2. Day 2 step 5: add `docs/ER.md` with a Mermaid `erDiagram` of all domain tables and relations.
-3. Day 3 step 5: Register page must assign role `Uye`; restyle Identity pages.
-4. Later: localize built-in model-binding error messages (e.g. "value is invalid") — not covered yet.
+1. Start Day 3 — Design & public pages (full KOKO theme in `_Layout.cshtml` + `site.css` + SVGs; Home sections; public controllers/views via read services with `AsNoTracking`; Contact form; scaffold/restyle/localize Login, Register -> assigns role `Uye`, Logout, AccessDenied, Manage/Index; role-based navbar).
+2. Later: localize built-in model-binding error messages (e.g. "value is invalid") — not covered yet.
