@@ -5,7 +5,9 @@
     var isRtl = AppCultures.IsRtl(CultureInfo.CurrentUICulture);
     var returnUrl = Context.Request.Path + Context.Request.QueryString;
     var klinik = await KlinikService.GetLayoutBilgiAsync();
+    var currentArea = ViewContext.RouteData.Values["area"]?.ToString() ?? "";
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
 }
 <!DOCTYPE html>
 <html lang="@lang" dir="@(isRtl ? "rtl" : "ltr")">
@@ -139,9 +141,34 @@
                                    asp-area="" asp-controller="Sss" asp-action="Index">@L["Nav_Faq"]</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link @(currentController == "Iletisim" ? "active" : "")"
+                                <a class="nav-link @(currentArea == "" && currentController == "Iletisim" ? "active" : "")"
                                    asp-area="" asp-controller="Iletisim" asp-action="Index">@L["Nav_Contact"]</a>
                             </li>
+                            @if (User.IsInRole(Roles.Uye))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link koko-role-link @(currentController == "Hayvanlarim" ? "active" : "")"
+                                       asp-area="" asp-controller="Hayvanlarim" asp-action="Index">@L["Nav_MyPets"]</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link koko-role-link @(currentController == "Randevu" && currentAction == "Randevularim" ? "active" : "")"
+                                       asp-area="" asp-controller="Randevu" asp-action="Randevularim">@L["Nav_MyAppointments"]</a>
+                                </li>
+                            }
+                            @if (User.IsInRole(Roles.Veteriner))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link koko-role-link @(currentArea == "Veteriner" ? "active" : "")"
+                                       asp-area="Veteriner" asp-controller="Dashboard" asp-action="Index">@L["Nav_VetPanel"]</a>
+                                </li>
+                            }
+                            @if (User.IsInRole(Roles.Admin))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link koko-role-link @(currentArea == "Admin" ? "active" : "")"
+                                       asp-area="Admin" asp-controller="Dashboard" asp-action="Index">@L["Nav_AdminPanel"]</a>
+                                </li>
+                            }
                         </ul>
 
                         <div class="mt-2 mt-lg-0 ms-lg-2">

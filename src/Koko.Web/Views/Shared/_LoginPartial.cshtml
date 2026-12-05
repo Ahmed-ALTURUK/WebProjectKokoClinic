@@ -3,12 +3,17 @@
 @inject SignInManager<ApplicationUser> SignInManager
 @inject UserManager<ApplicationUser> UserManager
 
-@* Compact auth links shown in the top bar (role-specific nav items are added in Step 6). *@
+@* Top bar authentication links: shows full name (or email) + Logout when signed in, or Register + Login when signed out. *@
 <div class="d-flex align-items-center gap-2 koko-auth-links">
     @if (SignInManager.IsSignedIn(User))
     {
+        var currentUser = await UserManager.GetUserAsync(User);
+        var displayName = !string.IsNullOrWhiteSpace(currentUser?.AdSoyad)
+            ? currentUser.AdSoyad
+            : UserManager.GetUserName(User);
+
         <a class="koko-topbar-link fw-semibold" asp-area="Identity" asp-page="/Account/Manage/Index">
-            @UserManager.GetUserName(User)
+            @displayName
         </a>
         <span class="opacity-50">|</span>
         <form class="d-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" method="post">

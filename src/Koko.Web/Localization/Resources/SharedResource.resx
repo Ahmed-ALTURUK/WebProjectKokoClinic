@@ -173,4 +173,9 @@
   <data name="Profile_Title" xml:space="preserve"><value>Profil Bilgilerim</value></data>
   <data name="Profile_SaveButton" xml:space="preserve"><value>Değişiklikleri Kaydet</value></data>
   <data name="Profile_SavedSuccess" xml:space="preserve"><value>Profil bilgileriniz güncellendi.</value></data>
+  <data name="Nav_MyPets" xml:space="preserve"><value>Hayvanlarım</value></data>
+  <data name="Nav_MyAppointments" xml:space="preserve"><value>Randevularım</value></data>
+  <data name="Nav_VetPanel" xml:space="preserve"><value>Hekim Paneli</value></data>
+  <data name="Nav_AdminPanel" xml:space="preserve"><value>Yönetim Paneli</value></data>
+  <data name="Panel_ComingSoon" xml:space="preserve"><value>Bu bölüm ilgili geliştirme gününde aktif olacaktır.</value></data>
 </root>

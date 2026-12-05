@@ -1,14 +1,14 @@
 # KOKO — Progress
 
 ## Current status
-- Current day: Day 3 — Design & public pages (In progress: steps 1-5 of 6 done)
+- Current day: Day 3 — Design & public pages (Done) — next: Day 4
 - Last updated: 2026-12-06 by Antigravity
 - Build: OK (0 warnings) · Tests: 18/18 · Last migration: DomainModel
 
 ## Day checklist
 - [x] Day 1 — Foundation
 - [x] Day 2 — Data model & seed
-- [ ] Day 3 — Design & public pages
+- [x] Day 3 — Design & public pages
 - [ ] Day 4 — Admin panel
 - [ ] Day 5 — Pets, vaccines, ownership
 - [ ] Day 6 — Appointment service & booking
@@ -72,7 +72,7 @@
 - How to test: `dotnet build Koko.sln` and `dotnet test Koko.sln`.
 - Suggested commit message(s): `Veri modeli, ilişkiler, örnek veriler ve ER diyagramı`
 
-### Day 3 — Design & public pages — 2026-12-06 (in progress)
+### Day 3 — Design & public pages — 2026-12-06 (Done)
 - Done:
   - Step 1: Implemented the full KOKO design in `Views/Shared/_Layout.cshtml`, `Views/Shared/_LoginPartial.cshtml`, and `wwwroot/css/site.css` (top bar with email, collapsible search bar, auth links, TR|EN|AR switcher; centered white rounded logo card; red emergency pill `"Acil: <phone>"`; rounded pill-shaped blue navbar with uppercase links + green `"Randevu Al"` button with paw icon; full 4-column footer with logo, tagline, social icons, DB service links, help links, contacts, copyright; mobile collapsible menu; RTL support via logical spacing classes).
   - Created original local SVGs in `wwwroot/img/` (`logo.svg`, `paw.svg`, `icon-stethoscope.svg`, `icon-syringe.svg`, `icon-scissors.svg`, `icon-tooth.svg`, `icon-grooming.svg`, `icon-paw.svg`, `hero-1..3.svg`, and upgraded illustrated `vet-1..3.svg`, `pet-cat.svg`, `pet-dog.svg`, `pet-bird.svg`).
@@ -81,15 +81,17 @@
   - Step 3: Added `ViewModels/PublicPagesViewModels.cs`, expanded `IKlinikOkumaService` / `KlinikOkumaService` (all queries async + `AsNoTracking()` + `Select` projections), and built all 6 public controllers + 9 views: `Hakkimizda` (clinic info + 7-day working hours table ordered Mon–Sun), `Hizmetler` (`Index` with search `q` + `Detay` showing vets offering that service), `Veterinerler` (`Index` + `Detay` showing specialties, services, weekly availability), `Galeri` (`Index` grid + Bootstrap 5 Modal Lightbox), `Blog` (`Index` + `Detay`), and `Sss` (`Index` Bootstrap 5 Accordion). Synced 12 new keys across `SharedResource(.en/.ar).resx` (143 keys total).
   - Step 4: Added `Models/Result.cs` (`Result` and `Result<T>` carrying `Enum? Hata`), `Models/Enums/IletisimHata.cs`, `ViewModels/IletisimFormViewModel.cs`, `Services/IIletisimService.cs` + `Services/IletisimService.cs`, `Controllers/IletisimController.cs` (`[ValidateAntiForgeryToken]`, PRG + `TempData["IletisimBasarili"]`), `Views/Iletisim/Index.cshtml` (client unobtrusive validation + localized success alert), and `tests/Koko.Tests/IletisimServiceTests.cs` (2 tests). Synced 6 new keys across `SharedResource(.en/.ar).resx` (149 keys total).
   - Step 5: Created ONLY the 5 required Identity Razor Pages under `Areas/Identity/Pages/`: `Account/Login`, `Account/Register` (adds required `AdSoyad` + `Telefon` and assigns `Roles.Uye` automatically), `Account/Logout`, `Account/AccessDenied`, and `Account/Manage/Index` (edit `AdSoyad` and `Telefon`). Added `Areas/Identity/Pages/_ViewStart.cshtml`, `_ViewImports.cshtml`, and `Account/Manage/_ViewStart.cshtml` (overrides RCL `Manage/_Layout` so unused Identity links like TwoFactor/PersonalData/ForgotPassword are completely absent), restyled all 5 pages with KOKO cards, added `.validation-summary-valid { display: none; }` in `site.css`, and synced 18 new keys across `SharedResource(.en/.ar).resx` (167 keys total). Also resolves the Day 1 deferred item (`Register` assigns role `Uye`).
-- Not done: step 6 (role-based navbar + end-of-day verification).
-- Verification: build OK (0 warnings), tests 18/18, no model changes; verified live self-registration assigns `Uye` in DB, Login/Logout/AccessDenied/Manage render in KOKO layout with zero links to unused Identity features.
+  - Step 6: Added role-based links in `Views/Shared/_Layout.cshtml` (`Uye` -> `Hayvanlarım` `/Hayvanlarim` & `Randevularım` `/Randevu/Randevularim`; `Veteriner` -> `Hekim Paneli` `/Veteriner`; `Admin` -> `Yönetim Paneli` `/Admin`), updated `Views/Shared/_LoginPartial.cshtml` to display `AdSoyad` (linking to `/Identity/Account/Manage`) + Logout, registered `{area:exists}` route in `Program.cs`, added role-protected placeholder actions (`HayvanlarimController`, `RandevuController.Randevularim`, `Areas/Admin/Controllers/DashboardController`, `Areas/Veteriner/Controllers/DashboardController`) so every navbar link resolves cleanly without 404, and synced 5 new keys across `SharedResource(.en/.ar).resx` (172 keys total).
+- Not done: nothing in Day 3.
+- Verification (end of day): clean build OK (0 warnings, 0 errors), tests 18/18, migrations up to date (`DomainModel`), verified all public pages in `tr`, `en`, `ar` (RTL), Contact form CSRF + validation, Register/Login/Logout/Manage, and role-based navbar items per role (`uye1@koko.local`, `vet1@koko.local`, `Admin`).
+- Done-when check: every public page renders with real seed data in all 3 languages ✅ · RTL looks correct ✅ · register/login/logout work ✅. Checklist: theme design matches KOKO style ✅ · all public pages read from DB in 3 languages ✅ · Register assigns role `Uye` automatically ✅.
 - Decisions: `_Layout.cshtml` injects `IKlinikOkumaService` to load clinic contact info and active footer service links asynchronously with `AsNoTracking()` instead of querying `AppDbContext` in views.
 - How to test: `dotnet run --project src/Koko.Web` and switch TR | EN | AR in the top bar.
-- Suggested commit message(s): `KOKO tema tasarımı, _Layout, SVG ikonlar ve altbilgi eklendi` · `Ana sayfa bölümleri ve hızlı randevu aracı eklendi` · `Hakkımızda, Hizmetler, Hekimler, Galeri, Blog ve SSS sayfaları eklendi` · `İletişim sayfası, servis ve doğrulama eklendi` · `Identity sayfaları (Login, Register, Logout, AccessDenied, Profil) ve Uye rol ataması eklendi`
+- Suggested commit message(s): `Tema tasarımı, genel sayfalar ve kimlik sayfaları`
 
 ## Key locations
-- Business rules: Domain entities in `src/Koko.Web/Models/Entities/`, enums in `Models/Enums/`, EF configurations in `Data/Configurations/`, ER diagram in `docs/ER.md`
-- Auth/ownership: Identity in `src/Koko.Web/Program.cs`; roles in `Models/Roles.cs`; seeding in `Data/Seed/DbSeeder.cs`
+- Business rules: `Models/Result.cs` (`Result`, `Result<T>`), `Services/KlinikOkumaService.cs` (`AsNoTracking` public reads), `Services/IletisimService.cs`; entities/configs in `Models/Entities/` & `Data/Configurations/`; ER diagram in `docs/ER.md`
+- Auth/ownership: Identity in `src/Koko.Web/Program.cs`; custom localized Identity pages in `Areas/Identity/Pages/Account/` (`Register` assigns `Roles.Uye`); roles in `Models/Roles.cs`; seeding in `Data/Seed/DbSeeder.cs`
 - API: —
 - MCP: —
 - Localization: `src/Koko.Web/Localization/` (SharedResource, AppCultures, EnumExtensions, binder) + `Localization/Resources/*.resx`; `Controllers/LanguageController.cs`
@@ -97,8 +99,8 @@
 
 ## Open issues / known bugs
 - `Seed:AdminEmail` is still the placeholder `OGRENCI_NO@sakarya.edu.tr` (set the real one before Day 10).
-- (Resolved 2026-12-06: Node.js installed; LocalDB works via full path; Day 1 committed as `31d7f96`.)
+- (Resolved 2026-12-06: Node.js installed; LocalDB works via full path; Day 1 committed as `31d7f96`; Day 2 committed as `ac50df7`.)
 
 ## Next steps
-1. Day 3 step 6: role-based navbar (`Uye` -> Hayvanlarım, Randevularım; `Veteriner` -> Hekim Paneli; `Admin` -> Yönetim Paneli; plus login/logout) + final Day 3 verification and summary.
-3. Later: localize built-in model-binding error messages (e.g. "value is invalid") — not covered yet.
+1. Start Day 4 — Admin panel (`Area "Admin"` sidebar layout & dashboard counts; `FileUploadService`; full CRUD for `Hizmet` with soft-deactivation, `UzmanlikAlani`, `KlinikCalismaSaati`, `KlinikBilgi`, `Veteriner` transactional user+vet creation & soft-deactivation, `VeterinerMusaitlik` overlap validation + tests, content CRUD, `IletisimMesaji`, and read-only members list).
+2. Later: localize built-in model-binding error messages (e.g. "value is invalid") — not covered yet.

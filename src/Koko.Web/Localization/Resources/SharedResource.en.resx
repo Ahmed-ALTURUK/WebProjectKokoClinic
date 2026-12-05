@@ -173,4 +173,9 @@
   <data name="Profile_Title" xml:space="preserve"><value>My Profile</value></data>
   <data name="Profile_SaveButton" xml:space="preserve"><value>Save Changes</value></data>
   <data name="Profile_SavedSuccess" xml:space="preserve"><value>Your profile has been updated.</value></data>
+  <data name="Nav_MyPets" xml:space="preserve"><value>My Pets</value></data>
+  <data name="Nav_MyAppointments" xml:space="preserve"><value>My Appointments</value></data>
+  <data name="Nav_VetPanel" xml:space="preserve"><value>Vet Panel</value></data>
+  <data name="Nav_AdminPanel" xml:space="preserve"><value>Admin Panel</value></data>
+  <data name="Panel_ComingSoon" xml:space="preserve"><value>This section will be activated on its scheduled day.</value></data>
 </root>
