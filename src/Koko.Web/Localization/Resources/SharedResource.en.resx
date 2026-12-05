@@ -84,4 +84,19 @@
   <data name="Field_YayindaMi" xml:space="preserve"><value>Published?</value></data>
   <data name="Field_Konu" xml:space="preserve"><value>Subject</value></data>
   <data name="Field_Mesaj" xml:space="preserve"><value>Message</value></data>
+  <data name="Nav_About" xml:space="preserve"><value>About Us</value></data>
+  <data name="Nav_Services" xml:space="preserve"><value>Services</value></data>
+  <data name="Nav_Vets" xml:space="preserve"><value>Our Vets</value></data>
+  <data name="Nav_Gallery" xml:space="preserve"><value>Gallery</value></data>
+  <data name="Nav_Blog" xml:space="preserve"><value>Blog</value></data>
+  <data name="Nav_Faq" xml:space="preserve"><value>FAQ</value></data>
+  <data name="Nav_Contact" xml:space="preserve"><value>Contact</value></data>
+  <data name="Nav_BookAppointment" xml:space="preserve"><value>Book Appointment</value></data>
+  <data name="Header_Emergency" xml:space="preserve"><value>Emergency</value></data>
+  <data name="Header_SearchPlaceholder" xml:space="preserve"><value>Search services...</value></data>
+  <data name="Header_SearchButton" xml:space="preserve"><value>Search</value></data>
+  <data name="Footer_ServicesTitle" xml:space="preserve"><value>Our Services</value></data>
+  <data name="Footer_HelpTitle" xml:space="preserve"><value>Help &amp; Info</value></data>
+  <data name="Footer_ContactTitle" xml:space="preserve"><value>Contact</value></data>
+  <data name="Footer_Tagline" xml:space="preserve"><value>Caring for the health and happiness of your beloved pets.</value></data>
 </root>

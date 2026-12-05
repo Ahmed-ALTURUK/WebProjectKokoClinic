@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280"><rect width="400" height="280" rx="18" fill="#EAF4FB"/><circle cx="200" cy="115" r="52" fill="#4091CA" opacity="0.2"/><circle cx="200" cy="115" r="32" fill="#4091CA"/><text x="200" y="225" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#164A9E">Pamuk</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" fill="none">
+  <rect width="320" height="260" rx="20" fill="#EAF4FB"/>
+  <circle cx="160" cy="145" r="62" fill="#FFFFFF"/>
+  <polygon points="106,112 122,58 150,96" fill="#4091CA"/>
+  <polygon points="214,112 198,58 170,96" fill="#4091CA"/>
+  <circle cx="138" cy="138" r="7" fill="#164A9E"/>
+  <circle cx="182" cy="138" r="7" fill="#164A9E"/>
+  <polygon points="160,152 152,162 168,162" fill="#FD2D2D"/>
+  <path d="M145 172q15 12 30 0" stroke="#164A9E" stroke-width="4" stroke-linecap="round"/>
+</svg>

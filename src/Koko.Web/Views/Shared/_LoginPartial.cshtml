@@ -3,26 +3,22 @@
 @inject SignInManager<ApplicationUser> SignInManager
 @inject UserManager<ApplicationUser> UserManager
 
-@* Login / Register links, or the user name + Logout button when signed in. *@
-<ul class="navbar-nav me-2">
+@* Compact auth links shown in the top bar (role-specific nav items are added in Step 6). *@
+<div class="d-flex align-items-center gap-2 koko-auth-links">
     @if (SignInManager.IsSignedIn(User))
     {
-        <li class="nav-item">
-            <a class="nav-link" asp-area="Identity" asp-page="/Account/Manage/Index">@UserManager.GetUserName(User)</a>
-        </li>
-        <li class="nav-item">
-            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" method="post">
-                <button type="submit" class="nav-link btn btn-link">@L["Nav_Logout"]</button>
-            </form>
-        </li>
+        <a class="koko-topbar-link fw-semibold" asp-area="Identity" asp-page="/Account/Manage/Index">
+            @UserManager.GetUserName(User)
+        </a>
+        <span class="opacity-50">|</span>
+        <form class="d-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" method="post">
+            <button type="submit" class="btn btn-link p-0 koko-topbar-link text-decoration-none">@L["Nav_Logout"]</button>
+        </form>
     }
     else
     {
-        <li class="nav-item">
-            <a class="nav-link" asp-area="Identity" asp-page="/Account/Register">@L["Nav_Register"]</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" asp-area="Identity" asp-page="/Account/Login">@L["Nav_Login"]</a>
-        </li>
+        <a class="koko-topbar-link" asp-area="Identity" asp-page="/Account/Register">@L["Nav_Register"]</a>
+        <span class="opacity-50">|</span>
+        <a class="koko-topbar-link fw-semibold" asp-area="Identity" asp-page="/Account/Login">@L["Nav_Login"]</a>
     }
-</ul>
+</div>

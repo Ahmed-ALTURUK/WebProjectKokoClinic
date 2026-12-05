@@ -1,4 +1,4 @@
-/* KOKO colors (from AGENTS.md "Design") */
+/* KOKO Veteriner Kliniği — Theme Styles (AGENTS.md "Design") */
 :root {
   --koko-primary: #4091CA;
   --koko-dark: #164A9E;
@@ -10,48 +10,304 @@
 
 html {
   font-size: 15px;
-  position: relative;
-  min-height: 100%;
 }
 
 body {
   color: var(--koko-text);
-  background-color: #fff;
+  background-color: #ffffff;
 }
 
-/* Latin languages use Montserrat, Arabic uses Cairo */
 .font-montserrat { font-family: "Montserrat", sans-serif; }
 .font-cairo { font-family: "Cairo", sans-serif; }
 
-a { color: var(--koko-dark); }
+a {
+  color: var(--koko-dark);
+}
 
-.koko-navbar { background-color: var(--koko-primary); }
-.koko-navbar .nav-link,
-.koko-navbar .navbar-brand { color: #fff; }
+/* 1) Top Bar */
+.koko-topbar {
+  background-color: var(--koko-dark);
+  color: #ffffff;
+  font-size: 0.85rem;
+}
 
-/* TR | EN | AR switcher */
-.lang-switcher { display: flex; gap: .25rem; }
-.lang-link {
-  color: #fff;
+.koko-topbar-link {
+  color: rgba(255, 255, 255, 0.9);
   text-decoration: none;
-  padding: .15rem .6rem;
-  border-radius: 1rem;
-  font-size: .85rem;
-  font-weight: 600;
-}
-.lang-link:hover { background-color: rgba(255, 255, 255, .25); color: #fff; }
-.lang-link.active { background-color: #fff; color: var(--koko-dark); }
-
-.koko-footer {
-  background-color: var(--koko-light);
-  color: var(--koko-text);
+  transition: color 0.15s ease;
 }
 
+.koko-topbar-link:hover {
+  color: #ffffff;
+}
+
+.koko-search-toggle {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.14);
+  border-radius: 50rem;
+  padding: 0.2rem 0.55rem;
+  border: none;
+}
+
+.koko-search-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+}
+
+.koko-search-form {
+  max-width: 420px;
+}
+
+.lang-switcher {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.lang-link {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.15rem 0.55rem;
+  border-radius: 50rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.lang-link:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.lang-link.active {
+  background-color: #ffffff;
+  color: var(--koko-dark);
+}
+
+/* 2) Header Overlay: Centered Logo Card + Red Emergency Pill + Rounded Blue Pill Navbar */
+.koko-header-overlay {
+  position: relative;
+  z-index: 20;
+  background: linear-gradient(180deg, #eaf4fb 0%, rgba(234, 244, 251, 0) 100%);
+  padding-top: 0.5rem;
+  margin-bottom: -42px;
+}
+
+.koko-brand-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@media (max-width: 991.98px) {
+  .koko-brand-row {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .koko-header-overlay {
+    margin-bottom: -24px;
+  }
+}
+
+.koko-logo-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  border-radius: 1.35rem;
+  padding: 0.45rem 1.35rem;
+  text-decoration: none;
+  border: 2px solid rgba(64, 145, 202, 0.15);
+  transition: transform 0.15s ease;
+}
+
+.koko-logo-card:hover {
+  transform: translateY(-2px);
+}
+
+.koko-logo-img {
+  height: 54px;
+  width: auto;
+}
+
+.koko-emergency-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--koko-red);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 50rem;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.koko-emergency-pill:hover {
+  color: #ffffff;
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.koko-pill-navbar {
+  background: linear-gradient(135deg, var(--koko-primary) 0%, var(--koko-dark) 100%);
+  border-radius: 50rem;
+  padding: 0.45rem 0.65rem;
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 991.98px) {
+  .koko-pill-navbar {
+    border-radius: 1.35rem;
+  }
+}
+
+.koko-pill-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.94);
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.5rem 0.75rem;
+  border-radius: 50rem;
+  transition: background-color 0.15s ease;
+}
+
+.font-cairo .koko-pill-navbar .nav-link {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.92rem;
+}
+
+.koko-pill-navbar .nav-link:hover,
+.koko-pill-navbar .nav-link.active {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.koko-book-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background-color: var(--koko-green);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  padding: 0.55rem 1.25rem;
+  border-radius: 50rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.font-cairo .koko-book-pill {
+  text-transform: none;
+  font-size: 0.95rem;
+}
+
+.koko-book-pill:hover {
+  color: #ffffff;
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+/* 3) Inner Page Banner (sits directly under the pill navbar) */
+.koko-inner-banner {
+  background: linear-gradient(135deg, var(--koko-dark) 0%, var(--koko-primary) 100%);
+  color: #ffffff;
+  padding-top: 4.5rem;
+  padding-bottom: 2.2rem;
+}
+
+.koko-inner-title {
+  font-weight: 800;
+  font-size: 1.9rem;
+}
+
+/* Buttons & Utility Classes */
 .btn-primary {
   background-color: var(--koko-primary);
   border-color: var(--koko-primary);
+  font-weight: 600;
 }
+
 .btn-primary:hover {
   background-color: var(--koko-dark);
   border-color: var(--koko-dark);
+}
+
+.koko-btn-green {
+  background-color: var(--koko-green);
+  border-color: var(--koko-green);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.koko-btn-green:hover {
+  filter: brightness(0.95);
+  color: #ffffff;
+}
+
+.koko-section-title {
+  color: var(--koko-dark);
+  font-weight: 800;
+}
+
+.koko-card {
+  border: 1px solid rgba(22, 74, 158, 0.08);
+  border-radius: 1.25rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.koko-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(22, 74, 158, 0.1);
+}
+
+/* 4) Footer */
+.koko-footer {
+  background-color: var(--koko-dark);
+  color: #ffffff;
+}
+
+.koko-footer-heading {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+  color: #ffffff;
+}
+
+.koko-footer-list li {
+  margin-bottom: 0.45rem;
+}
+
+.koko-footer-list a,
+.koko-footer-contact a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.koko-footer-list a:hover,
+.koko-footer-contact a:hover {
+  color: #ffffff;
+}
+
+.koko-footer-contact {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.92rem;
+}
+
+.koko-social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
 }

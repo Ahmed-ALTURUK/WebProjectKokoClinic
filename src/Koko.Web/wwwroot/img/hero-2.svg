@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none">
+  <circle cx="300" cy="210" r="160" fill="#FFFFFF" opacity="0.14"/>
+  <rect x="150" y="95" width="300" height="230" rx="28" fill="#FFFFFF" opacity="0.95"/>
+  <!-- Shield + vaccine check -->
+  <path d="M300 130l75 30v52c0 48-32 82-75 98-43-16-75-50-75-98v-52l75-30z" fill="#EAF4FB" stroke="#4091CA" stroke-width="6"/>
+  <path d="M272 214l20 20 40-42" stroke="#8CC63F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Paw prints -->
+  <g fill="#FFFFFF" opacity="0.55">
+    <circle cx="105" cy="140" r="12"/><circle cx="90" cy="118" r="6"/><circle cx="105" cy="112" r="6"/><circle cx="120" cy="118" r="6"/>
+    <circle cx="495" cy="280" r="12"/><circle cx="480" cy="258" r="6"/><circle cx="495" cy="252" r="6"/><circle cx="510" cy="258" r="6"/>
+  </g>
+</svg>

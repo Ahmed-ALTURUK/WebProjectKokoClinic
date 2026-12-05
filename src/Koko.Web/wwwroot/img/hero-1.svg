@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none">
+  <circle cx="310" cy="215" r="165" fill="#FFFFFF" opacity="0.14"/>
+  <circle cx="310" cy="215" r="125" fill="#FFFFFF" opacity="0.18"/>
+  <!-- Cute dog -->
+  <g transform="translate(150, 130)">
+    <ellipse cx="95" cy="175" rx="68" ry="52" fill="#F8FAFC"/>
+    <circle cx="95" cy="95" r="56" fill="#FFFFFF"/>
+    <ellipse cx="42" cy="88" rx="18" ry="36" transform="rotate(18 42 88)" fill="#8CC63F"/>
+    <ellipse cx="148" cy="88" rx="18" ry="36" transform="rotate(-18 148 88)" fill="#8CC63F"/>
+    <circle cx="76" cy="88" r="7" fill="#164A9E"/>
+    <circle cx="114" cy="88" r="7" fill="#164A9E"/>
+    <ellipse cx="95" cy="108" rx="12" ry="8" fill="#164A9E"/>
+    <path d="M82 122q13 12 26 0" stroke="#164A9E" stroke-width="4" stroke-linecap="round"/>
+    <!-- Collar -->
+    <rect x="58" y="140" width="74" height="14" rx="7" fill="#FD2D2D"/>
+    <circle cx="95" cy="158" r="8" fill="#FFD166"/>
+  </g>
+  <!-- Cute cat -->
+  <g transform="translate(320, 175)">
+    <ellipse cx="75" cy="130" rx="50" ry="40" fill="#EAF4FB"/>
+    <circle cx="75" cy="72" r="44" fill="#FFFFFF"/>
+    <polygon points="38,48 50,12 68,40" fill="#4091CA"/>
+    <polygon points="112,48 100,12 82,40" fill="#4091CA"/>
+    <circle cx="60" cy="68" r="6" fill="#164A9E"/>
+    <circle cx="90" cy="68" r="6" fill="#164A9E"/>
+    <polygon points="75,78 69,86 81,86" fill="#FD2D2D"/>
+    <path d="M65 92q10 8 20 0" stroke="#164A9E" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <!-- Floating medical cross badge -->
+  <g transform="translate(430, 80)">
+    <circle cx="36" cy="36" r="34" fill="#8CC63F"/>
+    <rect x="30" y="18" width="12" height="36" rx="4" fill="#FFFFFF"/>
+    <rect x="18" y="30" width="36" height="12" rx="4" fill="#FFFFFF"/>
+  </g>
+</svg>

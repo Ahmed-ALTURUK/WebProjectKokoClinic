@@ -2,6 +2,7 @@ using Koko.Web.Data;
 using Koko.Web.Data.Seed;
 using Koko.Web;
 using Koko.Web.Localization;
+using Koko.Web.Services;
 using Koko.Web.Models.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
@@ -27,6 +28,9 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
     })
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<AppDbContext>();
+
+// Public read service
+builder.Services.AddScoped<IKlinikOkumaService, KlinikOkumaService>();
 
 // Localization: texts come from Localization/Resources/SharedResource*.resx
 builder.Services.AddLocalization(options => options.ResourcesPath = "Localization/Resources");

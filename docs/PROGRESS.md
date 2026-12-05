@@ -1,7 +1,7 @@
 # KOKO — Progress
 
 ## Current status
-- Current day: Day 2 — Data model & seed (Done) — next: Day 3
+- Current day: Day 3 — Design & public pages (In progress: step 1 of 6 done)
 - Last updated: 2026-12-06 by Antigravity
 - Build: OK (0 warnings) · Tests: 16/16 · Last migration: DomainModel
 
@@ -72,6 +72,17 @@
 - How to test: `dotnet build Koko.sln` and `dotnet test Koko.sln`.
 - Suggested commit message(s): `Veri modeli, ilişkiler, örnek veriler ve ER diyagramı`
 
+### Day 3 — Design & public pages — 2026-12-06 (in progress)
+- Done:
+  - Step 1: Implemented the full KOKO design in `Views/Shared/_Layout.cshtml`, `Views/Shared/_LoginPartial.cshtml`, and `wwwroot/css/site.css` (top bar with email, collapsible search bar, auth links, TR|EN|AR switcher; centered white rounded logo card; red emergency pill `"Acil: <phone>"`; rounded pill-shaped blue navbar with uppercase links + green `"Randevu Al"` button with paw icon; full 4-column footer with logo, tagline, social icons, DB service links, help links, contacts, copyright; mobile collapsible menu; RTL support via logical spacing classes).
+  - Created original local SVGs in `wwwroot/img/` (`logo.svg`, `paw.svg`, `icon-stethoscope.svg`, `icon-syringe.svg`, `icon-scissors.svg`, `icon-tooth.svg`, `icon-grooming.svg`, `icon-paw.svg`, `hero-1..3.svg`, and upgraded illustrated `vet-1..3.svg`, `pet-cat.svg`, `pet-dog.svg`, `pet-bird.svg`).
+  - Added `ViewModels/LayoutBilgiViewModel.cs`, `Services/IKlinikOkumaService.cs`, and `Services/KlinikOkumaService.cs` (`GetLayoutBilgiAsync` using `AsNoTracking()`), registered in `Program.cs`, and synced 15 new header/footer keys in `SharedResource(.en/.ar).resx` (93 keys total).
+- Not done: steps 2–6 (Home sections; public controllers/views; Contact form; Identity pages + `Roles.Uye` on Register; role-based navbar).
+- Verification: build OK (0 warnings), tests 16/16, no model changes; ran app and verified header/logo/emergency/pill-navbar/footer in `tr`, `en`, and `ar`.
+- Decisions: `_Layout.cshtml` injects `IKlinikOkumaService` to load clinic contact info and active footer service links asynchronously with `AsNoTracking()` instead of querying `AppDbContext` in views.
+- How to test: `dotnet run --project src/Koko.Web` and switch TR | EN | AR in the top bar.
+- Suggested commit message(s): `KOKO tema tasarımı, _Layout, SVG ikonlar ve altbilgi eklendi`
+
 ## Key locations
 - Business rules: Domain entities in `src/Koko.Web/Models/Entities/`, enums in `Models/Enums/`, EF configurations in `Data/Configurations/`, ER diagram in `docs/ER.md`
 - Auth/ownership: Identity in `src/Koko.Web/Program.cs`; roles in `Models/Roles.cs`; seeding in `Data/Seed/DbSeeder.cs`
@@ -85,5 +96,6 @@
 - (Resolved 2026-12-06: Node.js installed; LocalDB works via full path; Day 1 committed as `31d7f96`.)
 
 ## Next steps
-1. Start Day 3 — Design & public pages (full KOKO theme in `_Layout.cshtml` + `site.css` + SVGs; Home sections; public controllers/views via read services with `AsNoTracking`; Contact form; scaffold/restyle/localize Login, Register -> assigns role `Uye`, Logout, AccessDenied, Manage/Index; role-based navbar).
-2. Later: localize built-in model-binding error messages (e.g. "value is invalid") — not covered yet.
+1. Day 3 step 2: Home page sections in order (hero carousel, quick appointment widget -> `Randevu/Al` with login required, "Neden KOKO?", services grid from DB, vets from DB, published testimonials, latest 3 blog posts, CTA banner).
+2. Then steps 3–6 of Day 3 (public pages, Contact form, scaffold/restyle Identity pages + `Roles.Uye`, role-based navbar).
+3. Later: localize built-in model-binding error messages (e.g. "value is invalid") — not covered yet.

@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280"><rect width="400" height="280" rx="18" fill="#EAF4FB"/><circle cx="200" cy="115" r="52" fill="#4091CA" opacity="0.2"/><circle cx="200" cy="115" r="32" fill="#4091CA"/><text x="200" y="225" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#164A9E">Dr. Elif Kaya</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+  <rect width="320" height="320" rx="24" fill="#EAF4FB"/>
+  <circle cx="160" cy="118" r="54" fill="#FAD7C4"/>
+  <path d="M104 115c0-38 25-64 56-64s56 26 56 64c-14-18-34-26-56-26s-42 8-56 26z" fill="#164A9E"/>
+  <circle cx="142" cy="122" r="5" fill="#222"/>
+  <circle cx="178" cy="122" r="5" fill="#222"/>
+  <path d="M148 142q12 9 24 0" stroke="#164A9E" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- White lab coat -->
+  <path d="M72 300c8-68 44-106 88-106s80 38 88 106H72z" fill="#FFFFFF"/>
+  <path d="M138 194l22 44 22-44" fill="#4091CA"/>
+  <!-- Stethoscope -->
+  <path d="M124 200v38a36 36 0 0 0 72 0v-38" stroke="#164A9E" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="196" cy="242" r="9" fill="#8CC63F" stroke="#164A9E" stroke-width="3"/>
+</svg>

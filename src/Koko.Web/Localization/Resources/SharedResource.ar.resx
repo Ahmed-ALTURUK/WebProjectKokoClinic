@@ -84,4 +84,19 @@
   <data name="Field_YayindaMi" xml:space="preserve"><value>منشور؟</value></data>
   <data name="Field_Konu" xml:space="preserve"><value>الموضوع</value></data>
   <data name="Field_Mesaj" xml:space="preserve"><value>الرسالة</value></data>
+  <data name="Nav_About" xml:space="preserve"><value>من نحن</value></data>
+  <data name="Nav_Services" xml:space="preserve"><value>خدماتنا</value></data>
+  <data name="Nav_Vets" xml:space="preserve"><value>أطباؤنا</value></data>
+  <data name="Nav_Gallery" xml:space="preserve"><value>المعرض</value></data>
+  <data name="Nav_Blog" xml:space="preserve"><value>المدونة</value></data>
+  <data name="Nav_Faq" xml:space="preserve"><value>الأسئلة الشائعة</value></data>
+  <data name="Nav_Contact" xml:space="preserve"><value>اتصل بنا</value></data>
+  <data name="Nav_BookAppointment" xml:space="preserve"><value>احجز موعدًا</value></data>
+  <data name="Header_Emergency" xml:space="preserve"><value>طوارئ</value></data>
+  <data name="Header_SearchPlaceholder" xml:space="preserve"><value>ابحث عن خدمة...</value></data>
+  <data name="Header_SearchButton" xml:space="preserve"><value>بحث</value></data>
+  <data name="Footer_ServicesTitle" xml:space="preserve"><value>خدماتنا</value></data>
+  <data name="Footer_HelpTitle" xml:space="preserve"><value>المساعدة والمعلومات</value></data>
+  <data name="Footer_ContactTitle" xml:space="preserve"><value>معلومات التواصل</value></data>
+  <data name="Footer_Tagline" xml:space="preserve"><value>نحن هنا من أجل صحة وسعادة أصدقائكم الأليفين.</value></data>
 </root>

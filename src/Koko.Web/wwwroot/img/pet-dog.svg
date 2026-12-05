@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280"><rect width="400" height="280" rx="18" fill="#EEF8E3"/><circle cx="200" cy="115" r="52" fill="#8CC63F" opacity="0.2"/><circle cx="200" cy="115" r="32" fill="#8CC63F"/><text x="200" y="225" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#164A9E">Karabas</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" fill="none">
+  <rect width="320" height="260" rx="20" fill="#EEF8E3"/>
+  <circle cx="160" cy="140" r="64" fill="#FFFFFF"/>
+  <ellipse cx="98" cy="136" rx="20" ry="42" transform="rotate(15 98 136)" fill="#8CC63F"/>
+  <ellipse cx="222" cy="136" rx="20" ry="42" transform="rotate(-15 222 136)" fill="#8CC63F"/>
+  <circle cx="138" cy="132" r="8" fill="#164A9E"/>
+  <circle cx="182" cy="132" r="8" fill="#164A9E"/>
+  <ellipse cx="160" cy="154" rx="14" ry="9" fill="#164A9E"/>
+  <path d="M144 170q16 14 32 0" stroke="#164A9E" stroke-width="4" stroke-linecap="round"/>
+</svg>
