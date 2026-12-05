@@ -1,0 +1,55 @@
+@model HizmetListeViewModel
+@{
+    ViewData["Title"] = L["Nav_Services"].Value;
+    string IconPath(string ikonAdi) => ikonAdi switch
+    {
+        "stethoscope" or "syringe" or "scissors" or "tooth" or "grooming" => $"/img/icon-{ikonAdi}.svg",
+        _ => "/img/icon-paw.svg"
+    };
+}
+
+<form method="get" asp-action="Index" class="row g-2 mb-4 align-items-center" style="max-width: 520px;">
+    <div class="col">
+        <input type="search" name="q" value="@Model.Arama" class="form-control" placeholder="@L["Header_SearchPlaceholder"]" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary px-4">@L["Header_SearchButton"]</button>
+    </div>
+    @if (!string.IsNullOrWhiteSpace(Model.Arama))
+    {
+        <div class="col-auto">
+            <a asp-action="Index" class="btn btn-outline-secondary">@L["Services_ClearSearch"]</a>
+        </div>
+    }
+</form>
+
+@if (Model.Hizmetler.Count == 0)
+{
+    <div class="alert alert-warning">@L["Services_NoResults"]</div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var h in Model.Hizmetler)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card koko-card h-100 p-4">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <img src="@IconPath(h.IkonAdi)" alt="@h.Ad" width="56" height="56" />
+                        <div>
+                            <h2 class="h5 fw-bold mb-1">@h.Ad</h2>
+                            <span class="badge rounded-pill text-bg-light border">
+                                @h.SureDakika @L["Common_Minutes"] · @h.Ucret.ToString("0.##") ₺
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-muted small flex-grow-1">@h.Aciklama</p>
+                    <div class="d-flex justify-content-between align-items-center mt-2">
+                        <a asp-action="Detay" asp-route-id="@h.Id" class="btn btn-sm btn-outline-primary rounded-pill px-3">@L["Common_Details"]</a>
+                        <a asp-controller="Randevu" asp-action="Al" asp-route-hizmetId="@h.Id" class="btn btn-sm koko-btn-green rounded-pill px-3">@L["Nav_BookAppointment"]</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

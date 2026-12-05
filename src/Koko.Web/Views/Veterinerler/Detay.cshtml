@@ -1,0 +1,76 @@
+@model VeterinerDetayViewModel
+@{
+    ViewData["Title"] = Model.AdSoyad;
+}
+
+<div class="mb-3">
+    <a asp-action="Index" class="text-decoration-none fw-semibold">&larr; @L["Common_BackToList"]</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card koko-card overflow-hidden">
+            <img src="@(string.IsNullOrWhiteSpace(Model.FotografYolu) ? "/img/vet-1.svg" : Model.FotografYolu)"
+                 alt="@Model.AdSoyad" class="koko-vet-img" style="height: 280px;" />
+            <div class="card-body p-4">
+                <h2 class="h4 fw-bold mb-1">@Model.AdSoyad</h2>
+                <p class="text-primary fw-semibold mb-3">@Model.Unvan</p>
+                <h3 class="h6 fw-bold mb-2">@L["Vets_Specialties"]</h3>
+                <div class="d-flex flex-wrap gap-1 mb-3">
+                    @foreach (var u in Model.Uzmanliklar)
+                    {
+                        <span class="badge rounded-pill" style="background-color: #eaf4fb; color: var(--koko-dark);">@u</span>
+                    }
+                </div>
+                <p class="text-muted small mb-3">@Model.Biyografi</p>
+                <a asp-controller="Randevu" asp-action="Al" class="koko-book-pill w-100">
+                    <img src="~/img/paw.svg" alt="" width="18" height="18" />
+                    <span>@L["Nav_BookAppointment"]</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card koko-card p-4 mb-4">
+            <h3 class="h5 koko-section-title mb-3">@L["Vets_OfferedServices"]</h3>
+            <div class="row g-3">
+                @foreach (var h in Model.Hizmetler)
+                {
+                    <div class="col-md-6">
+                        <div class="border rounded-3 p-3 h-100 d-flex justify-content-between align-items-center">
+                            <div>
+                                <a asp-controller="Hizmetler" asp-action="Detay" asp-route-id="@h.Id" class="fw-bold text-decoration-none">@h.Ad</a>
+                                <div class="text-muted small">@h.SureDakika @L["Common_Minutes"]</div>
+                            </div>
+                            <span class="badge rounded-pill text-bg-light border">@h.Ucret.ToString("0.##") ₺</span>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="card koko-card p-4">
+            <h3 class="h5 koko-section-title mb-3">@L["Vets_WeeklySchedule"]</h3>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>@L["Field_Gun"]</th>
+                            <th class="text-end">@L["About_HoursColumn"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var m in Model.Musaitlikler)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@m.Gun.ToDisplayName(L)</td>
+                                <td class="text-end">@m.BaslangicSaati.ToString("HH:mm") – @m.BitisSaati.ToString("HH:mm")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

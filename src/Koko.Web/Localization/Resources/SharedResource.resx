@@ -99,4 +99,54 @@
   <data name="Footer_HelpTitle" xml:space="preserve"><value>Yardım ve Bilgi</value></data>
   <data name="Footer_ContactTitle" xml:space="preserve"><value>İletişim</value></data>
   <data name="Footer_Tagline" xml:space="preserve"><value>Sevimli dostlarınızın sağlığı ve mutluluğu için yanınızdayız.</value></data>
+  <data name="Hero1_Title" xml:space="preserve"><value>“Sevimli Dostlarınızın Sağlığı Emin Ellerde”</value></data>
+  <data name="Hero1_Sub" xml:space="preserve"><value>Uzman veteriner hekim kadromuz ve modern kliniğimizle koruyucu hekimlik, teşhis ve tedavi yanınızda.</value></data>
+  <data name="Hero1_Cta" xml:space="preserve"><value>Hemen Randevu Al</value></data>
+  <data name="Hero2_Title" xml:space="preserve"><value>“Düzenli Aşı Takibi ile Güvenli Bir Yaşam”</value></data>
+  <data name="Hero2_Sub" xml:space="preserve"><value>Dostunuzun geçmiş ve yaklaşan tüm aşılarını online hesabınızdan kolayca takip edin.</value></data>
+  <data name="Hero2_Cta" xml:space="preserve"><value>Hizmetlerimizi İncele</value></data>
+  <data name="Hero3_Title" xml:space="preserve"><value>“Şefkatli Bakım, Modern Cerrahi ve Diş Sağlığı”</value></data>
+  <data name="Hero3_Sub" xml:space="preserve"><value>Kedi, köpek ve egzotik dostlarınız için steril koşullarda özenli veteriner bakımı.</value></data>
+  <data name="Hero3_Cta" xml:space="preserve"><value>Hekimlerimizle Tanışın</value></data>
+  <data name="QuickBook_Title" xml:space="preserve"><value>Hızlı Randevu Oluştur</value></data>
+  <data name="QuickBook_ServiceLabel" xml:space="preserve"><value>Hizmet Seçiniz</value></data>
+  <data name="QuickBook_DateLabel" xml:space="preserve"><value>Tarih</value></data>
+  <data name="QuickBook_Submit" xml:space="preserve"><value>Uygun Saatleri Gör</value></data>
+  <data name="QuickBook_Info" xml:space="preserve"><value>Randevu saat seçimi ekranı 6. günde aktif olacaktır.</value></data>
+  <data name="Home_WhyTitle" xml:space="preserve"><value>Neden KOKO?</value></data>
+  <data name="Home_WhySubtitle" xml:space="preserve"><value>Küçük dostlarınıza kendi ailemizden biri gibi özen gösteriyoruz.</value></data>
+  <data name="Why1_Title" xml:space="preserve"><value>Uzman Hekim Kadrosu</value></data>
+  <data name="Why1_Desc" xml:space="preserve"><value>Cerrahi, dermatoloji ve egzotik hayvan alanlarında deneyimli veteriner hekimler.</value></data>
+  <data name="Why2_Title" xml:space="preserve"><value>Modern ve Steril Klinik</value></data>
+  <data name="Why2_Desc" xml:space="preserve"><value>Güncel tanı ekipmanları ve hijyenik muayene odalarıyla güvenli ortam.</value></data>
+  <data name="Why3_Title" xml:space="preserve"><value>Kolay Online Randevu</value></data>
+  <data name="Why3_Desc" xml:space="preserve"><value>Sıra beklemeden hekimin uygun saatini seçip anında randevu talebi oluşturun.</value></data>
+  <data name="Why4_Title" xml:space="preserve"><value>Dijital Aşı ve Muayene Kaydı</value></data>
+  <data name="Why4_Desc" xml:space="preserve"><value>Evcil hayvanınızın tüm aşı geçmişi ve muayene notları her an elinizin altında.</value></data>
+  <data name="Home_ServicesTitle" xml:space="preserve"><value>Hizmetlerimiz</value></data>
+  <data name="Home_ServicesSubtitle" xml:space="preserve"><value>Dostlarınızın tüm sağlık ve bakım ihtiyaçları için kapsamlı çözümler.</value></data>
+  <data name="Common_Minutes" xml:space="preserve"><value>dk</value></data>
+  <data name="Common_Details" xml:space="preserve"><value>Detaylar</value></data>
+  <data name="Common_ViewAll" xml:space="preserve"><value>Tümünü Gör</value></data>
+  <data name="Common_ReadMore" xml:space="preserve"><value>Devamını Oku</value></data>
+  <data name="Home_VetsTitle" xml:space="preserve"><value>Veteriner Hekimlerimiz</value></data>
+  <data name="Home_VetsSubtitle" xml:space="preserve"><value>Alanında uzman, sevgi dolu veteriner hekim ekibimiz.</value></data>
+  <data name="Home_TestimonialsTitle" xml:space="preserve"><value>Mutlu Hasta Sahipleri</value></data>
+  <data name="Home_TestimonialsSubtitle" xml:space="preserve"><value>Kliniğimizi tercih eden hayvan sahiplerinin görüşleri.</value></data>
+  <data name="Home_BlogTitle" xml:space="preserve"><value>Son Blog Yazıları</value></data>
+  <data name="Home_BlogSubtitle" xml:space="preserve"><value>Evcil hayvan sağlığı ve bakımı hakkında faydalı bilgiler.</value></data>
+  <data name="Home_CtaTitle" xml:space="preserve"><value>Dostunuzun Kontrol Zamanı Geldi mi?</value></data>
+  <data name="Home_CtaSubtitle" xml:space="preserve"><value>Birkaç tıklamayla hemen online randevunuzu oluşturun, gerisini uzman ekibimize bırakın.</value></data>
+  <data name="About_WorkingHoursTitle" xml:space="preserve"><value>Çalışma Saatlerimiz</value></data>
+  <data name="About_Closed" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="About_HoursColumn" xml:space="preserve"><value>Saatler</value></data>
+  <data name="Services_NoResults" xml:space="preserve"><value>Aramanızla eşleşen hizmet bulunamadı.</value></data>
+  <data name="Services_ClearSearch" xml:space="preserve"><value>Filtreyi Temizle</value></data>
+  <data name="Services_AvailableVets" xml:space="preserve"><value>Bu Hizmeti Sunan Hekimlerimiz</value></data>
+  <data name="Services_BookThis" xml:space="preserve"><value>Bu Hizmet İçin Randevu Al</value></data>
+  <data name="Vets_Specialties" xml:space="preserve"><value>Uzmanlık Alanları</value></data>
+  <data name="Vets_OfferedServices" xml:space="preserve"><value>Sunduğu Hizmetler</value></data>
+  <data name="Vets_WeeklySchedule" xml:space="preserve"><value>Haftalık Müsaitlik Saatleri</value></data>
+  <data name="Common_BackToList" xml:space="preserve"><value>Listeye Dön</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Kapat</value></data>
 </root>

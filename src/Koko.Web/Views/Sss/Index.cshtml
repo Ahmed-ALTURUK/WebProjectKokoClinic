@@ -1,0 +1,35 @@
+@model List<SssSatirViewModel>
+@{
+    ViewData["Title"] = L["Nav_Faq"].Value;
+}
+
+<div class="accordion mx-auto shadow-sm rounded-4 overflow-hidden" id="kokoFaqAccordion" style="max-width: 840px;">
+    @for (var i = 0; i < Model.Count; i++)
+    {
+        var item = Model[i];
+        var headingId = $"faqHeading{item.Id}";
+        var collapseId = $"faqCollapse{item.Id}";
+        var isFirst = i == 0;
+
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="@headingId">
+                <button class="accordion-button @(isFirst ? "" : "collapsed") fw-semibold"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#@collapseId"
+                        aria-expanded="@(isFirst ? "true" : "false")"
+                        aria-controls="@collapseId">
+                    @item.Soru
+                </button>
+            </h2>
+            <div id="@collapseId"
+                 class="accordion-collapse collapse @(isFirst ? "show" : "")"
+                 aria-labelledby="@headingId"
+                 data-bs-parent="#kokoFaqAccordion">
+                <div class="accordion-body text-muted">
+                    @item.Cevap
+                </div>
+            </div>
+        </div>
+    }
+</div>

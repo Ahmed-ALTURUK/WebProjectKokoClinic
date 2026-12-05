@@ -1,7 +1,7 @@
 # KOKO — Progress
 
 ## Current status
-- Current day: Day 3 — Design & public pages (In progress: step 1 of 6 done)
+- Current day: Day 3 — Design & public pages (In progress: steps 1-3 of 6 done)
 - Last updated: 2026-12-06 by Antigravity
 - Build: OK (0 warnings) · Tests: 16/16 · Last migration: DomainModel
 
@@ -77,11 +77,13 @@
   - Step 1: Implemented the full KOKO design in `Views/Shared/_Layout.cshtml`, `Views/Shared/_LoginPartial.cshtml`, and `wwwroot/css/site.css` (top bar with email, collapsible search bar, auth links, TR|EN|AR switcher; centered white rounded logo card; red emergency pill `"Acil: <phone>"`; rounded pill-shaped blue navbar with uppercase links + green `"Randevu Al"` button with paw icon; full 4-column footer with logo, tagline, social icons, DB service links, help links, contacts, copyright; mobile collapsible menu; RTL support via logical spacing classes).
   - Created original local SVGs in `wwwroot/img/` (`logo.svg`, `paw.svg`, `icon-stethoscope.svg`, `icon-syringe.svg`, `icon-scissors.svg`, `icon-tooth.svg`, `icon-grooming.svg`, `icon-paw.svg`, `hero-1..3.svg`, and upgraded illustrated `vet-1..3.svg`, `pet-cat.svg`, `pet-dog.svg`, `pet-bird.svg`).
   - Added `ViewModels/LayoutBilgiViewModel.cs`, `Services/IKlinikOkumaService.cs`, and `Services/KlinikOkumaService.cs` (`GetLayoutBilgiAsync` using `AsNoTracking()`), registered in `Program.cs`, and synced 15 new header/footer keys in `SharedResource(.en/.ar).resx` (93 keys total).
-- Not done: steps 2–6 (Home sections; public controllers/views; Contact form; Identity pages + `Roles.Uye` on Register; role-based navbar).
-- Verification: build OK (0 warnings), tests 16/16, no model changes; ran app and verified header/logo/emergency/pill-navbar/footer in `tr`, `en`, and `ar`.
+  - Step 2: Implemented all 8 Home page sections in exact order in `Views/Home/Index.cshtml` + `ViewModels/HomeViewModel.cs` + `KlinikOkumaService.GetHomeAsync()` (`AsNoTracking` + projections): 3-slide hero carousel (`@section Hero`), quick appointment widget (`service` + `date` -> `Randevu/Al`), "Neden KOKO?", services grid from DB, vets grid from DB, published testimonials (`YayindaMi`), latest 3 blog posts, and CTA banner. Added `[Authorize] RandevuController.Al(hizmetId, tarih)` + `Views/Randevu/Al.cshtml` (enforces login now; full slot booking on Day 6), removed unused `Privacy` action/view, and synced 38 new keys across `SharedResource(.en/.ar).resx` (131 keys total).
+  - Step 3: Added `ViewModels/PublicPagesViewModels.cs`, expanded `IKlinikOkumaService` / `KlinikOkumaService` (all queries async + `AsNoTracking()` + `Select` projections), and built all 6 public controllers + 9 views: `Hakkimizda` (clinic info + 7-day working hours table ordered Mon–Sun), `Hizmetler` (`Index` with search `q` + `Detay` showing vets offering that service), `Veterinerler` (`Index` + `Detay` showing specialties, services, weekly availability), `Galeri` (`Index` grid + Bootstrap 5 Modal Lightbox), `Blog` (`Index` + `Detay`), and `Sss` (`Index` Bootstrap 5 Accordion). Synced 12 new keys across `SharedResource(.en/.ar).resx` (143 keys total).
+- Not done: steps 4–6 (Contact form; Identity pages + `Roles.Uye` on Register; role-based navbar).
+- Verification: build OK (0 warnings), tests 16/16, no model changes; verified all 10 public routes return 200 and unknown id returns 404.
 - Decisions: `_Layout.cshtml` injects `IKlinikOkumaService` to load clinic contact info and active footer service links asynchronously with `AsNoTracking()` instead of querying `AppDbContext` in views.
 - How to test: `dotnet run --project src/Koko.Web` and switch TR | EN | AR in the top bar.
-- Suggested commit message(s): `KOKO tema tasarımı, _Layout, SVG ikonlar ve altbilgi eklendi`
+- Suggested commit message(s): `KOKO tema tasarımı, _Layout, SVG ikonlar ve altbilgi eklendi` · `Ana sayfa bölümleri ve hızlı randevu aracı eklendi` · `Hakkımızda, Hizmetler, Hekimler, Galeri, Blog ve SSS sayfaları eklendi`
 
 ## Key locations
 - Business rules: Domain entities in `src/Koko.Web/Models/Entities/`, enums in `Models/Enums/`, EF configurations in `Data/Configurations/`, ER diagram in `docs/ER.md`
@@ -96,6 +98,6 @@
 - (Resolved 2026-12-06: Node.js installed; LocalDB works via full path; Day 1 committed as `31d7f96`.)
 
 ## Next steps
-1. Day 3 step 2: Home page sections in order (hero carousel, quick appointment widget -> `Randevu/Al` with login required, "Neden KOKO?", services grid from DB, vets from DB, published testimonials, latest 3 blog posts, CTA banner).
-2. Then steps 3–6 of Day 3 (public pages, Contact form, scaffold/restyle Identity pages + `Roles.Uye`, role-based navbar).
+1. Day 3 step 4: `Iletisim` page & service (`form -> IletisimMesaji`, client + server validation, success message, `[ValidateAntiForgeryToken]`).
+2. Then steps 5–6 of Day 3 (scaffold/restyle Identity pages + `Roles.Uye` on Register; role-based navbar).
 3. Later: localize built-in model-binding error messages (e.g. "value is invalid") — not covered yet.

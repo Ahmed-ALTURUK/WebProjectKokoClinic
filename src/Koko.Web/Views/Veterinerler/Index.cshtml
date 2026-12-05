@@ -1,0 +1,29 @@
+@model List<VeterinerKartViewModel>
+@{
+    ViewData["Title"] = L["Nav_Vets"].Value;
+}
+
+<div class="row g-4">
+    @foreach (var v in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="card koko-card h-100 overflow-hidden">
+                <img src="@(string.IsNullOrWhiteSpace(v.FotografYolu) ? "/img/vet-1.svg" : v.FotografYolu)"
+                     alt="@v.AdSoyad" class="koko-vet-img" />
+                <div class="card-body p-4 d-flex flex-column">
+                    <h2 class="h5 fw-bold mb-1">@v.AdSoyad</h2>
+                    <p class="text-primary fw-semibold small mb-2">@v.Unvan</p>
+                    <div class="d-flex flex-wrap gap-1 mb-3">
+                        @foreach (var u in v.Uzmanliklar)
+                        {
+                            <span class="badge rounded-pill" style="background-color: #eaf4fb; color: var(--koko-dark);">@u</span>
+                        }
+                    </div>
+                    <div class="mt-auto">
+                        <a asp-action="Detay" asp-route-id="@v.Id" class="btn btn-sm btn-outline-primary rounded-pill px-3">@L["Common_Details"]</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

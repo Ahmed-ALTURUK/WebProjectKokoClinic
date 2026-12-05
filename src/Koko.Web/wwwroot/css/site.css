@@ -311,3 +311,89 @@ a {
   background-color: rgba(255, 255, 255, 0.14);
   color: #ffffff;
 }
+
+/* 5) Home Hero Carousel & Quick Appointment Widget */
+.koko-hero {
+  background: linear-gradient(135deg, var(--koko-dark) 0%, var(--koko-primary) 100%);
+  color: #ffffff;
+  padding-top: 4.8rem;
+  padding-bottom: 4.5rem;
+}
+
+.koko-hero-headline {
+  font-weight: 800;
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  line-height: 1.25;
+}
+
+.koko-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #ffffff;
+  color: var(--koko-dark);
+  font-weight: 800;
+  padding: 0.75rem 1.75rem;
+  border-radius: 50rem;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.koko-hero-cta:hover {
+  background-color: var(--koko-green);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.koko-hero-img {
+  max-height: 310px;
+  width: 100%;
+  object-fit: contain;
+}
+
+.koko-quick-widget {
+  margin-top: -3.2rem;
+  position: relative;
+  z-index: 15;
+  background-color: #ffffff;
+  border-radius: 1.35rem;
+  border: 2px solid rgba(64, 145, 202, 0.16);
+}
+
+.koko-why-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 1rem;
+  background-color: #eaf4fb;
+  color: var(--koko-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.koko-vet-img {
+  height: 230px;
+  width: 100%;
+  object-fit: cover;
+  background-color: #eaf4fb;
+}
+
+.koko-blog-img {
+  height: 190px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.koko-stars {
+  color: #f59e0b;
+  letter-spacing: 0.1em;
+}
+
+.koko-cta-banner {
+  background: linear-gradient(135deg, var(--koko-primary) 0%, var(--koko-dark) 100%);
+  color: #ffffff;
+  border-radius: 1.5rem;
+}

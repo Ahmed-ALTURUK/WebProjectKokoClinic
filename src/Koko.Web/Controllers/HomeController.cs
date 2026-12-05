@@ -1,19 +1,23 @@
 using System.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
 using Koko.Web.Models;
+using Koko.Web.Services;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Koko.Web.Controllers;
 
 public class HomeController : Controller
 {
-    public IActionResult Index()
+    private readonly IKlinikOkumaService _klinikService;
+
+    public HomeController(IKlinikOkumaService klinikService)
     {
-        return View();
+        _klinikService = klinikService;
     }
 
-    public IActionResult Privacy()
+    public async Task<IActionResult> Index()
     {
-        return View();
+        var model = await _klinikService.GetHomeAsync();
+        return View(model);
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

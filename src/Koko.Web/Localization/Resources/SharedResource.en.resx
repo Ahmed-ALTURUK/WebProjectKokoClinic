@@ -99,4 +99,54 @@
   <data name="Footer_HelpTitle" xml:space="preserve"><value>Help &amp; Info</value></data>
   <data name="Footer_ContactTitle" xml:space="preserve"><value>Contact</value></data>
   <data name="Footer_Tagline" xml:space="preserve"><value>Caring for the health and happiness of your beloved pets.</value></data>
+  <data name="Hero1_Title" xml:space="preserve"><value>“Your Beloved Pets Are in Safe Hands”</value></data>
+  <data name="Hero1_Sub" xml:space="preserve"><value>Preventive medicine, diagnostics, and compassionate care with our experienced veterinary team.</value></data>
+  <data name="Hero1_Cta" xml:space="preserve"><value>Book Now</value></data>
+  <data name="Hero2_Title" xml:space="preserve"><value>“Safe Lives Through Regular Vaccination”</value></data>
+  <data name="Hero2_Sub" xml:space="preserve"><value>Track all past and upcoming vaccines of your pet easily from your online account.</value></data>
+  <data name="Hero2_Cta" xml:space="preserve"><value>Explore Services</value></data>
+  <data name="Hero3_Title" xml:space="preserve"><value>“Gentle Care, Modern Surgery &amp; Dental Health”</value></data>
+  <data name="Hero3_Sub" xml:space="preserve"><value>Attentive veterinary care in sterile conditions for cats, dogs, and exotic pets.</value></data>
+  <data name="Hero3_Cta" xml:space="preserve"><value>Meet Our Vets</value></data>
+  <data name="QuickBook_Title" xml:space="preserve"><value>Quick Appointment</value></data>
+  <data name="QuickBook_ServiceLabel" xml:space="preserve"><value>Select Service</value></data>
+  <data name="QuickBook_DateLabel" xml:space="preserve"><value>Date</value></data>
+  <data name="QuickBook_Submit" xml:space="preserve"><value>Check Available Times</value></data>
+  <data name="QuickBook_Info" xml:space="preserve"><value>Full time-slot booking will be activated on Day 6.</value></data>
+  <data name="Home_WhyTitle" xml:space="preserve"><value>Why KOKO?</value></data>
+  <data name="Home_WhySubtitle" xml:space="preserve"><value>We care for your little companions like members of our own family.</value></data>
+  <data name="Why1_Title" xml:space="preserve"><value>Expert Veterinarians</value></data>
+  <data name="Why1_Desc" xml:space="preserve"><value>Experienced veterinarians specialized in surgery, dermatology, and exotic animals.</value></data>
+  <data name="Why2_Title" xml:space="preserve"><value>Modern &amp; Sterile Clinic</value></data>
+  <data name="Why2_Desc" xml:space="preserve"><value>A safe environment with up-to-date diagnostic equipment and hygienic exam rooms.</value></data>
+  <data name="Why3_Title" xml:space="preserve"><value>Easy Online Booking</value></data>
+  <data name="Why3_Desc" xml:space="preserve"><value>Choose your vet&apos;s free time slot and request an appointment without waiting in line.</value></data>
+  <data name="Why4_Title" xml:space="preserve"><value>Digital Vaccine &amp; Exam History</value></data>
+  <data name="Why4_Desc" xml:space="preserve"><value>Your pet&apos;s vaccine schedule and medical exam notes are always at your fingertips.</value></data>
+  <data name="Home_ServicesTitle" xml:space="preserve"><value>Our Services</value></data>
+  <data name="Home_ServicesSubtitle" xml:space="preserve"><value>Comprehensive care for all your pets&apos; health and grooming needs.</value></data>
+  <data name="Common_Minutes" xml:space="preserve"><value>min</value></data>
+  <data name="Common_Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Common_ViewAll" xml:space="preserve"><value>View All</value></data>
+  <data name="Common_ReadMore" xml:space="preserve"><value>Read More</value></data>
+  <data name="Home_VetsTitle" xml:space="preserve"><value>Our Veterinarians</value></data>
+  <data name="Home_VetsSubtitle" xml:space="preserve"><value>Meet our caring and experienced veterinary team.</value></data>
+  <data name="Home_TestimonialsTitle" xml:space="preserve"><value>Happy Pet Owners</value></data>
+  <data name="Home_TestimonialsSubtitle" xml:space="preserve"><value>Reviews from pet owners who trust our clinic.</value></data>
+  <data name="Home_BlogTitle" xml:space="preserve"><value>Latest Blog Posts</value></data>
+  <data name="Home_BlogSubtitle" xml:space="preserve"><value>Helpful tips and articles on pet health and care.</value></data>
+  <data name="Home_CtaTitle" xml:space="preserve"><value>Time for Your Pet&apos;s Checkup?</value></data>
+  <data name="Home_CtaSubtitle" xml:space="preserve"><value>Book your appointment online in a few clicks and leave the rest to our team.</value></data>
+  <data name="About_WorkingHoursTitle" xml:space="preserve"><value>Working Hours</value></data>
+  <data name="About_Closed" xml:space="preserve"><value>Closed</value></data>
+  <data name="About_HoursColumn" xml:space="preserve"><value>Hours</value></data>
+  <data name="Services_NoResults" xml:space="preserve"><value>No services matched your search.</value></data>
+  <data name="Services_ClearSearch" xml:space="preserve"><value>Clear Filter</value></data>
+  <data name="Services_AvailableVets" xml:space="preserve"><value>Veterinarians Offering This Service</value></data>
+  <data name="Services_BookThis" xml:space="preserve"><value>Book This Service</value></data>
+  <data name="Vets_Specialties" xml:space="preserve"><value>Specialties</value></data>
+  <data name="Vets_OfferedServices" xml:space="preserve"><value>Offered Services</value></data>
+  <data name="Vets_WeeklySchedule" xml:space="preserve"><value>Weekly Availability</value></data>
+  <data name="Common_BackToList" xml:space="preserve"><value>Back to List</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Close</value></data>
 </root>

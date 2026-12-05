@@ -99,4 +99,54 @@
   <data name="Footer_HelpTitle" xml:space="preserve"><value>المساعدة والمعلومات</value></data>
   <data name="Footer_ContactTitle" xml:space="preserve"><value>معلومات التواصل</value></data>
   <data name="Footer_Tagline" xml:space="preserve"><value>نحن هنا من أجل صحة وسعادة أصدقائكم الأليفين.</value></data>
+  <data name="Hero1_Title" xml:space="preserve"><value>«صحة أصدقائكم الأليفين في أيدٍ أمينة»</value></data>
+  <data name="Hero1_Sub" xml:space="preserve"><value>طب وقائي وتشخيص وعلاج متكامل مع نخبة من الأطباء البيطريين في عيادتنا الحديثة.</value></data>
+  <data name="Hero1_Cta" xml:space="preserve"><value>احجز موعدك الآن</value></data>
+  <data name="Hero2_Title" xml:space="preserve"><value>«حياة آمنة مع متابعة منتظمة للقاحات»</value></data>
+  <data name="Hero2_Sub" xml:space="preserve"><value>تابع جميع اللقاحات السابقة والقادمة لحيوانك الأليف بسهولة من حسابك.</value></data>
+  <data name="Hero2_Cta" xml:space="preserve"><value>تصفح خدماتنا</value></data>
+  <data name="Hero3_Title" xml:space="preserve"><value>«رعاية حانية وجراحة حديثة وصحة الأسنان»</value></data>
+  <data name="Hero3_Sub" xml:space="preserve"><value>عناية بيطرية دقيقة في بيئة معقمة للقطط والكلاب والطيور والحيوانات الأليفة.</value></data>
+  <data name="Hero3_Cta" xml:space="preserve"><value>تعرّف على أطبائنا</value></data>
+  <data name="QuickBook_Title" xml:space="preserve"><value>حجز موعد سريع</value></data>
+  <data name="QuickBook_ServiceLabel" xml:space="preserve"><value>اختر الخدمة</value></data>
+  <data name="QuickBook_DateLabel" xml:space="preserve"><value>التاريخ</value></data>
+  <data name="QuickBook_Submit" xml:space="preserve"><value>عرض الأوقات المتاحة</value></data>
+  <data name="QuickBook_Info" xml:space="preserve"><value>ستُفعَّل شاشة اختيار الأوقات المتاحة كاملةً في اليوم السادس.</value></data>
+  <data name="Home_WhyTitle" xml:space="preserve"><value>لماذا KOKO؟</value></data>
+  <data name="Home_WhySubtitle" xml:space="preserve"><value>نعتني بأصدقائكم الصغار كأنهم فرد من عائلتنا.</value></data>
+  <data name="Why1_Title" xml:space="preserve"><value>أطباء متخصصون</value></data>
+  <data name="Why1_Desc" xml:space="preserve"><value>خبرة واسعة في الجراحة والأمراض الجلدية والحيوانات النادرة والطيور.</value></data>
+  <data name="Why2_Title" xml:space="preserve"><value>عيادة حديثة ومعقمة</value></data>
+  <data name="Why2_Desc" xml:space="preserve"><value>أجهزة تشخيص حديثة وغرف فحص نظيفة توفر بيئة آمنة ومريحة.</value></data>
+  <data name="Why3_Title" xml:space="preserve"><value>حجز إلكتروني سهل</value></data>
+  <data name="Why3_Desc" xml:space="preserve"><value>اختر الوقت المناسب للطبيب وأنشئ طلب موعدك فورًا دون انتظار.</value></data>
+  <data name="Why4_Title" xml:space="preserve"><value>سجل رقمي للقاحات والفحوصات</value></data>
+  <data name="Why4_Desc" xml:space="preserve"><value>تاريخ اللقاحات وملاحظات الفحص الطبي متوفرة دائمًا في حسابك.</value></data>
+  <data name="Home_ServicesTitle" xml:space="preserve"><value>خدماتنا</value></data>
+  <data name="Home_ServicesSubtitle" xml:space="preserve"><value>حلول متكاملة لجميع احتياجات الصحة والعناية بحيوانك الأليف.</value></data>
+  <data name="Common_Minutes" xml:space="preserve"><value>دقيقة</value></data>
+  <data name="Common_Details" xml:space="preserve"><value>التفاصيل</value></data>
+  <data name="Common_ViewAll" xml:space="preserve"><value>عرض الكل</value></data>
+  <data name="Common_ReadMore" xml:space="preserve"><value>اقرأ المزيد</value></data>
+  <data name="Home_VetsTitle" xml:space="preserve"><value>أطباؤنا البيطريون</value></data>
+  <data name="Home_VetsSubtitle" xml:space="preserve"><value>فريق طبي متخصص يجمع بين الخبرة والرفق بالحيوان.</value></data>
+  <data name="Home_TestimonialsTitle" xml:space="preserve"><value>آراء أصحاب الحيوانات</value></data>
+  <data name="Home_TestimonialsSubtitle" xml:space="preserve"><value>ماذا يقول المراجعون الذين وثقوا بعيادتنا.</value></data>
+  <data name="Home_BlogTitle" xml:space="preserve"><value>أحدث مقالات المدونة</value></data>
+  <data name="Home_BlogSubtitle" xml:space="preserve"><value>معلومات ونصائح مفيدة لصحة وعناية الحيوانات الأليفة.</value></data>
+  <data name="Home_CtaTitle" xml:space="preserve"><value>هل حان موعد الفحص الدوري لصديقك الأليف؟</value></data>
+  <data name="Home_CtaSubtitle" xml:space="preserve"><value>احجز موعدك عبر الإنترنت بخطوات بسيطة واترك الباقي لفريقنا المتخصص.</value></data>
+  <data name="About_WorkingHoursTitle" xml:space="preserve"><value>ساعات العمل</value></data>
+  <data name="About_Closed" xml:space="preserve"><value>مغلق</value></data>
+  <data name="About_HoursColumn" xml:space="preserve"><value>الساعات</value></data>
+  <data name="Services_NoResults" xml:space="preserve"><value>لم يتم العثور على خدمات مطابقة لبحثك.</value></data>
+  <data name="Services_ClearSearch" xml:space="preserve"><value>مسح التصفية</value></data>
+  <data name="Services_AvailableVets" xml:space="preserve"><value>الأطباء المقدمون لهذه الخدمة</value></data>
+  <data name="Services_BookThis" xml:space="preserve"><value>احجز موعدًا لهذه الخدمة</value></data>
+  <data name="Vets_Specialties" xml:space="preserve"><value>مجالات التخصص</value></data>
+  <data name="Vets_OfferedServices" xml:space="preserve"><value>الخدمات المقدمة</value></data>
+  <data name="Vets_WeeklySchedule" xml:space="preserve"><value>أوقات التواجد الأسبوعية</value></data>
+  <data name="Common_BackToList" xml:space="preserve"><value>العودة إلى القائمة</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>إغلاق</value></data>
 </root>

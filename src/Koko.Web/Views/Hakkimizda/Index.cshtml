@@ -1,0 +1,57 @@
+@model HakkimizdaViewModel
+@{
+    ViewData["Title"] = L["Nav_About"].Value;
+}
+
+<div class="row g-4 align-items-start">
+    <div class="col-lg-7">
+        <div class="card koko-card p-4 h-100">
+            <h2 class="h4 koko-section-title mb-3">@Model.Ad</h2>
+            <p class="lead text-muted">@Model.HakkimizdaMetni</p>
+            <hr />
+            <ul class="list-unstyled mb-0">
+                <li class="mb-2"><strong>@L["Field_Adres"]:</strong> @Model.Adres</li>
+                <li class="mb-2"><strong>@L["Field_Telefon"]:</strong> <a href="tel:@Model.Telefon.Replace(" ", "")">@Model.Telefon</a></li>
+                <li class="mb-2">
+                    <strong>@L["Field_AcilTelefon"]:</strong>
+                    <span class="badge rounded-pill" style="background-color: var(--koko-red);">@Model.AcilTelefon</span>
+                </li>
+                <li><strong>@L["Field_Eposta"]:</strong> <a href="mailto:@Model.Eposta">@Model.Eposta</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card koko-card p-4">
+            <h2 class="h5 koko-section-title mb-3">@L["About_WorkingHoursTitle"]</h2>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>@L["Field_Gun"]</th>
+                            <th class="text-end">@L["About_HoursColumn"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var s in Model.CalismaSaatleri)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@s.Gun.ToDisplayName(L)</td>
+                                <td class="text-end">
+                                    @if (s.KapaliMi)
+                                    {
+                                        <span class="badge text-bg-secondary">@L["About_Closed"]</span>
+                                    }
+                                    else
+                                    {
+                                        <span>@s.AcilisSaati.ToString("HH:mm") – @s.KapanisSaati.ToString("HH:mm")</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,22 @@
+@model BlogDetayViewModel
+@{
+    ViewData["Title"] = Model.Baslik;
+}
+
+<div class="mb-3">
+    <a asp-action="Index" class="text-decoration-none fw-semibold">&larr; @L["Common_BackToList"]</a>
+</div>
+
+<article class="card koko-card overflow-hidden mx-auto" style="max-width: 840px;">
+    @if (!string.IsNullOrWhiteSpace(Model.GorselYolu))
+    {
+        <img src="@Model.GorselYolu" alt="@Model.Baslik" class="w-100" style="max-height: 320px; object-fit: cover;" />
+    }
+    <div class="card-body p-4 p-md-5">
+        <div class="text-muted small mb-2">@Model.YayinTarihi.ToString("yyyy-MM-dd")</div>
+        <h2 class="h3 koko-section-title mb-3">@Model.Baslik</h2>
+        <p class="lead fw-semibold text-secondary">@Model.Ozet</p>
+        <hr />
+        <div class="lh-lg" style="white-space: pre-line;">@Model.Icerik</div>
+    </div>
+</article>

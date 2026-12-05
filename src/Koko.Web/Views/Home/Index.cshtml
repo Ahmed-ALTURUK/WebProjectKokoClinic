@@ -1,7 +1,269 @@
+@model HomeViewModel
 @{
     ViewData["Title"] = L["Nav_Home"].Value;
+    string IconPath(string ikonAdi) => ikonAdi switch
+    {
+        "stethoscope" or "syringe" or "scissors" or "tooth" or "grooming" => $"/img/icon-{ikonAdi}.svg",
+        _ => "/img/icon-paw.svg"
+    };
 }
 
-<div class="text-center my-5">
-    <h1 class="display-5" style="color: var(--koko-dark);">@L["Home_Welcome"]</h1>
-</div>
+@* 1) Hero Carousel (3 slides, big quoted headline + white rounded CTA) *@
+@section Hero {
+    <section class="koko-hero">
+        <div class="container">
+            <div id="kokoHeroCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators mb-0">
+                    <button type="button" data-bs-target="#kokoHeroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="1"></button>
+                    <button type="button" data-bs-target="#kokoHeroCarousel" data-bs-slide-to="1" aria-label="2"></button>
+                    <button type="button" data-bs-target="#kokoHeroCarousel" data-bs-slide-to="2" aria-label="3"></button>
+                </div>
+
+                <div class="carousel-inner py-3">
+                    <div class="carousel-item active">
+                        <div class="row align-items-center g-4">
+                            <div class="col-lg-7 text-center text-lg-start">
+                                <h1 class="koko-hero-headline mb-3">@L["Hero1_Title"]</h1>
+                                <p class="lead opacity-90 mb-4">@L["Hero1_Sub"]</p>
+                                <a class="koko-hero-cta" asp-controller="Randevu" asp-action="Al">@L["Hero1_Cta"]</a>
+                            </div>
+                            <div class="col-lg-5 text-center">
+                                <img src="~/img/hero-1.svg" alt="@L["App_Name"]" class="koko-hero-img" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <div class="row align-items-center g-4">
+                            <div class="col-lg-7 text-center text-lg-start">
+                                <h2 class="koko-hero-headline mb-3">@L["Hero2_Title"]</h2>
+                                <p class="lead opacity-90 mb-4">@L["Hero2_Sub"]</p>
+                                <a class="koko-hero-cta" asp-controller="Hizmetler" asp-action="Index">@L["Hero2_Cta"]</a>
+                            </div>
+                            <div class="col-lg-5 text-center">
+                                <img src="~/img/hero-2.svg" alt="@L["Home_ServicesTitle"]" class="koko-hero-img" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <div class="row align-items-center g-4">
+                            <div class="col-lg-7 text-center text-lg-start">
+                                <h2 class="koko-hero-headline mb-3">@L["Hero3_Title"]</h2>
+                                <p class="lead opacity-90 mb-4">@L["Hero3_Sub"]</p>
+                                <a class="koko-hero-cta" asp-controller="Veterinerler" asp-action="Index">@L["Hero3_Cta"]</a>
+                            </div>
+                            <div class="col-lg-5 text-center">
+                                <img src="~/img/hero-3.svg" alt="@L["Home_VetsTitle"]" class="koko-hero-img" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+@* 2) Quick Appointment Widget (service select + date -> Randevu Al; login required) *@
+<section class="koko-quick-widget shadow p-4 mb-5">
+    <form method="get" asp-controller="Randevu" asp-action="Al" class="row g-3 align-items-end">
+        <div class="col-lg-3">
+            <h2 class="h5 koko-section-title mb-1">@L["QuickBook_Title"]</h2>
+            <p class="text-muted small mb-0">@L["Home_WhySubtitle"]</p>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <label for="quickHizmet" class="form-label fw-semibold small mb-1">@L["QuickBook_ServiceLabel"]</label>
+            <select id="quickHizmet" name="hizmetId" class="form-select">
+                @foreach (var h in Model.Hizmetler)
+                {
+                    <option value="@h.Id">@h.Ad (@h.SureDakika @L["Common_Minutes"] — @h.Ucret.ToString("0.##") ₺)</option>
+                }
+            </select>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <label for="quickTarih" class="form-label fw-semibold small mb-1">@L["QuickBook_DateLabel"]</label>
+            <input id="quickTarih" type="date" name="tarih"
+                   value="@Model.VarsayilanTarih.ToString("yyyy-MM-dd")"
+                   min="@DateOnly.FromDateTime(DateTime.Today).ToString("yyyy-MM-dd")"
+                   class="form-control" />
+        </div>
+        <div class="col-lg-2 d-grid">
+            <button type="submit" class="btn koko-btn-green py-2">@L["QuickBook_Submit"]</button>
+        </div>
+    </form>
+</section>
+
+@* 3) "Neden KOKO?" *@
+<section class="my-5">
+    <div class="text-center mb-4">
+        <h2 class="koko-section-title">@L["Home_WhyTitle"]</h2>
+        <p class="text-muted">@L["Home_WhySubtitle"]</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+            <div class="card koko-card h-100 p-4 text-center">
+                <div class="koko-why-icon mx-auto mb-3">01</div>
+                <h3 class="h6 fw-bold">@L["Why1_Title"]</h3>
+                <p class="text-muted small mb-0">@L["Why1_Desc"]</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card koko-card h-100 p-4 text-center">
+                <div class="koko-why-icon mx-auto mb-3">02</div>
+                <h3 class="h6 fw-bold">@L["Why2_Title"]</h3>
+                <p class="text-muted small mb-0">@L["Why2_Desc"]</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card koko-card h-100 p-4 text-center">
+                <div class="koko-why-icon mx-auto mb-3">03</div>
+                <h3 class="h6 fw-bold">@L["Why3_Title"]</h3>
+                <p class="text-muted small mb-0">@L["Why3_Desc"]</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card koko-card h-100 p-4 text-center">
+                <div class="koko-why-icon mx-auto mb-3">04</div>
+                <h3 class="h6 fw-bold">@L["Why4_Title"]</h3>
+                <p class="text-muted small mb-0">@L["Why4_Desc"]</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* 4) Services Grid from DB *@
+<section class="my-5 py-4 px-3 px-md-4 rounded-4" style="background-color: var(--koko-light);">
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+        <div>
+            <h2 class="koko-section-title mb-1">@L["Home_ServicesTitle"]</h2>
+            <p class="text-muted mb-0">@L["Home_ServicesSubtitle"]</p>
+        </div>
+        <a asp-controller="Hizmetler" asp-action="Index" class="btn btn-outline-primary rounded-pill px-4">@L["Common_ViewAll"]</a>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var h in Model.Hizmetler)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card koko-card h-100 p-4 bg-white">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <img src="@IconPath(h.IkonAdi)" alt="@h.Ad" width="52" height="52" />
+                        <div>
+                            <h3 class="h5 fw-bold mb-1">@h.Ad</h3>
+                            <span class="badge rounded-pill text-bg-light border">
+                                @h.SureDakika @L["Common_Minutes"] · @h.Ucret.ToString("0.##") ₺
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-muted small flex-grow-1">@h.Aciklama</p>
+                    <div>
+                        <a asp-controller="Hizmetler" asp-action="Detay" asp-route-id="@h.Id"
+                           class="fw-semibold text-decoration-none">@L["Common_Details"] &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@* 5) Our Vets from DB *@
+<section class="my-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+        <div>
+            <h2 class="koko-section-title mb-1">@L["Home_VetsTitle"]</h2>
+            <p class="text-muted mb-0">@L["Home_VetsSubtitle"]</p>
+        </div>
+        <a asp-controller="Veterinerler" asp-action="Index" class="btn btn-outline-primary rounded-pill px-4">@L["Common_ViewAll"]</a>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var v in Model.Veterinerler)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card koko-card h-100 overflow-hidden">
+                    <img src="@(string.IsNullOrWhiteSpace(v.FotografYolu) ? "/img/vet-1.svg" : v.FotografYolu)"
+                         alt="@v.AdSoyad" class="koko-vet-img" />
+                    <div class="card-body p-4 d-flex flex-column">
+                        <h3 class="h5 fw-bold mb-1">@v.AdSoyad</h3>
+                        <p class="text-primary fw-semibold small mb-2">@v.Unvan</p>
+                        <div class="d-flex flex-wrap gap-1 mb-3">
+                            @foreach (var u in v.Uzmanliklar)
+                            {
+                                <span class="badge rounded-pill" style="background-color: #eaf4fb; color: var(--koko-dark);">@u</span>
+                            }
+                        </div>
+                        <div class="mt-auto">
+                            <a asp-controller="Veterinerler" asp-action="Detay" asp-route-id="@v.Id"
+                               class="btn btn-sm btn-outline-primary rounded-pill px-3">@L["Common_Details"]</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@* 6) Testimonials (YayindaMi only) *@
+<section class="my-5 py-4 px-3 px-md-4 rounded-4" style="background-color: #eaf4fb;">
+    <div class="text-center mb-4">
+        <h2 class="koko-section-title mb-1">@L["Home_TestimonialsTitle"]</h2>
+        <p class="text-muted mb-0">@L["Home_TestimonialsSubtitle"]</p>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var y in Model.Yorumlar)
+        {
+            <div class="col-md-6 col-lg-3">
+                <div class="card koko-card h-100 p-4 bg-white">
+                    <div class="koko-stars mb-2" aria-label="@y.Puan / 5">
+                        @(new string('★', y.Puan))@(new string('☆', Math.Max(0, 5 - y.Puan)))
+                    </div>
+                    <p class="small text-muted fst-italic flex-grow-1">“@y.Yorum”</p>
+                    <div class="fw-bold small text-dark">— @y.AdSoyad</div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@* 7) Latest 3 Blog Posts *@
+<section class="my-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+        <div>
+            <h2 class="koko-section-title mb-1">@L["Home_BlogTitle"]</h2>
+            <p class="text-muted mb-0">@L["Home_BlogSubtitle"]</p>
+        </div>
+        <a asp-controller="Blog" asp-action="Index" class="btn btn-outline-primary rounded-pill px-4">@L["Common_ViewAll"]</a>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var b in Model.SonBlogYazilari)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card koko-card h-100 overflow-hidden">
+                    <img src="@(string.IsNullOrWhiteSpace(b.GorselYolu) ? "/img/blog-1.svg" : b.GorselYolu)"
+                         alt="@b.Baslik" class="koko-blog-img" />
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="text-muted small mb-2">@b.YayinTarihi.ToString("yyyy-MM-dd")</div>
+                        <h3 class="h5 fw-bold mb-2">@b.Baslik</h3>
+                        <p class="text-muted small flex-grow-1">@b.Ozet</p>
+                        <div>
+                            <a asp-controller="Blog" asp-action="Detay" asp-route-id="@b.Id"
+                               class="fw-semibold text-decoration-none">@L["Common_ReadMore"] &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@* 8) CTA Banner *@
+<section class="koko-cta-banner p-4 p-md-5 my-5 text-center shadow">
+    <h2 class="fw-bold mb-2">@L["Home_CtaTitle"]</h2>
+    <p class="opacity-90 mb-4 mx-auto" style="max-width: 620px;">@L["Home_CtaSubtitle"]</p>
+    <a asp-controller="Randevu" asp-action="Al" class="koko-hero-cta">
+        <img src="~/img/paw.svg" alt="" width="18" height="18" style="filter: invert(22%) sepia(85%) saturate(1800%) hue-rotate(205deg);" />
+        <span>@L["Nav_BookAppointment"]</span>
+    </a>
+</section>

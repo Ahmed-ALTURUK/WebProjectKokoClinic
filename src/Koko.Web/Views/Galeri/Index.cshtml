@@ -1,0 +1,49 @@
+@model List<GaleriFotoViewModel>
+@{
+    ViewData["Title"] = L["Nav_Gallery"].Value;
+}
+
+<div class="row g-4">
+    @foreach (var g in Model)
+    {
+        <div class="col-sm-6 col-lg-4">
+            <button type="button"
+                    class="card koko-card w-100 border-0 p-0 overflow-hidden text-start bg-white shadow-sm koko-gallery-btn"
+                    data-bs-toggle="modal"
+                    data-bs-target="#galeriLightboxModal"
+                    data-img="@g.GorselYolu"
+                    data-title="@g.Baslik">
+                <img src="@g.GorselYolu" alt="@g.Baslik" class="w-100" style="height: 210px; object-fit: cover;" />
+                <div class="p-3 fw-semibold text-dark">@g.Baslik</div>
+            </button>
+        </div>
+    }
+</div>
+
+@* Bootstrap Modal Lightbox *@
+<div class="modal fade" id="galeriLightboxModal" tabindex="-1" aria-labelledby="galeriLightboxTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4 overflow-hidden">
+            <div class="modal-header">
+                <h2 class="modal-title h5 fw-bold mb-0" id="galeriLightboxTitle"></h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@L["Common_Close"]"></button>
+            </div>
+            <div class="modal-body p-0 text-center bg-light">
+                <img id="galeriLightboxImg" src="" alt="" class="img-fluid w-100" style="max-height: 70vh; object-fit: contain;" />
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Populate the modal image and title when any gallery card is clicked.
+        document.getElementById('galeriLightboxModal')?.addEventListener('show.bs.modal', function (event) {
+            var trigger = event.relatedTarget;
+            if (!trigger) return;
+            document.getElementById('galeriLightboxImg').src = trigger.getAttribute('data-img') || '';
+            document.getElementById('galeriLightboxImg').alt = trigger.getAttribute('data-title') || '';
+            document.getElementById('galeriLightboxTitle').textContent = trigger.getAttribute('data-title') || '';
+        });
+    </script>
+}
