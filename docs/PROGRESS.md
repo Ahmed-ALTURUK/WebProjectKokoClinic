@@ -1,12 +1,12 @@
 # KOKO — Progress
 
 ## Current status
-- Current day: Day 1 — Foundation (In progress: steps 1-4 of 7 done)
+- Current day: Day 1 — Foundation (Done) — next: Day 2
 - Last updated: 2026-12-06 by Antigravity
-- Build: OK (0 warnings) · Tests: 1/1 · Last migration: —
+- Build: OK (0 warnings) · Tests: 11/11 · Last migration: Initial_Identity
 
 ## Day checklist
-- [ ] Day 1 — Foundation
+- [x] Day 1 — Foundation
 - [ ] Day 2 — Data model & seed
 - [ ] Day 3 — Design & public pages
 - [ ] Day 4 — Admin panel
@@ -36,7 +36,7 @@
 - Decision (Bilal): plan files stay at the repository root: `KOKO_Veteriner_Proje_Plani.md` (= PLAN.md) and `AGENT_GUIDE.md`. The "Related files" block in AGENTS.md points to these real paths.
 - No .NET solution created (Day 1).
 
-### Day 1 — Foundation — 2026-12-06 (in progress)
+### Day 1 — Foundation — 2026-12-06 (Done)
 - Done:
   - Prerequisites fixed: Node.js LTS v26.14.0 installed (winget). LocalDB works (instance `MSSQLLocalDB`, SQL 2019/2025); `SqlLocalDB.exe` is not on PATH — use `C:\Program Files\Microsoft SQL Server\170\Tools\Binn\SqlLocalDB.exe`.
   - `README.md` created with the header placeholders (student must make the first commit).
@@ -44,25 +44,32 @@
   - Step 2: NuGet packages added. Koko.Web: Microsoft.EntityFrameworkCore.SqlServer/Tools/Design, Microsoft.AspNetCore.Identity.EntityFrameworkCore, Microsoft.AspNetCore.Identity.UI, Microsoft.AspNetCore.OpenApi (all 10.0.15), ModelContextProtocol.AspNetCore 2.4.1, Swashbuckle.AspNetCore.SwaggerUI 11.0.1 (Swagger UI chosen for API docs). Koko.Tests: Microsoft.EntityFrameworkCore.Sqlite 10.0.15.
   - Step 3: `Models/Entities/ApplicationUser.cs` (IdentityUser + AdSoyad required ≤100, Telefon ≤20), `Data/AppDbContext.cs` (IdentityDbContext<ApplicationUser>), `ConnectionStrings:DefaultConnection` in appsettings.json (LocalDB, Trusted_Connection, DB `KokoVet`), `AddDbContext<AppDbContext>(UseSqlServer)` in Program.cs, `dotnet user-secrets init` (UserSecretsId added to Koko.Web.csproj). No secrets stored.
   - Step 4: `Models/Roles.cs` (Admin, Veteriner, Uye constants), Identity in Program.cs (`AddDefaultIdentity<ApplicationUser>` + `AddRoles<IdentityRole>` + `AddEntityFrameworkStores`, policy: RequiredLength=3, no digit/upper/lower/symbol, RequireConfirmedAccount=false), `AddRazorPages`/`MapRazorPages`/`UseAuthentication`, `Data/Seed/DbSeeder.cs` (`SeedAsync`: MigrateAsync, roles, admin from `Seed:AdminEmail`/`Seed:AdminPassword` in appsettings.json; idempotent), migration `Initial_Identity` created and applied (DB `KokoVet`).
-- Not done: steps 5–7. Also: "new self-registered users get role Uye" is only possible once the Register page exists — it will be done in Day 3 step 5 (Register page assigns `Roles.Uye`); logged here as a deferred item.
-- Verification: build OK (0 warnings), tests 1/1, migration `Initial_Identity` applied; app started on http://localhost:5199 (home 200), DB has 3 roles + admin user in role Admin.
-- Decisions: `dotnet add package` picked EF Core 11.0.0 (needs net11.0) — all EF/Identity/OpenApi packages were pinned to 10.0.15 to match net10.0 (AGENTS.md says EF Core 10). Also used `dotnet new sln --format sln` because .NET 10 defaults to .slnx and the plan says Koko.sln.
+  - Step 5: Localization. `Localization/SharedResource.cs` (marker class, namespace Koko.Web), resx in `Localization/Resources/` (`SharedResource.resx` = Turkish default/neutral, `.en.resx`, `.ar.resx`; 11 keys: App_Name, Nav_*, Footer_Rights, Home_Welcome, Validation_Required/MaxLength, Field_AdSoyad/Telefon), `Localization/AppCultures.cs` (Supported tr/en/ar, Default tr, IsRtl), `Localization/EnumExtensions.cs` (`ToDisplayName(IStringLocalizer)`, key `<EnumType>_<Value>`), `Localization/InvariantDecimalModelBinder.cs` (+Provider, inserted at index 0), `Controllers/LanguageController.cs` (`Set(culture, returnUrl)`, cookie `.AspNetCore.Culture`, `Url.IsLocalUrl` check), Program.cs (`AddLocalization` ResourcesPath, `AddViewLocalization`, `AddDataAnnotationsLocalization` -> SharedResource, `UseRequestLocalization` with cookie provider only), `Views/_ViewImports.cshtml` (`@inject IStringLocalizer<SharedResource> L`), `ApplicationUser` attributes now use resource keys. Tests: `tests/Koko.Tests/LocalizationTests.cs` (10 tests).
+  - Step 6: `Views/Shared/_Layout.cshtml` rewritten (`<html lang dir>` from `CultureInfo.CurrentUICulture` + `AppCultures.IsRtl`; `bootstrap.rtl.min.css` + Cairo for ar, `bootstrap.min.css` + Montserrat otherwise; navbar with Home link; TR | EN | AR switcher calling `Language/Set` with current URL as returnUrl; footer with `L[...]`), `wwwroot/css/site.css` (KOKO CSS variables, fonts, navbar, switcher, footer, btn-primary), `Views/Home/Index.cshtml` (localized welcome). Removed Privacy link and the unused `Koko.Web.styles.css` link from the layout.
+  - Extra (found during final check): the default Identity UI Login page threw 500 because it needs `_LoginPartial`; added `Views/Shared/_LoginPartial.cshtml` (Register/Login links or user email + Logout button, localized) and included it in `_Layout.cshtml`. Day 3 will restyle the Identity pages.
+  - Step 7: `README.md` updated: header placeholder table kept, Turkish "Kurulum" section added (prerequisites, user-secrets, `dotnet ef database update`, `dotnet run`, `dotnet test`, admin account, languages).
+- Not done: nothing in Day 1. Deferred: "new self-registered users get role Uye" needs the Register page — Day 3 step 5 (Register page assigns `Roles.Uye`).
+- Verification (end of day): clean build OK (0 warnings), tests 11/11, `dotnet ef database update` OK (`Initial_Identity`, no pending model changes), app starts; home renders in tr (ltr), en (ltr), ar (rtl + bootstrap.rtl); admin login via /Identity/Account/Login with seeded credentials -> 302 to `/` and the email shows in the navbar.
+- Done-when check: app runs ✅ · AR = RTL ✅ · admin logs in ✅ · build/test pass ✅. Checklist: site opens + 3 languages ✅ · admin login ✅ · DB `KokoVet` with Identity tables ✅ · PROGRESS.md updated ✅.
+- Decisions: fonts Montserrat/Cairo are loaded from Google Fonts (CSS link, fonts only; images stay local). `dotnet add package` picked EF Core 11.0.0 (needs net11.0) — all EF/Identity/OpenApi packages were pinned to 10.0.15 to match net10.0 (AGENTS.md says EF Core 10). Also used `dotnet new sln --format sln` because .NET 10 defaults to .slnx and the plan says Koko.sln.
 - Notes: in this agent's sandbox, restore/test/EF/LocalDB need to run outside the sandbox (NuGet and LocalDB access).
 - How to test: `dotnet build Koko.sln` then `dotnet test Koko.sln`.
-- Suggested commit message(s): `Proje iskeleti ve test projesi eklendi` · `NuGet paketleri eklendi` · `ApplicationUser, AppDbContext ve baglanti dizesi eklendi`
+- Suggested commit message(s): single end-of-day commit (student's choice): `Proje iskeleti, Identity, roller ve çoklu dil altyapısı`
 
 ## Key locations
 - Business rules: —
 - Auth/ownership: Identity in `src/Koko.Web/Program.cs`; roles in `Models/Roles.cs`; seeding in `Data/Seed/DbSeeder.cs`
 - API: —
 - MCP: —
-- Localization: —
-- Seed data: —
+- Localization: `src/Koko.Web/Localization/` (SharedResource, AppCultures, EnumExtensions, binder) + `Localization/Resources/*.resx`; `Controllers/LanguageController.cs`
+- Seed data: `src/Koko.Web/Data/Seed/DbSeeder.cs` (roles + admin only so far; admin email/password in `appsettings.json` `Seed:*`)
 
 ## Open issues / known bugs
-- Student must make the first commit (README.md now exists).
+- Student: commit Day 1 work (nothing committed yet by the agent; README.md exists).
+- `Seed:AdminEmail` is still the placeholder `OGRENCI_NO@sakarya.edu.tr` (set the real one before Day 10).
 - (Resolved 2026-12-06: Node.js installed; LocalDB works via full path.)
 
 ## Next steps
-1. Day 1 step 5: localization infrastructure (SharedResource, resx tr/en/ar, RequestLocalization, LanguageController, enum helper, decimal binder).
-2. Then steps 6–7 of Day 1.
+1. Start Day 2 — Data model & seed (entities, configurations, migration `DomainModel`, extended DbSeeder, seeder test, docs/ER.md).
+2. Day 3 step 5: Register page must assign role `Uye`; restyle Identity pages.
+3. Later: localize built-in model-binding error messages (e.g. "value is invalid") — not covered yet.

@@ -1,7 +1,10 @@
 using Koko.Web.Data;
 using Koko.Web.Data.Seed;
+using Koko.Web;
+using Koko.Web.Localization;
 using Koko.Web.Models.Entities;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -25,8 +28,19 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<AppDbContext>();
 
+// Localization: texts come from Localization/Resources/SharedResource*.resx
+builder.Services.AddLocalization(options => options.ResourcesPath = "Localization/Resources");
+
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+    {
+        // Read decimals (Kilo, Ucret) with the invariant culture in every language.
+        options.ModelBinderProviders.Insert(0, new InvariantDecimalModelBinderProvider());
+    })
+    .AddViewLocalization()
+    // Validation messages (ErrorMessage = "Key") are looked up in SharedResource too.
+    .AddDataAnnotationsLocalization(options =>
+        options.DataAnnotationLocalizerProvider = (type, factory) => factory.Create(typeof(SharedResource)));
 builder.Services.AddRazorPages(); // needed for the Identity UI pages
 
 var app = builder.Build();
@@ -46,6 +60,16 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Pick the language for each request. Turkish is the default; only the cookie is used.
+var localizationOptions = new RequestLocalizationOptions()
+    .SetDefaultCulture(AppCultures.Default)
+    .AddSupportedCultures(AppCultures.Supported)
+    .AddSupportedUICultures(AppCultures.Supported);
+localizationOptions.RequestCultureProviders.Clear();
+localizationOptions.RequestCultureProviders.Add(new CookieRequestCultureProvider());
+app.UseRequestLocalization(localizationOptions);
+
 app.UseRouting();
 
 app.UseAuthentication();
