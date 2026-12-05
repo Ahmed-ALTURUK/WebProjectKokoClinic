@@ -13,6 +13,75 @@
   <data name="Home_Welcome" xml:space="preserve"><value>Welcome to KOKO Veterinary Clinic</value></data>
   <data name="Validation_Required" xml:space="preserve"><value>The {0} field is required.</value></data>
   <data name="Validation_MaxLength" xml:space="preserve"><value>{0} must be at most {1} characters.</value></data>
+  <data name="Validation_Range" xml:space="preserve"><value>{0} must be between {1} and {2}.</value></data>
+  <data name="Validation_Email" xml:space="preserve"><value>Please enter a valid email address.</value></data>
+  <data name="EvcilHayvanTuru_Kedi" xml:space="preserve"><value>Cat</value></data>
+  <data name="EvcilHayvanTuru_Kopek" xml:space="preserve"><value>Dog</value></data>
+  <data name="EvcilHayvanTuru_Kus" xml:space="preserve"><value>Bird</value></data>
+  <data name="EvcilHayvanTuru_Tavsan" xml:space="preserve"><value>Rabbit</value></data>
+  <data name="EvcilHayvanTuru_Hamster" xml:space="preserve"><value>Hamster</value></data>
+  <data name="EvcilHayvanTuru_Surungen" xml:space="preserve"><value>Reptile</value></data>
+  <data name="EvcilHayvanTuru_Diger" xml:space="preserve"><value>Other</value></data>
+  <data name="RandevuDurumu_Bekliyor" xml:space="preserve"><value>Pending</value></data>
+  <data name="RandevuDurumu_Onaylandi" xml:space="preserve"><value>Approved</value></data>
+  <data name="RandevuDurumu_Reddedildi" xml:space="preserve"><value>Rejected</value></data>
+  <data name="RandevuDurumu_Tamamlandi" xml:space="preserve"><value>Completed</value></data>
+  <data name="DayOfWeek_Monday" xml:space="preserve"><value>Monday</value></data>
+  <data name="DayOfWeek_Tuesday" xml:space="preserve"><value>Tuesday</value></data>
+  <data name="DayOfWeek_Wednesday" xml:space="preserve"><value>Wednesday</value></data>
+  <data name="DayOfWeek_Thursday" xml:space="preserve"><value>Thursday</value></data>
+  <data name="DayOfWeek_Friday" xml:space="preserve"><value>Friday</value></data>
+  <data name="DayOfWeek_Saturday" xml:space="preserve"><value>Saturday</value></data>
+  <data name="DayOfWeek_Sunday" xml:space="preserve"><value>Sunday</value></data>
   <data name="Field_AdSoyad" xml:space="preserve"><value>Full name</value></data>
   <data name="Field_Telefon" xml:space="preserve"><value>Phone</value></data>
+  <data name="Field_Ad" xml:space="preserve"><value>Name</value></data>
+  <data name="Field_Adres" xml:space="preserve"><value>Address</value></data>
+  <data name="Field_AcilTelefon" xml:space="preserve"><value>Emergency Phone</value></data>
+  <data name="Field_Eposta" xml:space="preserve"><value>Email</value></data>
+  <data name="Field_HakkimizdaMetni" xml:space="preserve"><value>About Text</value></data>
+  <data name="Field_Gun" xml:space="preserve"><value>Day</value></data>
+  <data name="Field_AcilisSaati" xml:space="preserve"><value>Opening Time</value></data>
+  <data name="Field_KapanisSaati" xml:space="preserve"><value>Closing Time</value></data>
+  <data name="Field_KapaliMi" xml:space="preserve"><value>Closed?</value></data>
+  <data name="Field_Aciklama" xml:space="preserve"><value>Description</value></data>
+  <data name="Field_SureDakika" xml:space="preserve"><value>Duration (Minutes)</value></data>
+  <data name="Field_Ucret" xml:space="preserve"><value>Price</value></data>
+  <data name="Field_IkonAdi" xml:space="preserve"><value>Icon Name</value></data>
+  <data name="Field_AktifMi" xml:space="preserve"><value>Active?</value></data>
+  <data name="Field_Unvan" xml:space="preserve"><value>Title</value></data>
+  <data name="Field_Biyografi" xml:space="preserve"><value>Biography</value></data>
+  <data name="Field_FotografYolu" xml:space="preserve"><value>Photo</value></data>
+  <data name="Field_BaslangicSaati" xml:space="preserve"><value>Start Time</value></data>
+  <data name="Field_BitisSaati" xml:space="preserve"><value>End Time</value></data>
+  <data name="Field_Tur" xml:space="preserve"><value>Species</value></data>
+  <data name="Field_Irk" xml:space="preserve"><value>Breed</value></data>
+  <data name="Field_DogumTarihi" xml:space="preserve"><value>Birth Date</value></data>
+  <data name="Field_Kilo" xml:space="preserve"><value>Weight (kg)</value></data>
+  <data name="Field_AsiAdi" xml:space="preserve"><value>Vaccine Name</value></data>
+  <data name="Field_YapildigiTarih" xml:space="preserve"><value>Date Administered</value></data>
+  <data name="Field_SonrakiDozTarihi" xml:space="preserve"><value>Next Dose Date</value></data>
+  <data name="Field_Notlar" xml:space="preserve"><value>Notes</value></data>
+  <data name="Field_Baslangic" xml:space="preserve"><value>Start</value></data>
+  <data name="Field_Bitis" xml:space="preserve"><value>End</value></data>
+  <data name="Field_Durum" xml:space="preserve"><value>Status</value></data>
+  <data name="Field_SahipNotu" xml:space="preserve"><value>Owner Note</value></data>
+  <data name="Field_RedNedeni" xml:space="preserve"><value>Rejection Reason</value></data>
+  <data name="Field_Bulgular" xml:space="preserve"><value>Findings</value></data>
+  <data name="Field_Tani" xml:space="preserve"><value>Diagnosis</value></data>
+  <data name="Field_Tedavi" xml:space="preserve"><value>Treatment</value></data>
+  <data name="Field_Tarih" xml:space="preserve"><value>Date</value></data>
+  <data name="Field_Baslik" xml:space="preserve"><value>Title</value></data>
+  <data name="Field_Ozet" xml:space="preserve"><value>Summary</value></data>
+  <data name="Field_Icerik" xml:space="preserve"><value>Content</value></data>
+  <data name="Field_GorselYolu" xml:space="preserve"><value>Image</value></data>
+  <data name="Field_YayinTarihi" xml:space="preserve"><value>Published Date</value></data>
+  <data name="Field_Soru" xml:space="preserve"><value>Question</value></data>
+  <data name="Field_Cevap" xml:space="preserve"><value>Answer</value></data>
+  <data name="Field_Sira" xml:space="preserve"><value>Order</value></data>
+  <data name="Field_Yorum" xml:space="preserve"><value>Review</value></data>
+  <data name="Field_Puan" xml:space="preserve"><value>Rating</value></data>
+  <data name="Field_YayindaMi" xml:space="preserve"><value>Published?</value></data>
+  <data name="Field_Konu" xml:space="preserve"><value>Subject</value></data>
+  <data name="Field_Mesaj" xml:space="preserve"><value>Message</value></data>
 </root>

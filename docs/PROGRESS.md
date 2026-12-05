@@ -1,9 +1,9 @@
 # KOKO — Progress
 
 ## Current status
-- Current day: Day 1 — Foundation (Done) — next: Day 2
+- Current day: Day 2 — Data model & seed (In progress: step 1 of 5 done)
 - Last updated: 2026-12-06 by Antigravity
-- Build: OK (0 warnings) · Tests: 11/11 · Last migration: Initial_Identity
+- Build: OK (0 warnings) · Tests: 15/15 · Last migration: Initial_Identity
 
 ## Day checklist
 - [x] Day 1 — Foundation
@@ -56,6 +56,17 @@
 - How to test: `dotnet build Koko.sln` then `dotnet test Koko.sln`.
 - Suggested commit message(s): single end-of-day commit (student's choice): `Proje iskeleti, Identity, roller ve çoklu dil altyapısı`
 
+### Day 2 — Data model & seed — 2026-12-06 (in progress)
+- Done:
+  - Step 1: Created all domain enums in `Models/Enums/` (`EvcilHayvanTuru`, `RandevuDurumu`) and all 16 domain entities in `Models/Entities/` (`KisiselErisimAnahtari`, `KlinikBilgi`, `KlinikCalismaSaati`, `Hizmet`, `UzmanlikAlani`, `Veteriner`, `VeterinerMusaitlik`, `EvcilHayvan`, `AsiKaydi`, `Randevu`, `MuayeneNotu`, `BlogYazisi`, `Sss`, `MusteriYorumu`, `GaleriFoto`, `IletisimMesaji`) with DataAnnotations using resource keys (`Validation_Required`, `Validation_MaxLength`, `Validation_Range`, `Validation_Email`, `Field_*`) and culture-safe `[Range]` on decimal properties (`ParseLimitsInInvariantCulture = true, ConvertValueInInvariantCulture = true`).
+  - Added localized validation, enum (`EvcilHayvanTuru_*`, `RandevuDurumu_*`, `DayOfWeek_*`), and field (`Field_*`) keys across `SharedResource.resx`, `SharedResource.en.resx`, and `SharedResource.ar.resx` (78 keys in sync).
+  - Added `tests/Koko.Tests/EntityValidationTests.cs` (4 tests verifying decimal & int range validation across `tr`, `en`, `ar`).
+- Not done: steps 2–5 (`Data/Configurations` + `AppDbContext` DbSets + `DomainModel` migration; extended `DbSeeder`; SQLite idempotency test; `docs/ER.md`).
+- Verification: build OK (0 warnings), tests 15/15, no EF model change yet (`DomainModel` migration is Step 2).
+- Decisions: used `DateOnly` for `AsiKaydi.YapildigiTarih` and `DateOnly?` for `SonrakiDozTarihi` (matches `EvcilHayvan.DogumTarihi` and HTML `<input type="date">`); used `ParseLimitsInInvariantCulture` + `ConvertValueInInvariantCulture` on decimal `[Range]` attributes so validation works identically in `tr`, `en`, and `ar`.
+- How to test: `dotnet build Koko.sln` and `dotnet test Koko.sln`.
+- Suggested commit message(s): `Domain varlıkları, enum'lar ve doğrulama çevirileri eklendi`
+
 ## Key locations
 - Business rules: —
 - Auth/ownership: Identity in `src/Koko.Web/Program.cs`; roles in `Models/Roles.cs`; seeding in `Data/Seed/DbSeeder.cs`
@@ -65,11 +76,11 @@
 - Seed data: `src/Koko.Web/Data/Seed/DbSeeder.cs` (roles + admin only so far; admin email/password in `appsettings.json` `Seed:*`)
 
 ## Open issues / known bugs
-- Student: commit Day 1 work (nothing committed yet by the agent; README.md exists).
 - `Seed:AdminEmail` is still the placeholder `OGRENCI_NO@sakarya.edu.tr` (set the real one before Day 10).
-- (Resolved 2026-12-06: Node.js installed; LocalDB works via full path.)
+- (Resolved 2026-12-06: Node.js installed; LocalDB works via full path; Day 1 committed as `31d7f96`.)
 
 ## Next steps
-1. Start Day 2 — Data model & seed (entities, configurations, migration `DomainModel`, extended DbSeeder, seeder test, docs/ER.md).
-2. Day 3 step 5: Register page must assign role `Uye`; restyle Identity pages.
-3. Later: localize built-in model-binding error messages (e.g. "value is invalid") — not covered yet.
+1. Day 2 step 2: Fluent configurations in `Data/Configurations/`, add `DbSet`s to `AppDbContext` + navigation collections on `ApplicationUser`, add indexes on `Randevu`, create and apply migration `DomainModel`.
+2. Then steps 3–5 of Day 2 (extended `DbSeeder`, SQLite seeder idempotency test, `docs/ER.md`).
+3. Day 3 step 5: Register page must assign role `Uye`; restyle Identity pages.
+4. Later: localize built-in model-binding error messages (e.g. "value is invalid") — not covered yet.

@@ -13,6 +13,75 @@
   <data name="Home_Welcome" xml:space="preserve"><value>مرحبًا بكم في عيادة كوكو البيطرية</value></data>
   <data name="Validation_Required" xml:space="preserve"><value>الحقل {0} مطلوب.</value></data>
   <data name="Validation_MaxLength" xml:space="preserve"><value>يجب ألا يزيد {0} عن {1} حرفًا.</value></data>
+  <data name="Validation_Range" xml:space="preserve"><value>يجب أن يكون {0} بين {1} و{2}.</value></data>
+  <data name="Validation_Email" xml:space="preserve"><value>يرجى إدخال بريد إلكتروني صالح.</value></data>
+  <data name="EvcilHayvanTuru_Kedi" xml:space="preserve"><value>قطة</value></data>
+  <data name="EvcilHayvanTuru_Kopek" xml:space="preserve"><value>كلب</value></data>
+  <data name="EvcilHayvanTuru_Kus" xml:space="preserve"><value>طائر</value></data>
+  <data name="EvcilHayvanTuru_Tavsan" xml:space="preserve"><value>أرنب</value></data>
+  <data name="EvcilHayvanTuru_Hamster" xml:space="preserve"><value>هامستر</value></data>
+  <data name="EvcilHayvanTuru_Surungen" xml:space="preserve"><value>زواحف</value></data>
+  <data name="EvcilHayvanTuru_Diger" xml:space="preserve"><value>أخرى</value></data>
+  <data name="RandevuDurumu_Bekliyor" xml:space="preserve"><value>قيد الانتظار</value></data>
+  <data name="RandevuDurumu_Onaylandi" xml:space="preserve"><value>مؤكد</value></data>
+  <data name="RandevuDurumu_Reddedildi" xml:space="preserve"><value>مرفوض</value></data>
+  <data name="RandevuDurumu_Tamamlandi" xml:space="preserve"><value>مكتمل</value></data>
+  <data name="DayOfWeek_Monday" xml:space="preserve"><value>الاثنين</value></data>
+  <data name="DayOfWeek_Tuesday" xml:space="preserve"><value>الثلاثاء</value></data>
+  <data name="DayOfWeek_Wednesday" xml:space="preserve"><value>الأربعاء</value></data>
+  <data name="DayOfWeek_Thursday" xml:space="preserve"><value>الخميس</value></data>
+  <data name="DayOfWeek_Friday" xml:space="preserve"><value>الجمعة</value></data>
+  <data name="DayOfWeek_Saturday" xml:space="preserve"><value>السبت</value></data>
+  <data name="DayOfWeek_Sunday" xml:space="preserve"><value>الأحد</value></data>
   <data name="Field_AdSoyad" xml:space="preserve"><value>الاسم الكامل</value></data>
   <data name="Field_Telefon" xml:space="preserve"><value>الهاتف</value></data>
+  <data name="Field_Ad" xml:space="preserve"><value>الاسم</value></data>
+  <data name="Field_Adres" xml:space="preserve"><value>العنوان</value></data>
+  <data name="Field_AcilTelefon" xml:space="preserve"><value>هاتف الطوارئ</value></data>
+  <data name="Field_Eposta" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Field_HakkimizdaMetni" xml:space="preserve"><value>نص من نحن</value></data>
+  <data name="Field_Gun" xml:space="preserve"><value>اليوم</value></data>
+  <data name="Field_AcilisSaati" xml:space="preserve"><value>وقت الفتح</value></data>
+  <data name="Field_KapanisSaati" xml:space="preserve"><value>وقت الإغلاق</value></data>
+  <data name="Field_KapaliMi" xml:space="preserve"><value>مغلق؟</value></data>
+  <data name="Field_Aciklama" xml:space="preserve"><value>الوصف</value></data>
+  <data name="Field_SureDakika" xml:space="preserve"><value>المدة (دقيقة)</value></data>
+  <data name="Field_Ucret" xml:space="preserve"><value>السعر</value></data>
+  <data name="Field_IkonAdi" xml:space="preserve"><value>اسم الأيقونة</value></data>
+  <data name="Field_AktifMi" xml:space="preserve"><value>نشط؟</value></data>
+  <data name="Field_Unvan" xml:space="preserve"><value>اللقب</value></data>
+  <data name="Field_Biyografi" xml:space="preserve"><value>السيرة الذاتية</value></data>
+  <data name="Field_FotografYolu" xml:space="preserve"><value>الصورة</value></data>
+  <data name="Field_BaslangicSaati" xml:space="preserve"><value>وقت البداية</value></data>
+  <data name="Field_BitisSaati" xml:space="preserve"><value>وقت النهاية</value></data>
+  <data name="Field_Tur" xml:space="preserve"><value>النوع</value></data>
+  <data name="Field_Irk" xml:space="preserve"><value>السلالة</value></data>
+  <data name="Field_DogumTarihi" xml:space="preserve"><value>تاريخ الميلاد</value></data>
+  <data name="Field_Kilo" xml:space="preserve"><value>الوزن (كغ)</value></data>
+  <data name="Field_AsiAdi" xml:space="preserve"><value>اسم اللقاح</value></data>
+  <data name="Field_YapildigiTarih" xml:space="preserve"><value>تاريخ الإعطاء</value></data>
+  <data name="Field_SonrakiDozTarihi" xml:space="preserve"><value>تاريخ الجرعة القادمة</value></data>
+  <data name="Field_Notlar" xml:space="preserve"><value>ملاحظات</value></data>
+  <data name="Field_Baslangic" xml:space="preserve"><value>البداية</value></data>
+  <data name="Field_Bitis" xml:space="preserve"><value>النهاية</value></data>
+  <data name="Field_Durum" xml:space="preserve"><value>الحالة</value></data>
+  <data name="Field_SahipNotu" xml:space="preserve"><value>ملاحظة المالك</value></data>
+  <data name="Field_RedNedeni" xml:space="preserve"><value>سبب الرفض</value></data>
+  <data name="Field_Bulgular" xml:space="preserve"><value>الفحوصات</value></data>
+  <data name="Field_Tani" xml:space="preserve"><value>التشخيص</value></data>
+  <data name="Field_Tedavi" xml:space="preserve"><value>العلاج</value></data>
+  <data name="Field_Tarih" xml:space="preserve"><value>التاريخ</value></data>
+  <data name="Field_Baslik" xml:space="preserve"><value>العنوان</value></data>
+  <data name="Field_Ozet" xml:space="preserve"><value>الملخص</value></data>
+  <data name="Field_Icerik" xml:space="preserve"><value>المحتوى</value></data>
+  <data name="Field_GorselYolu" xml:space="preserve"><value>الصورة</value></data>
+  <data name="Field_YayinTarihi" xml:space="preserve"><value>تاريخ النشر</value></data>
+  <data name="Field_Soru" xml:space="preserve"><value>السؤال</value></data>
+  <data name="Field_Cevap" xml:space="preserve"><value>الجواب</value></data>
+  <data name="Field_Sira" xml:space="preserve"><value>الترتيب</value></data>
+  <data name="Field_Yorum" xml:space="preserve"><value>التقييم النصي</value></data>
+  <data name="Field_Puan" xml:space="preserve"><value>التقييم</value></data>
+  <data name="Field_YayindaMi" xml:space="preserve"><value>منشور؟</value></data>
+  <data name="Field_Konu" xml:space="preserve"><value>الموضوع</value></data>
+  <data name="Field_Mesaj" xml:space="preserve"><value>الرسالة</value></data>
 </root>

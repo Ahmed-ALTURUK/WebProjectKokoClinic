@@ -13,6 +13,75 @@
   <data name="Home_Welcome" xml:space="preserve"><value>KOKO Veteriner Kliniği&apos;ne hoş geldiniz</value></data>
   <data name="Validation_Required" xml:space="preserve"><value>{0} alanı zorunludur.</value></data>
   <data name="Validation_MaxLength" xml:space="preserve"><value>{0} en fazla {1} karakter olabilir.</value></data>
+  <data name="Validation_Range" xml:space="preserve"><value>{0} alanı {1} ile {2} arasında olmalıdır.</value></data>
+  <data name="Validation_Email" xml:space="preserve"><value>Geçerli bir e-posta adresi giriniz.</value></data>
+  <data name="EvcilHayvanTuru_Kedi" xml:space="preserve"><value>Kedi</value></data>
+  <data name="EvcilHayvanTuru_Kopek" xml:space="preserve"><value>Köpek</value></data>
+  <data name="EvcilHayvanTuru_Kus" xml:space="preserve"><value>Kuş</value></data>
+  <data name="EvcilHayvanTuru_Tavsan" xml:space="preserve"><value>Tavşan</value></data>
+  <data name="EvcilHayvanTuru_Hamster" xml:space="preserve"><value>Hamster</value></data>
+  <data name="EvcilHayvanTuru_Surungen" xml:space="preserve"><value>Sürüngen</value></data>
+  <data name="EvcilHayvanTuru_Diger" xml:space="preserve"><value>Diğer</value></data>
+  <data name="RandevuDurumu_Bekliyor" xml:space="preserve"><value>Bekliyor</value></data>
+  <data name="RandevuDurumu_Onaylandi" xml:space="preserve"><value>Onaylandı</value></data>
+  <data name="RandevuDurumu_Reddedildi" xml:space="preserve"><value>Reddedildi</value></data>
+  <data name="RandevuDurumu_Tamamlandi" xml:space="preserve"><value>Tamamlandı</value></data>
+  <data name="DayOfWeek_Monday" xml:space="preserve"><value>Pazartesi</value></data>
+  <data name="DayOfWeek_Tuesday" xml:space="preserve"><value>Salı</value></data>
+  <data name="DayOfWeek_Wednesday" xml:space="preserve"><value>Çarşamba</value></data>
+  <data name="DayOfWeek_Thursday" xml:space="preserve"><value>Perşembe</value></data>
+  <data name="DayOfWeek_Friday" xml:space="preserve"><value>Cuma</value></data>
+  <data name="DayOfWeek_Saturday" xml:space="preserve"><value>Cumartesi</value></data>
+  <data name="DayOfWeek_Sunday" xml:space="preserve"><value>Pazar</value></data>
   <data name="Field_AdSoyad" xml:space="preserve"><value>Ad Soyad</value></data>
   <data name="Field_Telefon" xml:space="preserve"><value>Telefon</value></data>
+  <data name="Field_Ad" xml:space="preserve"><value>Ad</value></data>
+  <data name="Field_Adres" xml:space="preserve"><value>Adres</value></data>
+  <data name="Field_AcilTelefon" xml:space="preserve"><value>Acil Telefon</value></data>
+  <data name="Field_Eposta" xml:space="preserve"><value>E-posta</value></data>
+  <data name="Field_HakkimizdaMetni" xml:space="preserve"><value>Hakkımızda Metni</value></data>
+  <data name="Field_Gun" xml:space="preserve"><value>Gün</value></data>
+  <data name="Field_AcilisSaati" xml:space="preserve"><value>Açılış Saati</value></data>
+  <data name="Field_KapanisSaati" xml:space="preserve"><value>Kapanış Saati</value></data>
+  <data name="Field_KapaliMi" xml:space="preserve"><value>Kapalı mı?</value></data>
+  <data name="Field_Aciklama" xml:space="preserve"><value>Açıklama</value></data>
+  <data name="Field_SureDakika" xml:space="preserve"><value>Süre (Dakika)</value></data>
+  <data name="Field_Ucret" xml:space="preserve"><value>Ücret</value></data>
+  <data name="Field_IkonAdi" xml:space="preserve"><value>İkon Adı</value></data>
+  <data name="Field_AktifMi" xml:space="preserve"><value>Aktif mi?</value></data>
+  <data name="Field_Unvan" xml:space="preserve"><value>Ünvan</value></data>
+  <data name="Field_Biyografi" xml:space="preserve"><value>Biyografi</value></data>
+  <data name="Field_FotografYolu" xml:space="preserve"><value>Fotoğraf</value></data>
+  <data name="Field_BaslangicSaati" xml:space="preserve"><value>Başlangıç Saati</value></data>
+  <data name="Field_BitisSaati" xml:space="preserve"><value>Bitiş Saati</value></data>
+  <data name="Field_Tur" xml:space="preserve"><value>Tür</value></data>
+  <data name="Field_Irk" xml:space="preserve"><value>Irk</value></data>
+  <data name="Field_DogumTarihi" xml:space="preserve"><value>Doğum Tarihi</value></data>
+  <data name="Field_Kilo" xml:space="preserve"><value>Kilo (kg)</value></data>
+  <data name="Field_AsiAdi" xml:space="preserve"><value>Aşı Adı</value></data>
+  <data name="Field_YapildigiTarih" xml:space="preserve"><value>Yapıldığı Tarih</value></data>
+  <data name="Field_SonrakiDozTarihi" xml:space="preserve"><value>Sonraki Doz Tarihi</value></data>
+  <data name="Field_Notlar" xml:space="preserve"><value>Notlar</value></data>
+  <data name="Field_Baslangic" xml:space="preserve"><value>Başlangıç</value></data>
+  <data name="Field_Bitis" xml:space="preserve"><value>Bitiş</value></data>
+  <data name="Field_Durum" xml:space="preserve"><value>Durum</value></data>
+  <data name="Field_SahipNotu" xml:space="preserve"><value>Sahip Notu</value></data>
+  <data name="Field_RedNedeni" xml:space="preserve"><value>Red Nedeni</value></data>
+  <data name="Field_Bulgular" xml:space="preserve"><value>Bulgular</value></data>
+  <data name="Field_Tani" xml:space="preserve"><value>Tanı</value></data>
+  <data name="Field_Tedavi" xml:space="preserve"><value>Tedavi</value></data>
+  <data name="Field_Tarih" xml:space="preserve"><value>Tarih</value></data>
+  <data name="Field_Baslik" xml:space="preserve"><value>Başlık</value></data>
+  <data name="Field_Ozet" xml:space="preserve"><value>Özet</value></data>
+  <data name="Field_Icerik" xml:space="preserve"><value>İçerik</value></data>
+  <data name="Field_GorselYolu" xml:space="preserve"><value>Görsel</value></data>
+  <data name="Field_YayinTarihi" xml:space="preserve"><value>Yayın Tarihi</value></data>
+  <data name="Field_Soru" xml:space="preserve"><value>Soru</value></data>
+  <data name="Field_Cevap" xml:space="preserve"><value>Cevap</value></data>
+  <data name="Field_Sira" xml:space="preserve"><value>Sıra</value></data>
+  <data name="Field_Yorum" xml:space="preserve"><value>Yorum</value></data>
+  <data name="Field_Puan" xml:space="preserve"><value>Puan</value></data>
+  <data name="Field_YayindaMi" xml:space="preserve"><value>Yayında mı?</value></data>
+  <data name="Field_Konu" xml:space="preserve"><value>Konu</value></data>
+  <data name="Field_Mesaj" xml:space="preserve"><value>Mesaj</value></data>
 </root>
