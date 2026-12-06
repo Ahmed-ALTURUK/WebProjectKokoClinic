@@ -1,0 +1,28 @@
+@model IletisimMesajiDetayViewModel
+@{
+    ViewData["Title"] = Model.Konu;
+}
+
+<div class="card koko-card p-4" style="max-width: 720px;">
+    <dl class="row mb-3">
+        <dt class="col-sm-3">@L["Field_AdSoyad"]</dt>
+        <dd class="col-sm-9 fw-semibold">@Model.AdSoyad</dd>
+
+        <dt class="col-sm-3">@L["Field_Eposta"]</dt>
+        <dd class="col-sm-9"><a href="mailto:@Model.Eposta">@Model.Eposta</a></dd>
+
+        <dt class="col-sm-3">@L["Field_Tarih"]</dt>
+        <dd class="col-sm-9">@Model.Tarih.ToString("yyyy-MM-dd HH:mm")</dd>
+
+        <dt class="col-sm-3">@L["Field_Konu"]</dt>
+        <dd class="col-sm-9 fw-semibold">@Model.Konu</dd>
+
+        <dt class="col-sm-3">@L["Field_Mesaj"]</dt>
+        <dd class="col-sm-9" style="white-space: pre-line;">@Model.Mesaj</dd>
+    </dl>
+
+    <div class="d-flex gap-2">
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger rounded-pill px-4">@L["Admin_Delete"]</a>
+        <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">@L["Common_BackToList"]</a>
+    </div>
+</div>

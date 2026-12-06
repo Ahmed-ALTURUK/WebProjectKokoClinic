@@ -1,0 +1,55 @@
+@model PagedResult<MusteriYorumuFormViewModel>
+@{
+    ViewData["Title"] = L["Admin_Reviews"].Value;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <form method="get" class="d-flex gap-2">
+        <input type="search" name="q" value="@Model.Search" class="form-control form-control-sm" placeholder="@L["Admin_SearchPlaceholder"]" />
+        <button type="submit" class="btn btn-sm btn-primary">@L["Header_SearchButton"]</button>
+    </form>
+    <a asp-action="Create" class="btn btn-sm koko-btn-green rounded-pill px-3">+ @L["Admin_Create"]</a>
+</div>
+
+<div class="card koko-card p-3">
+    @if (Model.Items.Count == 0)
+    {
+        <div class="text-muted text-center py-4">@L["Admin_NoRecords"]</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>@L["Field_AdSoyad"]</th>
+                        <th>@L["Field_Puan"]</th>
+                        <th>@L["Field_Yorum"]</th>
+                        <th>@L["Field_Durum"]</th>
+                        <th class="text-end">@L["Admin_Actions"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@item.AdSoyad</td>
+                            <td class="koko-stars text-nowrap">@(new string('★', item.Puan))</td>
+                            <td class="small text-muted">@(item.Yorum.Length > 80 ? item.Yorum[..80] + "..." : item.Yorum)</td>
+                            <td>
+                                <span class="badge @(item.YayindaMi ? "text-bg-success" : "text-bg-secondary")">
+                                    @(item.YayindaMi ? L["Admin_Published"] : L["Admin_Draft"])
+                                </span>
+                            </td>
+                            <td class="text-end text-nowrap">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">@L["Admin_Edit"]</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">@L["Admin_Delete"]</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <partial name="_Pagination" model="Model" />
+    }
+</div>

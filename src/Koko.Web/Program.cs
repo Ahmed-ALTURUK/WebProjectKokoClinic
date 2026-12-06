@@ -34,6 +34,12 @@ builder.Services.AddScoped<IKlinikOkumaService, KlinikOkumaService>();
 builder.Services.AddScoped<IIletisimService, IletisimService>();
 builder.Services.AddScoped<IFileUploadService, FileUploadService>();
 builder.Services.AddScoped<IAdminDashboardService, AdminDashboardService>();
+builder.Services.AddScoped<IHizmetYonetimService, HizmetYonetimService>();
+builder.Services.AddScoped<IUzmanlikYonetimService, UzmanlikYonetimService>();
+builder.Services.AddScoped<IKlinikAyarService, KlinikAyarService>();
+builder.Services.AddScoped<IVeterinerService, VeterinerService>();
+builder.Services.AddScoped<IVeterinerMusaitlikService, VeterinerMusaitlikService>();
+builder.Services.AddScoped<IIcerikYonetimService, IcerikYonetimService>();
 
 // Localization: texts come from Localization/Resources/SharedResource*.resx
 builder.Services.AddLocalization(options => options.ResourcesPath = "Localization/Resources");

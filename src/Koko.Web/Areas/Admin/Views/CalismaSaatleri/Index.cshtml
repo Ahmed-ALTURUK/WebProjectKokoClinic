@@ -1,0 +1,54 @@
+@model List<CalismaSaatiEditItemViewModel>
+@{
+    ViewData["Title"] = L["Admin_WorkingHours"].Value;
+}
+
+<div class="card koko-card p-4" style="max-width: 820px;">
+    <form asp-action="Index" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>@L["Field_Gun"]</th>
+                        <th>@L["Field_AcilisSaati"]</th>
+                        <th>@L["Field_KapanisSaati"]</th>
+                        <th>@L["Field_KapaliMi"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (var i = 0; i < Model.Count; i++)
+                    {
+                        <tr>
+                            <td class="fw-semibold">
+                                <input type="hidden" name="saatler[@i].Id" value="@Model[i].Id" />
+                                <input type="hidden" name="saatler[@i].Gun" value="@Model[i].Gun" />
+                                @Model[i].Gun.ToDisplayName(L)
+                            </td>
+                            <td>
+                                <input type="time" name="saatler[@i].AcilisSaati"
+                                       value="@Model[i].AcilisSaati.ToString("HH:mm")"
+                                       class="form-control form-control-sm" />
+                            </td>
+                            <td>
+                                <input type="time" name="saatler[@i].KapanisSaati"
+                                       value="@Model[i].KapanisSaati.ToString("HH:mm")"
+                                       class="form-control form-control-sm" />
+                            </td>
+                            <td>
+                                <div class="form-check">
+                                    <input type="checkbox" name="saatler[@i].KapaliMi" value="true"
+                                           class="form-check-input" @(Model[i].KapaliMi ? "checked" : "") />
+                                    <input type="hidden" name="saatler[@i].KapaliMi" value="false" />
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <button type="submit" class="btn koko-btn-green rounded-pill px-4">@L["Admin_Save"]</button>
+    </form>
+</div>

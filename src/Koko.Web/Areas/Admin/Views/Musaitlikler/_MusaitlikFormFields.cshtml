@@ -1,0 +1,43 @@
+@model MusaitlikFormViewModel
+@{
+    var days = new[]
+    {
+        DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Wednesday,
+        DayOfWeek.Thursday, DayOfWeek.Friday, DayOfWeek.Saturday, DayOfWeek.Sunday
+    };
+}
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="VeterinerId" class="form-label fw-semibold"></label>
+        <select asp-for="VeterinerId" class="form-select">
+            @foreach (var v in Model.Veterinerler)
+            {
+                <option value="@v.Id">@v.Ad</option>
+            }
+        </select>
+        <span asp-validation-for="VeterinerId" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Gun" class="form-label fw-semibold"></label>
+        <select asp-for="Gun" class="form-select">
+            @foreach (var d in days)
+            {
+                <option value="@((int)d)">@d.ToDisplayName(L)</option>
+            }
+        </select>
+        <span asp-validation-for="Gun" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="BaslangicSaati" class="form-label fw-semibold"></label>
+        <input asp-for="BaslangicSaati" type="time" value="@Model.BaslangicSaati.ToString("HH:mm")" class="form-control" />
+        <span asp-validation-for="BaslangicSaati" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="BitisSaati" class="form-label fw-semibold"></label>
+        <input asp-for="BitisSaati" type="time" value="@Model.BitisSaati.ToString("HH:mm")" class="form-control" />
+        <span asp-validation-for="BitisSaati" class="text-danger small"></span>
+    </div>
+</div>

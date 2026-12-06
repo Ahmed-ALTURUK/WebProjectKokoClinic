@@ -1,0 +1,51 @@
+@model KlinikBilgiFormViewModel
+@{
+    ViewData["Title"] = L["Admin_ClinicInfo"].Value;
+}
+
+<div class="card koko-card p-4" style="max-width: 760px;">
+    <form asp-action="Edit" method="post" novalidate>
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+        <input type="hidden" asp-for="Id" />
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Ad" class="form-label fw-semibold"></label>
+                <input asp-for="Ad" class="form-control" />
+                <span asp-validation-for="Ad" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Eposta" class="form-label fw-semibold"></label>
+                <input asp-for="Eposta" type="email" class="form-control" />
+                <span asp-validation-for="Eposta" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Telefon" class="form-label fw-semibold"></label>
+                <input asp-for="Telefon" class="form-control" />
+                <span asp-validation-for="Telefon" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="AcilTelefon" class="form-label fw-semibold"></label>
+                <input asp-for="AcilTelefon" class="form-control" />
+                <span asp-validation-for="AcilTelefon" class="text-danger small"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Adres" class="form-label fw-semibold"></label>
+                <input asp-for="Adres" class="form-control" />
+                <span asp-validation-for="Adres" class="text-danger small"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="HakkimizdaMetni" class="form-label fw-semibold"></label>
+                <textarea asp-for="HakkimizdaMetni" rows="5" class="form-control"></textarea>
+                <span asp-validation-for="HakkimizdaMetni" class="text-danger small"></span>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn koko-btn-green rounded-pill px-4">@L["Admin_Save"]</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

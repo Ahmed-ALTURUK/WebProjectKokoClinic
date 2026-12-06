@@ -1,0 +1,22 @@
+@model UzmanlikDetayAdminViewModel
+@{
+    ViewData["Title"] = Model.Ad;
+}
+
+<div class="card koko-card p-4" style="max-width: 600px;">
+    <dl class="row mb-3">
+        <dt class="col-sm-4">@L["Field_Ad"]</dt>
+        <dd class="col-sm-8 fw-semibold">@Model.Ad</dd>
+
+        <dt class="col-sm-4">@L["Admin_VetCount"]</dt>
+        <dd class="col-sm-8">@Model.VeterinerSayisi</dd>
+
+        <dt class="col-sm-4">@L["Nav_Vets"]</dt>
+        <dd class="col-sm-8">@(Model.Veterinerler.Count > 0 ? string.Join(", ", Model.Veterinerler) : "—")</dd>
+    </dl>
+
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary rounded-pill px-4">@L["Admin_Edit"]</a>
+        <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">@L["Common_BackToList"]</a>
+    </div>
+</div>

@@ -1,0 +1,71 @@
+@model PagedResult<MusaitlikListeItemViewModel>
+@{
+    ViewData["Title"] = L["Admin_Availability"].Value;
+    var veterinerler = ViewBag.Veterinerler as List<SecimItemViewModel> ?? new();
+    int? seciliVet = ViewBag.SeciliVeterinerId as int?;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <form method="get" class="d-flex gap-2 align-items-center">
+        <select name="veterinerId" class="form-select form-select-sm" style="min-width: 220px;" onchange="this.form.submit()">
+            <option value="">@L["Admin_AllVets"]</option>
+            @foreach (var v in veterinerler)
+            {
+                <option value="@v.Id" selected="@(seciliVet == v.Id ? "selected" : null)">@v.Ad</option>
+            }
+        </select>
+    </form>
+    <a asp-action="Create" asp-route-veterinerId="@seciliVet" class="btn btn-sm koko-btn-green rounded-pill px-3">+ @L["Admin_Create"]</a>
+</div>
+
+<div class="card koko-card p-3">
+    @if (Model.Items.Count == 0)
+    {
+        <div class="text-muted text-center py-4">@L["Admin_NoRecords"]</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>@L["Field_Veteriner"]</th>
+                        <th>@L["Field_Gun"]</th>
+                        <th>@L["Field_BaslangicSaati"]</th>
+                        <th>@L["Field_BitisSaati"]</th>
+                        <th class="text-end">@L["Admin_Actions"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@item.VeterinerAdSoyad</td>
+                            <td>@item.Gun.ToDisplayName(L)</td>
+                            <td>@item.BaslangicSaati.ToString("HH:mm")</td>
+                            <td>@item.BitisSaati.ToString("HH:mm")</td>
+                            <td class="text-end text-nowrap">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">@L["Admin_Edit"]</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">@L["Admin_Delete"]</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (Model.TotalPages > 1)
+        {
+            <nav class="mt-3" aria-label="Pagination">
+                <ul class="pagination pagination-sm mb-0">
+                    @for (var i = 1; i <= Model.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == Model.Page ? "active" : "")">
+                            <a class="page-link" asp-action="Index" asp-route-veterinerId="@seciliVet" asp-route-page="@i">@i</a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        }
+    }
+</div>

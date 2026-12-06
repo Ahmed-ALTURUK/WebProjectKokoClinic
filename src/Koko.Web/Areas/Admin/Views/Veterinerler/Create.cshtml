@@ -1,0 +1,82 @@
+@model VeterinerCreateViewModel
+@{
+    ViewData["Title"] = $"{L["Nav_Vets"]} — {L["Admin_Create"]}";
+}
+
+<div class="card koko-card p-4" style="max-width: 820px;">
+    <form asp-action="Create" method="post" enctype="multipart/form-data" novalidate>
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="AdSoyad" class="form-label fw-semibold"></label>
+                <input asp-for="AdSoyad" class="form-control" />
+                <span asp-validation-for="AdSoyad" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Unvan" class="form-label fw-semibold"></label>
+                <input asp-for="Unvan" class="form-control" />
+                <span asp-validation-for="Unvan" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Eposta" class="form-label fw-semibold"></label>
+                <input asp-for="Eposta" type="email" class="form-control" />
+                <span asp-validation-for="Eposta" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="IlkSifre" class="form-label fw-semibold"></label>
+                <input asp-for="IlkSifre" class="form-control" />
+                <span asp-validation-for="IlkSifre" class="text-danger small"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Biyografi" class="form-label fw-semibold"></label>
+                <textarea asp-for="Biyografi" rows="3" class="form-control"></textarea>
+                <span asp-validation-for="Biyografi" class="text-danger small"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Fotograf" class="form-label fw-semibold"></label>
+                <input asp-for="Fotograf" type="file" accept=".jpg,.jpeg,.png,.webp" class="form-control" />
+                <span asp-validation-for="Fotograf" class="text-danger small"></span>
+            </div>
+
+            <div class="col-md-6">
+                <div class="fw-semibold mb-2">@L["Vets_Specialties"]</div>
+                <div class="border rounded-3 p-3 bg-light">
+                    @foreach (var u in Model.TumUzmanliklar)
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="SeciliUzmanlikIdler"
+                                   value="@u.Id" id="uz_@u.Id"
+                                   @(Model.SeciliUzmanlikIdler.Contains(u.Id) ? "checked" : "") />
+                            <label class="form-check-label" for="uz_@u.Id">@u.Ad</label>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="fw-semibold mb-2">@L["Vets_OfferedServices"]</div>
+                <div class="border rounded-3 p-3 bg-light">
+                    @foreach (var h in Model.TumHizmetler)
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="SeciliHizmetIdler"
+                                   value="@h.Id" id="hz_@h.Id"
+                                   @(Model.SeciliHizmetIdler.Contains(h.Id) ? "checked" : "") />
+                            <label class="form-check-label" for="hz_@h.Id">@h.Ad</label>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn koko-btn-green rounded-pill px-4">@L["Admin_Save"]</button>
+            <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">@L["Admin_Cancel"]</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

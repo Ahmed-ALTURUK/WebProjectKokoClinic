@@ -1,0 +1,14 @@
+@model UzmanlikDetayAdminViewModel
+@{
+    ViewData["Title"] = L["Admin_DeleteConfirmTitle"].Value;
+}
+
+<div class="card koko-card p-4" style="max-width: 560px;">
+    <p class="fw-semibold mb-2">@L["Admin_DeleteConfirmPrompt"]</p>
+    <p class="mb-3"><strong>@Model.Ad</strong></p>
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger rounded-pill px-4">@L["Admin_Delete"]</button>
+        <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">@L["Admin_Cancel"]</a>
+    </form>
+</div>

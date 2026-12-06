@@ -200,4 +200,38 @@
   <data name="Admin_StatMembers" xml:space="preserve"><value>Registered Members</value></data>
   <data name="Admin_StatPets" xml:space="preserve"><value>Pets</value></data>
   <data name="Admin_StatUnreadMessages" xml:space="preserve"><value>Unread Messages</value></data>
+  <data name="YonetimHata_Bulunamadi" xml:space="preserve"><value>Record not found.</value></data>
+  <data name="YonetimHata_GecersizVeri" xml:space="preserve"><value>Please fill out the form fields validly.</value></data>
+  <data name="YonetimHata_AyniAdMevcut" xml:space="preserve"><value>An item with this name already exists.</value></data>
+  <data name="YonetimHata_GecersizSaatAraligi" xml:space="preserve"><value>Start time must be earlier than end time.</value></data>
+  <data name="YonetimHata_EpostaKullanimda" xml:space="preserve"><value>This email address is already used by another account.</value></data>
+  <data name="YonetimHata_KullaniciOlusturulamadi" xml:space="preserve"><value>User account could not be created.</value></data>
+  <data name="YonetimHata_MusaitlikCakisma" xml:space="preserve"><value>The selected time window overlaps with another availability window for this vet on the same day.</value></data>
+  <data name="Admin_Create" xml:space="preserve"><value>Add New</value></data>
+  <data name="Admin_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Admin_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Admin_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Admin_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Admin_Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Admin_SearchPlaceholder" xml:space="preserve"><value>Search...</value></data>
+  <data name="Admin_NoRecords" xml:space="preserve"><value>No records found.</value></data>
+  <data name="Admin_Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Admin_Passive" xml:space="preserve"><value>Inactive</value></data>
+  <data name="Admin_AppointmentCount" xml:space="preserve"><value>Appointments</value></data>
+  <data name="Admin_VetCount" xml:space="preserve"><value>Veterinarians</value></data>
+  <data name="Admin_SavedSuccess" xml:space="preserve"><value>Saved successfully.</value></data>
+  <data name="Admin_DeletedSuccess" xml:space="preserve"><value>Deleted successfully.</value></data>
+  <data name="Admin_DeactivatedInsteadOfDelete" xml:space="preserve"><value>Because this record has appointments, it was deactivated instead of deleted.</value></data>
+  <data name="Admin_DeleteConfirmTitle" xml:space="preserve"><value>Confirm Delete</value></data>
+  <data name="Admin_DeleteConfirmPrompt" xml:space="preserve"><value>Are you sure you want to delete this record?</value></data>
+  <data name="Admin_DeleteWillDeactivateNote" xml:space="preserve"><value>Note: Because this record has appointments, confirming will deactivate it instead of deleting it.</value></data>
+  <data name="Field_IlkSifre" xml:space="preserve"><value>Initial Password</value></data>
+  <data name="Admin_CurrentPhoto" xml:space="preserve"><value>Current Photo</value></data>
+  <data name="Field_Veteriner" xml:space="preserve"><value>Veterinarian</value></data>
+  <data name="Admin_AllVets" xml:space="preserve"><value>All Veterinarians</value></data>
+  <data name="Admin_Read" xml:space="preserve"><value>Read</value></data>
+  <data name="Admin_Unread" xml:space="preserve"><value>Unread</value></data>
+  <data name="Admin_Published" xml:space="preserve"><value>Published</value></data>
+  <data name="Admin_Draft" xml:space="preserve"><value>Hidden</value></data>
+  <data name="Admin_PetCount" xml:space="preserve"><value>Pet Count</value></data>
 </root>

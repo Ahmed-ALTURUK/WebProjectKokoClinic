@@ -43,4 +43,54 @@ public class AdminDashboardService : IAdminDashboardService
             OkunmamisMesajSayisi = await _db.IletisimMesajlari.AsNoTracking().CountAsync(m => !m.OkunduMu)
         };
     }
+
+    public async Task<PagedResult<UyeListeItemViewModel>> GetUyelerAsync(string? arama, int sayfa, int sayfaBoyutu = 15)
+    {
+        sayfa = Math.Max(1, sayfa);
+
+        var uyeRoleId = await _db.Roles
+            .AsNoTracking()
+            .Where(r => r.Name == Roles.Uye)
+            .Select(r => r.Id)
+            .FirstOrDefaultAsync();
+
+        if (string.IsNullOrEmpty(uyeRoleId))
+        {
+            return new PagedResult<UyeListeItemViewModel> { Page = sayfa, PageSize = sayfaBoyutu, Search = arama?.Trim() };
+        }
+
+        var query = from u in _db.Users.AsNoTracking()
+                    join ur in _db.UserRoles.AsNoTracking() on u.Id equals ur.UserId
+                    where ur.RoleId == uyeRoleId
+                    select u;
+
+        if (!string.IsNullOrWhiteSpace(arama))
+        {
+            var term = arama.Trim();
+            query = query.Where(u => u.AdSoyad.Contains(term) || (u.Email != null && u.Email.Contains(term)));
+        }
+
+        var total = await query.CountAsync();
+        var items = await query
+            .OrderBy(u => u.AdSoyad)
+            .Skip((sayfa - 1) * sayfaBoyutu)
+            .Take(sayfaBoyutu)
+            .Select(u => new UyeListeItemViewModel
+            {
+                AdSoyad = u.AdSoyad,
+                Eposta = u.Email ?? string.Empty,
+                Telefon = u.Telefon,
+                EvcilHayvanSayisi = u.EvcilHayvanlar.Count
+            })
+            .ToListAsync();
+
+        return new PagedResult<UyeListeItemViewModel>
+        {
+            Items = items,
+            Page = sayfa,
+            PageSize = sayfaBoyutu,
+            TotalCount = total,
+            Search = arama?.Trim()
+        };
+    }
 }

@@ -1,0 +1,19 @@
+@model dynamic
+@{
+    int page = Model.Page;
+    int totalPages = Model.TotalPages;
+    string? search = Model.Search;
+}
+@if (totalPages > 1)
+{
+    <nav class="mt-3" aria-label="Pagination">
+        <ul class="pagination pagination-sm mb-0">
+            @for (var i = 1; i <= totalPages; i++)
+            {
+                <li class="page-item @(i == page ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-q="@search" asp-route-page="@i">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

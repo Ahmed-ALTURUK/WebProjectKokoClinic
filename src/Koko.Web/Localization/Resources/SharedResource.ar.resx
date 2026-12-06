@@ -200,4 +200,38 @@
   <data name="Admin_StatMembers" xml:space="preserve"><value>الأعضاء المسجلون</value></data>
   <data name="Admin_StatPets" xml:space="preserve"><value>الحيوانات الأليفة</value></data>
   <data name="Admin_StatUnreadMessages" xml:space="preserve"><value>رسائل غير مقروءة</value></data>
+  <data name="YonetimHata_Bulunamadi" xml:space="preserve"><value>لم يتم العثور على السجل.</value></data>
+  <data name="YonetimHata_GecersizVeri" xml:space="preserve"><value>يرجى تعبئة الحقول بشكل صحيح.</value></data>
+  <data name="YonetimHata_AyniAdMevcut" xml:space="preserve"><value>يوجد سجل بنفس هذا الاسم بالفعل.</value></data>
+  <data name="YonetimHata_GecersizSaatAraligi" xml:space="preserve"><value>يجب أن يكون وقت البداية قبل وقت النهاية.</value></data>
+  <data name="YonetimHata_EpostaKullanimda" xml:space="preserve"><value>هذا البريد الإلكتروني مستخدم بالفعل لحساب آخر.</value></data>
+  <data name="YonetimHata_KullaniciOlusturulamadi" xml:space="preserve"><value>تعذر إنشاء حساب المستخدم.</value></data>
+  <data name="YonetimHata_MusaitlikCakisma" xml:space="preserve"><value>تتداخل هذه الفترة مع فترة تواجد أخرى لنفس الطبيب في نفس اليوم.</value></data>
+  <data name="Admin_Create" xml:space="preserve"><value>إضافة جديد</value></data>
+  <data name="Admin_Edit" xml:space="preserve"><value>تعديل</value></data>
+  <data name="Admin_Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="Admin_Save" xml:space="preserve"><value>حفظ</value></data>
+  <data name="Admin_Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Admin_Actions" xml:space="preserve"><value>الإجراءات</value></data>
+  <data name="Admin_SearchPlaceholder" xml:space="preserve"><value>بحث...</value></data>
+  <data name="Admin_NoRecords" xml:space="preserve"><value>لا توجد سجلات لعرضها.</value></data>
+  <data name="Admin_Active" xml:space="preserve"><value>نشط</value></data>
+  <data name="Admin_Passive" xml:space="preserve"><value>غير نشط</value></data>
+  <data name="Admin_AppointmentCount" xml:space="preserve"><value>عدد المواعيد</value></data>
+  <data name="Admin_VetCount" xml:space="preserve"><value>عدد الأطباء</value></data>
+  <data name="Admin_SavedSuccess" xml:space="preserve"><value>تم الحفظ بنجاح.</value></data>
+  <data name="Admin_DeletedSuccess" xml:space="preserve"><value>تم الحذف بنجاح.</value></data>
+  <data name="Admin_DeactivatedInsteadOfDelete" xml:space="preserve"><value>لأن هذا السجل مرتبط بمواعيد، تم تعطيله بدل حذفه.</value></data>
+  <data name="Admin_DeleteConfirmTitle" xml:space="preserve"><value>تأكيد الحذف</value></data>
+  <data name="Admin_DeleteConfirmPrompt" xml:space="preserve"><value>هل أنت متأكد من حذف هذا السجل؟</value></data>
+  <data name="Admin_DeleteWillDeactivateNote" xml:space="preserve"><value>ملاحظة: لوجود مواعيد مرتبطة بهذا السجل، سيتم تعطيله بدل حذفه نهائيًا.</value></data>
+  <data name="Field_IlkSifre" xml:space="preserve"><value>كلمة المرور الأولية</value></data>
+  <data name="Admin_CurrentPhoto" xml:space="preserve"><value>الصورة الحالية</value></data>
+  <data name="Field_Veteriner" xml:space="preserve"><value>الطبيب البيطري</value></data>
+  <data name="Admin_AllVets" xml:space="preserve"><value>جميع الأطباء</value></data>
+  <data name="Admin_Read" xml:space="preserve"><value>مقروء</value></data>
+  <data name="Admin_Unread" xml:space="preserve"><value>غير مقروء</value></data>
+  <data name="Admin_Published" xml:space="preserve"><value>منشور</value></data>
+  <data name="Admin_Draft" xml:space="preserve"><value>مخفي</value></data>
+  <data name="Admin_PetCount" xml:space="preserve"><value>عدد الحيوانات</value></data>
 </root>

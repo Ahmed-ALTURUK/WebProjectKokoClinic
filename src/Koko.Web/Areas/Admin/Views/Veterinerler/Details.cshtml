@@ -1,0 +1,42 @@
+@model VeterinerDetayAdminViewModel
+@{
+    ViewData["Title"] = Model.AdSoyad;
+}
+
+<div class="card koko-card p-4" style="max-width: 780px;">
+    <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+        <img src="@(string.IsNullOrWhiteSpace(Model.FotografYolu) ? "/img/vet-1.svg" : Model.FotografYolu)"
+             alt="@Model.AdSoyad" width="84" height="84" class="rounded-4 object-fit-cover border" />
+        <div>
+            <h2 class="h4 fw-bold mb-1">@Model.AdSoyad</h2>
+            <div class="text-primary fw-semibold">@Model.Unvan</div>
+            <div class="text-muted small">@Model.Eposta</div>
+        </div>
+    </div>
+
+    <dl class="row mb-3">
+        <dt class="col-sm-3">@L["Field_Biyografi"]</dt>
+        <dd class="col-sm-9">@Model.Biyografi</dd>
+
+        <dt class="col-sm-3">@L["Vets_Specialties"]</dt>
+        <dd class="col-sm-9">@(Model.Uzmanliklar.Count > 0 ? string.Join(", ", Model.Uzmanliklar) : "—")</dd>
+
+        <dt class="col-sm-3">@L["Vets_OfferedServices"]</dt>
+        <dd class="col-sm-9">@(Model.Hizmetler.Count > 0 ? string.Join(", ", Model.Hizmetler) : "—")</dd>
+
+        <dt class="col-sm-3">@L["Admin_AppointmentCount"]</dt>
+        <dd class="col-sm-9">@Model.RandevuSayisi</dd>
+
+        <dt class="col-sm-3">@L["Field_Durum"]</dt>
+        <dd class="col-sm-9">
+            <span class="badge @(Model.AktifMi ? "text-bg-success" : "text-bg-secondary")">
+                @(Model.AktifMi ? L["Admin_Active"] : L["Admin_Passive"])
+            </span>
+        </dd>
+    </dl>
+
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary rounded-pill px-4">@L["Admin_Edit"]</a>
+        <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">@L["Common_BackToList"]</a>
+    </div>
+</div>

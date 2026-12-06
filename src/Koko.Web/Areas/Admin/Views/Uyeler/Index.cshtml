@@ -1,0 +1,45 @@
+@model PagedResult<UyeListeItemViewModel>
+@{
+    ViewData["Title"] = L["Admin_Members"].Value;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <form method="get" class="d-flex gap-2">
+        <input type="search" name="q" value="@Model.Search" class="form-control form-control-sm" placeholder="@L["Admin_SearchPlaceholder"]" />
+        <button type="submit" class="btn btn-sm btn-primary">@L["Header_SearchButton"]</button>
+    </form>
+</div>
+
+<div class="card koko-card p-3">
+    @if (Model.Items.Count == 0)
+    {
+        <div class="text-muted text-center py-4">@L["Admin_NoRecords"]</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>@L["Field_AdSoyad"]</th>
+                        <th>@L["Field_Eposta"]</th>
+                        <th>@L["Field_Telefon"]</th>
+                        <th>@L["Admin_PetCount"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@item.AdSoyad</td>
+                            <td>@item.Eposta</td>
+                            <td>@(string.IsNullOrWhiteSpace(item.Telefon) ? "—" : item.Telefon)</td>
+                            <td><span class="badge rounded-pill text-bg-primary">@item.EvcilHayvanSayisi</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <partial name="_Pagination" model="Model" />
+    }
+</div>

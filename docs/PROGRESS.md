@@ -1,15 +1,15 @@
 # KOKO — Progress
 
 ## Current status
-- Current day: Day 4 — Admin panel (In progress: step 1 of 6 done)
+- Current day: Day 4 — Admin panel (Done) — next: Day 5
 - Last updated: 2026-12-06 by Antigravity
-- Build: OK (0 warnings) · Tests: 22/22 · Last migration: DomainModel
+- Build: OK (0 warnings) · Tests: 31/31 · Last migration: DomainModel
 
 ## Day checklist
 - [x] Day 1 — Foundation
 - [x] Day 2 — Data model & seed
 - [x] Day 3 — Design & public pages
-- [ ] Day 4 — Admin panel
+- [x] Day 4 — Admin panel
 - [ ] Day 5 — Pets, vaccines, ownership
 - [ ] Day 6 — Appointment service & booking
 - [ ] Day 7 — Vet panel & approval workflow
@@ -89,18 +89,24 @@
 - How to test: `dotnet run --project src/Koko.Web` and switch TR | EN | AR in the top bar.
 - Suggested commit message(s): `Tema tasarımı, genel sayfalar ve kimlik sayfaları`
 
-### Day 4 — Admin panel — 2026-12-06 (in progress)
+### Day 4 — Admin panel — 2026-12-06 (Done)
 - Done:
   - Step 1: Built `Areas/Admin` sidebar layout (`Areas/Admin/Views/Shared/_AdminLayout.cshtml` with KOKO colors, RTL support, mobile offcanvas, TR|EN|AR switcher, TempData alerts, and `_ViewImports.cshtml`/`_ViewStart.cshtml`) and Admin Dashboard (`AdminDashboardViewModel`, `IAdminDashboardService` / `AdminDashboardService`, `DashboardController` with `[Authorize(Roles = Roles.Admin)]`, `Dashboard/Index.cshtml` showing the 5 counts: pending appointments, today's appointments, members, pets, unread messages).
   - Implemented `IFileUploadService` / `FileUploadService` + `Models/Enums/DosyaHata.cs`: validates `.jpg`/`.jpeg`/`.png`/`.webp` extension AND magic bytes, max 2 MB, safe folder name, random `Guid` filename under `wwwroot/uploads/{folder}`, deletes old `/uploads/...` file on replace (never deletes seeded `/img/*` assets). Added 4 unit tests in `tests/Koko.Tests/FileUploadServiceTests.cs`. Synced 22 new keys across `SharedResource(.en/.ar).resx` (194 keys total).
-- Not done: steps 2–6 (`Hizmet`, `UzmanlikAlani`, `KlinikCalismaSaati`, `KlinikBilgi` CRUD; `Veteriner` transactional CRUD; `VeterinerMusaitlik` CRUD + overlap tests; Content & Messages CRUD; read-only Members list).
-- Verification: build OK (0 warnings), tests 22/22, no model changes; verified live `/Admin` returns 200 with sidebar for Admin and 302 -> `AccessDenied` for `uye1@koko.local`.
+  - Step 2: Built full Admin CRUD (Index with search/paging, Details, Create, Edit, Delete confirm, client+server validation, antiforgery) for `Hizmet` (Rule 9: deactivates `AktifMi=false` instead of hard-deleting when appointments exist), `UzmanlikAlani` (unique name check), `KlinikCalismaSaati` (edit all 7 days with open-hours check), and `KlinikBilgi` (edit only). Added `Models/Enums/YonetimHata.cs`, `ViewModels/Admin/PagedResult.cs`, `ViewModels/Admin/ClinicAdminViewModels.cs`, `Services/IClinicAdminServices.cs`, `Services/ClinicAdminServices.cs`, 4 Admin controllers (`HizmetlerController`, `UzmanlikAlanlariController`, `CalismaSaatleriController`, `KlinikBilgiController`), views + shared `_Pagination.cshtml`, and 3 tests in `tests/Koko.Tests/AdminClinicServicesTests.cs`. Synced 25 new keys across `SharedResource(.en/.ar).resx` (219 keys total).
+  - Step 3: Built full Admin `Veteriner` CRUD (`ViewModels/Admin/VeterinerAdminViewModels.cs`, `Services/IVeterinerService.cs`, `Services/VeterinerService.cs`, `Areas/Admin/Controllers/VeterinerlerController.cs`, and `Index`/`Details`/`Create`/`Edit`/`Delete` views). `OlusturAsync` creates `ApplicationUser` (role `Veteriner`) + `Veteriner` row with specialty/service checkbox selections inside ONE database transaction (rolls back & cleans uploaded photo on failure); `SilVeyaPasifYapAsync` deactivates (`AktifMi=false`) vets with appointment/vaccine history (Rule 9). Added 2 unit tests in `tests/Koko.Tests/VeterinerServiceTests.cs`. Synced 2 new keys (`Field_IlkSifre`, `Admin_CurrentPhoto`) across `SharedResource(.en/.ar).resx` (221 keys total).
+  - Step 4: Built Admin `VeterinerMusaitlik` CRUD (`ViewModels/Admin/MusaitlikAdminViewModels.cs`, `Services/IVeterinerMusaitlikService.cs`, `Services/VeterinerMusaitlikService.cs`, `Areas/Admin/Controllers/MusaitliklerController.cs`, views `Index` with vet filter & paging, `Create`, `Edit`, `Delete`). Service enforces `BaslangicSaati < BitisSaati` and non-overlapping windows per vet/day (`a.Start < b.End && b.Start < a.End`, allowing back-to-back windows) and surfaces localized form errors. Added 4 tests in `tests/Koko.Tests/VeterinerMusaitlikServiceTests.cs`. Synced 2 new keys (`Field_Veteriner`, `Admin_AllVets`) across `SharedResource(.en/.ar).resx` (223 keys total).
+  - Step 5: Built Admin Content & Contact Messages CRUD (`ViewModels/Admin/ContentAdminViewModels.cs`, `Services/IIcerikYonetimService.cs`, `Services/IcerikYonetimService.cs`, 5 controllers: `BlogYazilariController`, `SsslerController`, `MusteriYorumlariController`, `GaleriFotolarController`, `IletisimMesajlariController`, and views). Blog and Gallery use `FileUploadService` (deleting old `/uploads/` files on replace/delete); `IletisimMesajlari/Details` automatically marks `OkunduMu = true`. Synced 4 new keys (`Admin_Read`, `Admin_Unread`, `Admin_Published`, `Admin_Draft`) across `SharedResource(.en/.ar).resx` (227 keys total).
+  - Step 6: Built read-only Members list (`ViewModels/Admin/UyeListeItemViewModel.cs`, `AdminDashboardService.GetUyelerAsync`, `Areas/Admin/Controllers/UyelerController.cs`, `Areas/Admin/Views/Uyeler/Index.cshtml`) showing Name, Email, Phone, and Pet Count with search & paging. Synced `Admin_PetCount` across `SharedResource(.en/.ar).resx` (228 keys total).
+- Not done: nothing in Day 4.
+- Verification (end of day): clean build OK (0 warnings, 0 errors), tests 31/31, `dotnet ef database update` OK (`DomainModel`), verified all Admin routes (Dashboard, Hizmetler, UzmanlikAlanlari, CalismaSaatleri, KlinikBilgi, Veterinerler + live vet creation & login, Musaitlikler + overlap error, BlogYazilari, Sssler, MusteriYorumlari, GaleriFotolar, IletisimMesajlari, Uyeler) return 200 for Admin and redirect non-admin to `AccessDenied`.
+- Done-when check: admin creates a new vet who can log in ✅ · every CRUD works with client+server validation ✅ · non-admin gets AccessDenied on `/Admin` ✅. Checklist: all CRUD operations work ✅ · newly created vet logs in ✅ · member blocked from `/Admin` ✅.
 - Decisions: `FileUploadService` checks both file extension AND magic bytes (JPEG/PNG/WEBP header) and restricts deletion to `/uploads/` so seeded `/img/*.svg` placeholders stay safe.
 - How to test: log in as Admin (`g231210551@sakarya.edu.tr` / `sau`) -> open `/Admin`; log in as `uye1@koko.local` -> `/Admin` shows AccessDenied.
-- Suggested commit message(s): `Yönetim paneli düzeni, özet dashboard ve FileUploadService eklendi`
+- Suggested commit message(s): `Yönetim paneli ve tüm yönetim CRUD işlemleri`
 
 ## Key locations
-- Business rules: `Models/Result.cs` (`Result`, `Result<T>`), `Services/KlinikOkumaService.cs` (`AsNoTracking` public reads), `Services/IletisimService.cs`; entities/configs in `Models/Entities/` & `Data/Configurations/`; ER diagram in `docs/ER.md`
+- Business rules: `Models/Result.cs` (`Result`, `Result<T>`), `Services/KlinikOkumaService.cs`, `Services/IletisimService.cs`, `Services/FileUploadService.cs`, `Services/AdminDashboardService.cs`, `Services/ClinicAdminServices.cs`, `Services/VeterinerService.cs`, `Services/VeterinerMusaitlikService.cs`, `Services/IcerikYonetimService.cs`; entities/configs in `Models/Entities/` & `Data/Configurations/`; ER diagram in `docs/ER.md`
 - Auth/ownership: Identity in `src/Koko.Web/Program.cs`; custom localized Identity pages in `Areas/Identity/Pages/Account/` (`Register` assigns `Roles.Uye`); roles in `Models/Roles.cs`; seeding in `Data/Seed/DbSeeder.cs`
 - API: —
 - MCP: —
@@ -112,6 +118,5 @@
 - (Resolved 2026-12-06: Node.js installed; LocalDB works via full path; Day 1 committed as `31d7f96`; Day 2 committed as `ac50df7`; `Seed:AdminEmail` updated to `g231210551@sakarya.edu.tr`.)
 
 ## Next steps
-1. Day 4 step 2: Full CRUD (Index with search/paging, Details, Create, Edit, Delete confirm) with client+server validation for `Hizmet` (soft-deactivate if it has appointments), `UzmanlikAlani`, `KlinikCalismaSaati` (edit 7 days), and `KlinikBilgi` (edit only).
-2. Then steps 3–6 of Day 4 (`Veteriner` transactional CRUD, `VeterinerMusaitlik` CRUD + tests, Content & Messages CRUD, Members list).
+1. Start Day 5 — Pets, vaccines, ownership (`ICurrentUser` from HttpContext claims; `EvcilHayvanService` + member "Hayvanlarım" CRUD with ownership filtering -> 404 on wrong id; pet detail page with upcoming vaccines/appointments/notes; `AsiKaydiService` + Admin & `Veteriner` area vaccine pages; ownership & date-validation tests).
 2. Later: localize built-in model-binding error messages (e.g. "value is invalid") — not covered yet.

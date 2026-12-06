@@ -200,4 +200,38 @@
   <data name="Admin_StatMembers" xml:space="preserve"><value>Kayıtlı Üye</value></data>
   <data name="Admin_StatPets" xml:space="preserve"><value>Evcil Hayvan</value></data>
   <data name="Admin_StatUnreadMessages" xml:space="preserve"><value>Okunmamış Mesaj</value></data>
+  <data name="YonetimHata_Bulunamadi" xml:space="preserve"><value>Kayıt bulunamadı.</value></data>
+  <data name="YonetimHata_GecersizVeri" xml:space="preserve"><value>Lütfen form alanlarını geçerli biçimde doldurunuz.</value></data>
+  <data name="YonetimHata_AyniAdMevcut" xml:space="preserve"><value>Bu adla kayıtlı bir öğe zaten mevcut.</value></data>
+  <data name="YonetimHata_GecersizSaatAraligi" xml:space="preserve"><value>Başlangıç saati bitiş saatinden küçük olmalıdır.</value></data>
+  <data name="YonetimHata_EpostaKullanimda" xml:space="preserve"><value>Bu e-posta adresi zaten başka bir hesapta kullanılıyor.</value></data>
+  <data name="YonetimHata_KullaniciOlusturulamadi" xml:space="preserve"><value>Kullanıcı hesabı oluşturulamadı.</value></data>
+  <data name="YonetimHata_MusaitlikCakisma" xml:space="preserve"><value>Seçilen saat aralığı bu hekimin aynı gündeki başka bir müsaitliğiyle çakışıyor.</value></data>
+  <data name="Admin_Create" xml:space="preserve"><value>Yeni Ekle</value></data>
+  <data name="Admin_Edit" xml:space="preserve"><value>Düzenle</value></data>
+  <data name="Admin_Delete" xml:space="preserve"><value>Sil</value></data>
+  <data name="Admin_Save" xml:space="preserve"><value>Kaydet</value></data>
+  <data name="Admin_Cancel" xml:space="preserve"><value>İptal</value></data>
+  <data name="Admin_Actions" xml:space="preserve"><value>İşlemler</value></data>
+  <data name="Admin_SearchPlaceholder" xml:space="preserve"><value>Ara...</value></data>
+  <data name="Admin_NoRecords" xml:space="preserve"><value>Gösterilecek kayıt bulunamadı.</value></data>
+  <data name="Admin_Active" xml:space="preserve"><value>Aktif</value></data>
+  <data name="Admin_Passive" xml:space="preserve"><value>Pasif</value></data>
+  <data name="Admin_AppointmentCount" xml:space="preserve"><value>Randevu Sayısı</value></data>
+  <data name="Admin_VetCount" xml:space="preserve"><value>Hekim Sayısı</value></data>
+  <data name="Admin_SavedSuccess" xml:space="preserve"><value>Kayıt başarıyla kaydedildi.</value></data>
+  <data name="Admin_DeletedSuccess" xml:space="preserve"><value>Kayıt başarıyla silindi.</value></data>
+  <data name="Admin_DeactivatedInsteadOfDelete" xml:space="preserve"><value>Bu kayda bağlı randevular olduğu için silinmedi, pasif duruma alındı.</value></data>
+  <data name="Admin_DeleteConfirmTitle" xml:space="preserve"><value>Silme Onayı</value></data>
+  <data name="Admin_DeleteConfirmPrompt" xml:space="preserve"><value>Bu kaydı silmek istediğinize emin misiniz?</value></data>
+  <data name="Admin_DeleteWillDeactivateNote" xml:space="preserve"><value>Not: Bu kayda bağlı randevular bulunduğu için silme işlemi yerine pasif (AktifMi = false) yapılacaktır.</value></data>
+  <data name="Field_IlkSifre" xml:space="preserve"><value>İlk Şifre</value></data>
+  <data name="Admin_CurrentPhoto" xml:space="preserve"><value>Mevcut Fotoğraf</value></data>
+  <data name="Field_Veteriner" xml:space="preserve"><value>Veteriner Hekim</value></data>
+  <data name="Admin_AllVets" xml:space="preserve"><value>Tüm Hekimler</value></data>
+  <data name="Admin_Read" xml:space="preserve"><value>Okundu</value></data>
+  <data name="Admin_Unread" xml:space="preserve"><value>Okunmadı</value></data>
+  <data name="Admin_Published" xml:space="preserve"><value>Yayında</value></data>
+  <data name="Admin_Draft" xml:space="preserve"><value>Gizli</value></data>
+  <data name="Admin_PetCount" xml:space="preserve"><value>Evcil Hayvan Sayısı</value></data>
 </root>

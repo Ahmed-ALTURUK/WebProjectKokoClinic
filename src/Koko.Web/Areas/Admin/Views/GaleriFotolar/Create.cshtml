@@ -1,0 +1,31 @@
+@model GaleriFotoFormViewModel
+@{
+    ViewData["Title"] = $"{L["Nav_Gallery"]} — {L["Admin_Create"]}";
+}
+
+<div class="card koko-card p-4" style="max-width: 600px;">
+    <form asp-action="Create" method="post" enctype="multipart/form-data" novalidate>
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+        <div class="mb-3">
+            <label asp-for="Baslik" class="form-label fw-semibold"></label>
+            <input asp-for="Baslik" class="form-control" />
+            <span asp-validation-for="Baslik" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Sira" class="form-label fw-semibold"></label>
+            <input asp-for="Sira" type="number" class="form-control" style="max-width: 120px;" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Gorsel" class="form-label fw-semibold"></label>
+            <input asp-for="Gorsel" type="file" accept=".jpg,.jpeg,.png,.webp" class="form-control" required />
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn koko-btn-green rounded-pill px-4">@L["Admin_Save"]</button>
+            <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">@L["Admin_Cancel"]</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
