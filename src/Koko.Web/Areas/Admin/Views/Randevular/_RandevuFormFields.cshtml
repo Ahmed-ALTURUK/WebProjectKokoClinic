@@ -1,0 +1,52 @@
+@model AdminRandevuFormViewModel
+@{
+    var today = DateOnly.FromDateTime(DateTime.Today).ToString("yyyy-MM-dd");
+}
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <label asp-for="EvcilHayvanId" class="form-label fw-semibold"></label>
+        <select asp-for="EvcilHayvanId" class="form-select">
+            @foreach (var h in Model.Hayvanlar)
+            {
+                <option value="@h.Id">@h.Ad</option>
+            }
+        </select>
+        <span asp-validation-for="EvcilHayvanId" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-5">
+        <label asp-for="HizmetId" class="form-label fw-semibold"></label>
+        <select asp-for="HizmetId" id="adminHizmet" class="form-select">
+            @foreach (var s in Model.Hizmetler)
+            {
+                <option value="@s.Id">@s.Ad (@s.SureDakika @L["Common_Minutes"] — @s.Ucret.ToString("0.##") ₺)</option>
+            }
+        </select>
+        <span asp-validation-for="HizmetId" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="Tarih" class="form-label fw-semibold"></label>
+        <input asp-for="Tarih" id="adminTarih" type="date" min="@today"
+               value="@Model.Tarih.ToString("yyyy-MM-dd")" class="form-control" />
+        <span asp-validation-for="Tarih" class="text-danger small"></span>
+    </div>
+</div>
+
+<div class="mb-4">
+    <h3 class="h6 fw-bold mb-2" style="color: var(--koko-dark);">@L["Booking_SelectSlotPrompt"]</h3>
+    <input asp-for="VeterinerId" type="hidden" id="adminVetId" />
+    <input asp-for="Saat" type="hidden" id="adminSaat" />
+    <div id="adminSlotsContainer" class="border rounded-3 p-3 bg-light">
+        <div class="text-muted small">@L["Booking_LoadingSlots"]</div>
+    </div>
+    <div id="adminSummary" class="alert alert-success py-2 small mt-2 d-none"></div>
+    <span asp-validation-for="VeterinerId" class="text-danger small d-block"></span>
+    <span asp-validation-for="Saat" class="text-danger small d-block"></span>
+</div>
+
+<div class="mb-4">
+    <label asp-for="SahipNotu" class="form-label fw-semibold"></label>
+    <textarea asp-for="SahipNotu" rows="3" class="form-control"></textarea>
+    <span asp-validation-for="SahipNotu" class="text-danger small"></span>
+</div>

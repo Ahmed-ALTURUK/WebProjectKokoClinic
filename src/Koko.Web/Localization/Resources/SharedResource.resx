@@ -279,4 +279,24 @@
   <data name="Booking_EditTitle" xml:space="preserve"><value>Randevuyu Düzenle</value></data>
   <data name="Booking_UpdatedSuccess" xml:space="preserve"><value>Randevunuz güncellendi.</value></data>
   <data name="Booking_DeletedSuccess" xml:space="preserve"><value>Randevunuz iptal edildi.</value></data>
+  <data name="RandevuHata_GecersizDurumGecisi" xml:space="preserve"><value>Bu randevu mevcut durumunda bu işleme uygun değildir.</value></data>
+  <data name="RandevuHata_RedNedeniZorunlu" xml:space="preserve"><value>Randevuyu reddetmek için geçerli bir neden girmelisiniz.</value></data>
+  <data name="RandevuHata_BaslamadanTamamlanamaz" xml:space="preserve"><value>Başlangıç zamanı gelmeden randevu tamamlanamaz.</value></data>
+  <data name="Vet_TodayAppointments" xml:space="preserve"><value>Bugünkü Randevular</value></data>
+  <data name="Vet_PendingAppointments" xml:space="preserve"><value>Onay Bekleyenler</value></data>
+  <data name="Vet_Approve" xml:space="preserve"><value>Onayla</value></data>
+  <data name="Vet_Reject" xml:space="preserve"><value>Reddet</value></data>
+  <data name="Vet_Complete" xml:space="preserve"><value>Tamamla</value></data>
+  <data name="Vet_RejectModalTitle" xml:space="preserve"><value>Randevuyu Reddet</value></data>
+  <data name="Vet_RejectReasonPlaceholder" xml:space="preserve"><value>Red nedenini yazınız...</value></data>
+  <data name="Vet_PatientHistory" xml:space="preserve"><value>Hasta Geçmişi</value></data>
+  <data name="Vet_AddVaccine" xml:space="preserve"><value>Aşı Ekle</value></data>
+  <data name="Vet_ApprovedSuccess" xml:space="preserve"><value>Randevu onaylandı.</value></data>
+  <data name="Vet_RejectedSuccess" xml:space="preserve"><value>Randevu reddedildi.</value></data>
+  <data name="Vet_CompletedSuccess" xml:space="preserve"><value>Randevu tamamlandı.</value></data>
+  <data name="MuayeneNotuHata_Bulunamadi" xml:space="preserve"><value>Muayene notu veya yetkili olunan randevu bulunamadı.</value></data>
+  <data name="MuayeneNotuHata_Yetkisiz" xml:space="preserve"><value>Bu muayene notu işlemi için yetkiniz bulunmamaktadır.</value></data>
+  <data name="MuayeneNotuHata_SadeceTamamlananRandevu" xml:space="preserve"><value>Muayene notu yalnızca tamamlanan randevular için eklenebilir veya düzenlenebilir.</value></data>
+  <data name="MuayeneNotuHata_GecersizVeri" xml:space="preserve"><value>Lütfen bulgular, tanı ve tedavi alanlarını doldurunuz.</value></data>
+  <data name="Admin_Appointments" xml:space="preserve"><value>Randevular</value></data>
 </root>

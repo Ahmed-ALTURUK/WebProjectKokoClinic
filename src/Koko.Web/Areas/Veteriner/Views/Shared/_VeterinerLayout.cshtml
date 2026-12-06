@@ -37,6 +37,8 @@
             <nav class="nav flex-column gap-1 flex-grow-1">
                 <a class="nav-link koko-admin-link @(currentController == "Dashboard" ? "active" : "")"
                    asp-area="Veteriner" asp-controller="Dashboard" asp-action="Index">@L["Nav_VetPanel"]</a>
+                <a class="nav-link koko-admin-link @(currentController == "Randevular" ? "active" : "")"
+                   asp-area="Veteriner" asp-controller="Randevular" asp-action="Index">@L["Nav_MyAppointments"]</a>
                 <a class="nav-link koko-admin-link @(currentController == "AsiKayitlari" ? "active" : "")"
                    asp-area="Veteriner" asp-controller="AsiKayitlari" asp-action="Index">@L["Admin_Vaccines"]</a>
             </nav>
@@ -83,6 +85,13 @@
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@L["Common_Close"]"></button>
                     </div>
                 }
+                @if (TempData["VetError"] is string errMsg)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        @errMsg
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@L["Common_Close"]"></button>
+                    </div>
+                }
                 @RenderBody()
             </main>
         </div>
@@ -96,6 +105,7 @@
         </div>
         <div class="offcanvas-body d-flex flex-column gap-1">
             <a class="nav-link koko-admin-link" asp-area="Veteriner" asp-controller="Dashboard" asp-action="Index">@L["Nav_VetPanel"]</a>
+            <a class="nav-link koko-admin-link" asp-area="Veteriner" asp-controller="Randevular" asp-action="Index">@L["Nav_MyAppointments"]</a>
             <a class="nav-link koko-admin-link" asp-area="Veteriner" asp-controller="AsiKayitlari" asp-action="Index">@L["Admin_Vaccines"]</a>
             <hr class="border-light border-opacity-25" />
             <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-sm btn-light rounded-pill fw-semibold">@L["Admin_BackToSite"]</a>

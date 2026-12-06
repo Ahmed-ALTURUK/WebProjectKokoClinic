@@ -1,0 +1,52 @@
+@model MuayeneNotuFormViewModel
+@{
+    ViewData["Title"] = L["PetDetail_ExamNoteTitle"].Value;
+}
+
+<div class="card koko-card p-4" style="max-width: 760px;">
+    <div class="mb-3 pb-2 border-bottom">
+        <div class="fw-bold" style="color: var(--koko-dark);">@Model.EvcilHayvanAd — @Model.HizmetAd</div>
+        <div class="small text-muted">@Model.Baslangic.ToString("yyyy-MM-dd HH:mm")</div>
+    </div>
+
+    <form asp-action="Duzenle" method="post" novalidate>
+        <input asp-for="RandevuId" type="hidden" />
+        <input asp-for="EvcilHayvanAd" type="hidden" />
+        <input asp-for="HizmetAd" type="hidden" />
+        <input asp-for="Baslangic" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+
+        <div class="mb-3">
+            <label asp-for="Bulgular" class="form-label fw-semibold"></label>
+            <textarea asp-for="Bulgular" rows="3" class="form-control"></textarea>
+            <span asp-validation-for="Bulgular" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Tani" class="form-label fw-semibold"></label>
+            <input asp-for="Tani" class="form-control" />
+            <span asp-validation-for="Tani" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Tedavi" class="form-label fw-semibold"></label>
+            <textarea asp-for="Tedavi" rows="3" class="form-control"></textarea>
+            <span asp-validation-for="Tedavi" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Notlar" class="form-label fw-semibold"></label>
+            <textarea asp-for="Notlar" rows="2" class="form-control"></textarea>
+            <span asp-validation-for="Notlar" class="text-danger small"></span>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn koko-btn-green rounded-pill px-4">@L["Admin_Save"]</button>
+            <a asp-controller="Randevular" asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">@L["Admin_Cancel"]</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

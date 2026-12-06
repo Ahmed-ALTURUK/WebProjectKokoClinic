@@ -1,0 +1,169 @@
+@model VeterinerRandevularViewModel
+@{
+    ViewData["Title"] = L["Nav_MyAppointments"].Value;
+
+    string BadgeClass(RandevuDurumu d) => d switch
+    {
+        RandevuDurumu.Bekliyor => "bg-warning text-dark",
+        RandevuDurumu.Onaylandi => "bg-primary",
+        RandevuDurumu.Reddedildi => "bg-danger",
+        RandevuDurumu.Tamamlandi => "bg-success",
+        _ => "bg-secondary"
+    };
+}
+
+<form method="get" class="card koko-card p-3 mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label for="tarih" class="form-label small fw-semibold mb-1">@L["QuickBook_DateLabel"]</label>
+            <input type="date" id="tarih" name="tarih"
+                   value="@(Model.Tarih?.ToString("yyyy-MM-dd") ?? "")" class="form-control form-control-sm" />
+        </div>
+        <div class="col-md-4">
+            <label for="durum" class="form-label small fw-semibold mb-1">@L["Field_Durum"]</label>
+            <select id="durum" name="durum" class="form-select form-select-sm">
+                <option value="">@L["Booking_AllStatuses"]</option>
+                @foreach (RandevuDurumu d in Enum.GetValues<RandevuDurumu>())
+                {
+                    <option value="@d" selected="@(Model.Durum == d)">@d.ToDisplayName(L)</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4 d-flex gap-2">
+            <button type="submit" class="btn btn-sm btn-primary px-3">@L["Header_SearchButton"]</button>
+            <a asp-action="Index" class="btn btn-sm btn-outline-secondary px-3">@L["Booking_AllStatuses"]</a>
+        </div>
+    </div>
+</form>
+
+<div class="card koko-card p-3">
+    @if (Model.Randevular.Count == 0)
+    {
+        <div class="text-muted text-center py-4">@L["Admin_NoRecords"]</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>@L["Field_Baslangic"]</th>
+                        <th>@L["Field_EvcilHayvan"]</th>
+                        <th>@L["Field_Sahip"]</th>
+                        <th>@L["Field_Hizmet"]</th>
+                        <th>@L["Field_Durum"]</th>
+                        <th class="text-end">@L["Admin_Actions"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model.Randevular)
+                    {
+                        <tr>
+                            <td class="text-nowrap fw-semibold">
+                                @r.Baslangic.ToString("yyyy-MM-dd HH:mm")
+                                <div class="small text-muted fw-normal">@r.SureDakika @L["Common_Minutes"]</div>
+                            </td>
+                            <td>
+                                <a asp-action="HastaGecmisi" asp-route-hayvanId="@r.EvcilHayvanId" class="fw-semibold text-decoration-none">
+                                    @r.EvcilHayvanAd
+                                </a>
+                            </td>
+                            <td class="small">
+                                @r.SahipAdSoyad
+                                @if (!string.IsNullOrWhiteSpace(r.SahipTelefon))
+                                {
+                                    <div class="text-muted">@r.SahipTelefon</div>
+                                }
+                            </td>
+                            <td>
+                                @r.HizmetAd
+                                @if (!string.IsNullOrWhiteSpace(r.SahipNotu))
+                                {
+                                    <div class="small text-muted">@r.SahipNotu</div>
+                                }
+                            </td>
+                            <td>
+                                <span class="badge rounded-pill @BadgeClass(r.Durum)">@r.Durum.ToDisplayName(L)</span>
+                                @if (!string.IsNullOrWhiteSpace(r.RedNedeni))
+                                {
+                                    <div class="small text-danger mt-1">@r.RedNedeni</div>
+                                }
+                            </td>
+                            <td class="text-end text-nowrap">
+                                @if (r.Durum == RandevuDurumu.Bekliyor)
+                                {
+                                    <form asp-action="Onayla" asp-route-id="@r.Id" method="post" class="d-inline">
+                                        <input type="hidden" name="tarih" value="@(Model.Tarih?.ToString("yyyy-MM-dd"))" />
+                                        <input type="hidden" name="durum" value="@Model.Durum" />
+                                        <button type="submit" class="btn btn-sm btn-success">@L["Vet_Approve"]</button>
+                                    </form>
+                                    <button type="button" class="btn btn-sm btn-outline-danger reject-trigger"
+                                            data-bs-toggle="modal" data-bs-target="#rejectModal"
+                                            data-id="@r.Id" data-label="@r.EvcilHayvanAd — @r.Baslangic.ToString("yyyy-MM-dd HH:mm")">
+                                        @L["Vet_Reject"]
+                                    </button>
+                                }
+                                @if (r.TamamlanabilirMi)
+                                {
+                                    <form asp-action="Tamamla" asp-route-id="@r.Id" method="post" class="d-inline">
+                                        <input type="hidden" name="tarih" value="@(Model.Tarih?.ToString("yyyy-MM-dd"))" />
+                                        <input type="hidden" name="durum" value="@Model.Durum" />
+                                        <button type="submit" class="btn btn-sm btn-primary">@L["Vet_Complete"]</button>
+                                    </form>
+                                }
+                                @if (r.Durum == RandevuDurumu.Tamamlandi)
+                                {
+                                    <a asp-area="Veteriner" asp-controller="MuayeneNotlari" asp-action="Duzenle" asp-route-randevuId="@r.Id"
+                                       class="btn btn-sm btn-outline-primary">@L["PetDetail_ExamNoteTitle"]</a>
+                                }
+                                <a asp-area="Veteriner" asp-controller="AsiKayitlari" asp-action="Create" asp-route-hayvanId="@r.EvcilHayvanId"
+                                   class="btn btn-sm btn-outline-success">+ @L["Vet_AddVaccine"]</a>
+                                <a asp-action="HastaGecmisi" asp-route-hayvanId="@r.EvcilHayvanId"
+                                   class="btn btn-sm btn-outline-secondary">@L["Vet_PatientHistory"]</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@* Reject reason modal *@
+<div class="modal fade" id="rejectModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="rejectForm" asp-action="Reddet" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title">@L["Vet_RejectModalTitle"]</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@L["Common_Close"]"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="id" id="rejectAppointmentId" />
+                    <input type="hidden" name="tarih" value="@(Model.Tarih?.ToString("yyyy-MM-dd"))" />
+                    <input type="hidden" name="durum" value="@Model.Durum" />
+                    <p id="rejectAppointmentLabel" class="small text-muted mb-2"></p>
+                    <label for="redNedeniInput" class="form-label fw-semibold">@L["Field_RedNedeni"]</label>
+                    <textarea id="redNedeniInput" name="redNedeni" rows="3" class="form-control"
+                              required maxlength="500" placeholder="@L["Vet_RejectReasonPlaceholder"]"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">@L["Admin_Cancel"]</button>
+                    <button type="submit" class="btn btn-danger rounded-pill px-4">@L["Vet_Reject"]</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function ($) {
+            $('.reject-trigger').on('click', function () {
+                $('#rejectAppointmentId').val($(this).data('id'));
+                $('#rejectAppointmentLabel').text($(this).data('label'));
+                $('#redNedeniInput').val('');
+            });
+        })(jQuery);
+    </script>
+}

@@ -1,12 +1,95 @@
+@model VeterinerDashboardViewModel
 @{
     ViewData["Title"] = L["Nav_VetPanel"].Value;
+
+    string BadgeClass(RandevuDurumu d) => d switch
+    {
+        RandevuDurumu.Bekliyor => "bg-warning text-dark",
+        RandevuDurumu.Onaylandi => "bg-primary",
+        RandevuDurumu.Reddedildi => "bg-danger",
+        RandevuDurumu.Tamamlandi => "bg-success",
+        _ => "bg-secondary"
+    };
 }
 
-<div class="card koko-card p-4" style="max-width: 640px;">
-    <h2 class="h5 fw-bold mb-3" style="color: var(--koko-dark);">@L["Nav_VetPanel"]</h2>
-    <p class="text-muted mb-3">@L["Panel_ComingSoon"]</p>
-    <div>
-        <a asp-area="Veteriner" asp-controller="AsiKayitlari" asp-action="Index"
-           class="btn koko-btn-green rounded-pill px-4">@L["Admin_Vaccines"]</a>
+@if (!string.IsNullOrWhiteSpace(Model.HekimAdSoyad))
+{
+    <p class="text-muted mb-3 fw-semibold">@Model.HekimAdSoyad</p>
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card koko-card p-3 h-100">
+            <div class="small text-muted">@L["Vet_TodayAppointments"]</div>
+            <div class="display-6 fw-bold" style="color: var(--koko-dark);">@Model.BugunkuSayisi</div>
+        </div>
     </div>
+    <div class="col-md-4">
+        <div class="card koko-card p-3 h-100">
+            <div class="small text-muted">@L["Vet_PendingAppointments"]</div>
+            <div class="display-6 fw-bold text-warning">@Model.BekleyenSayisi</div>
+            <a asp-controller="Randevular" asp-action="Index" asp-route-durum="@RandevuDurumu.Bekliyor"
+               class="small text-decoration-none mt-1">@L["Nav_MyAppointments"] →</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card koko-card p-3 h-100 d-flex flex-column justify-content-between">
+            <div class="small text-muted">@L["Admin_Vaccines"]</div>
+            <div class="mt-2">
+                <a asp-controller="AsiKayitlari" asp-action="Index" class="btn btn-sm koko-btn-green rounded-pill px-3">
+                    @L["Admin_Vaccines"]
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card koko-card p-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h6 fw-bold mb-0" style="color: var(--koko-dark);">@L["Vet_TodayAppointments"]</h2>
+        <a asp-controller="Randevular" asp-action="Index" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+            @L["Nav_MyAppointments"]
+        </a>
+    </div>
+
+    @if (Model.BugunkuRandevular.Count == 0)
+    {
+        <div class="text-muted text-center py-4">@L["Admin_NoRecords"]</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>@L["Booking_TimeLabel"]</th>
+                        <th>@L["Field_EvcilHayvan"]</th>
+                        <th>@L["Field_Sahip"]</th>
+                        <th>@L["Field_Hizmet"]</th>
+                        <th>@L["Field_Durum"]</th>
+                        <th class="text-end">@L["Admin_Actions"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model.BugunkuRandevular)
+                    {
+                        <tr>
+                            <td class="fw-semibold text-nowrap">@r.Baslangic.ToString("HH:mm") – @r.Bitis.ToString("HH:mm")</td>
+                            <td>
+                                <a asp-controller="Randevular" asp-action="HastaGecmisi" asp-route-hayvanId="@r.EvcilHayvanId"
+                                   class="fw-semibold text-decoration-none">@r.EvcilHayvanAd</a>
+                            </td>
+                            <td class="small">@r.SahipAdSoyad</td>
+                            <td>@r.HizmetAd</td>
+                            <td><span class="badge rounded-pill @BadgeClass(r.Durum)">@r.Durum.ToDisplayName(L)</span></td>
+                            <td class="text-end text-nowrap">
+                                <a asp-controller="Randevular" asp-action="HastaGecmisi" asp-route-hayvanId="@r.EvcilHayvanId"
+                                   class="btn btn-sm btn-outline-secondary">@L["Vet_PatientHistory"]</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
 </div>

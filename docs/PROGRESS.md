@@ -1,9 +1,9 @@
 # KOKO — Progress
 
 ## Current status
-- Current day: Day 6 — Appointment service & booking (Done)
+- Current day: Day 7 — Vet panel & approval workflow (Done)
 - Last updated: 2026-12-07 by Antigravity
-- Build: OK (0 warnings) · Tests: 48/48 · Last migration: DomainModel
+- Build: OK (0 warnings) · Tests: 54/54 · Last migration: DomainModel
 
 ## Day checklist
 - [x] Day 1 — Foundation
@@ -12,7 +12,7 @@
 - [x] Day 4 — Admin panel
 - [x] Day 5 — Pets, vaccines, ownership
 - [x] Day 6 — Appointment service & booking
-- [ ] Day 7 — Vet panel & approval workflow
+- [x] Day 7 — Vet panel & approval workflow
 - [ ] Day 8 — REST API & tokens
 - [ ] Day 9 — MCP server
 - [ ] Day 10 — Hardening & report
@@ -131,8 +131,19 @@
 - Decisions: Injected `TimeProvider` (defaulting to `TimeProvider.System`) into `RandevuService` so past-time and same-day slot rules can be unit-tested deterministically; used per-vet `SemaphoreSlim` (ordered by vet ID on updates to avoid deadlocks) + DB transaction so concurrency protection works cleanly on both SQL Server and SQLite in-memory; added optional `haricRandevuId` to `GetUygunSaatlerAsync` so editing a pending appointment displays its own current slot.
 - Suggested commit message(s): `Randevu servisi ve çakışma kuralları` · `Randevu kuralları için birim testleri` · `Randevu alma ekranı ve Randevularım`
 
+### Day 7 — Vet panel & approval workflow — 2026-12-07 (Done)
+- Done:
+  - Step 1: Extended `RandevuService` (`IRandevuService`, `RandevuService`, `RandevuHata`) with `OnaylaAsync` (locks vet, re-checks vet & pet conflicts, requires `Bekliyor`), `ReddetAsync` (requires non-empty `RedNedeni <= 500`, requires `Bekliyor`), and `TamamlaAsync` (requires `Onaylandi` and `now >= Baslangic`). Admin can act on any appointment; Veteriner only on own appointments (wrong vet returns `Bulunamadi`). Synced 3 new `RandevuHata_*` keys across `SharedResource(.en/.ar).resx` (276 keys total). Added 4 unit tests in `tests/Koko.Tests/RandevuWorkflowTests.cs`.
+  - Step 2: Built full `Areas/Veteriner` panel (`ViewModels/VeterinerPanelViewModels.cs`, read methods `GetVeterinerDashboardAsync`, `ListeleVeterinerRandevulariAsync`, `GetHastaGecmisiAsync` in `RandevuService`, updated `_VeterinerLayout.cshtml`, `DashboardController` + `Dashboard/Index.cshtml`, `Areas/Veteriner/Controllers/RandevularController.cs`, `Views/Randevular/Index.cshtml` with date/status filters, Approve/Reject modal/Complete buttons shown only when allowed, quick Add Vaccine link, and `HastaGecmisi.cshtml` showing pet vaccines & past exam notes strictly scoped to the vet's patients). Synced 12 new keys across `SharedResource(.en/.ar).resx` (288 keys total).
+  - Step 3: Built `MuayeneNotuService` (`Models/Enums/MuayeneNotuHata.cs`, `ViewModels/MuayeneNotuViewModels.cs`, `Services/IMuayeneNotuService.cs`, `Services/MuayeneNotuService.cs`, registered in `Program.cs`): create/edit restricted to the appointment's vet and `Tamamlandi` appointments only; Admin view/delete (`Areas/Admin/Controllers/MuayeneNotlariController.cs`, `Details.cshtml`); Vet create/edit (`Areas/Veteriner/Controllers/MuayeneNotlariController.cs`, `Duzenle.cshtml`, button wired on `Veteriner/Randevular/Index.cshtml`); Owner read-only already shown on pet/appointment detail. Synced 4 new `MuayeneNotuHata_*` keys across `SharedResource(.en/.ar).resx` (292 keys total). Added 2 unit tests in `tests/Koko.Tests/MuayeneNotuTests.cs`.
+  - Step 4: Built full Admin `Randevu` CRUD (`ViewModels/Admin/RandevuAdminViewModels.cs`, Admin methods in `IRandevuService` / `RandevuService`, `Areas/Admin/Controllers/RandevularController.cs`, views `Index`/`Details`/`Create`/`Edit`/`Delete`/`_RandevuFormFields`, sidebar link & error alert in `_AdminLayout.cshtml`). Supports date/vet/status filters + paging, create/edit on behalf of any member using the exact same `DogrulaBookingAsync` rules & AJAX slot picker, delete, approve/reject (modal)/complete any, and link to `MuayeneNotlari/Details`. Synced `Admin_Appointments` across `SharedResource(.en/.ar).resx` (293 keys total).
+  - Step 5: Verified full end-to-end appointment lifecycle live (`uye1` books -> `vet1` rejects with reason -> `uye1` sees `RedNedeni` in `Randevularım` -> `uye1` rebooks same slot -> `vet1` approves -> `uye1` sees `Onaylandi` without Edit/Delete -> `uye1` sees `MuayeneNotu` on completed appointment #1 -> Admin deletes temp test rows). All 293 localization keys in `tr`/`en`/`ar` verified in sync.
+- Not done: nothing in Day 7.
+- Verification (end of day): build OK (0 warnings, 0 errors, Release), tests 54/54, `dotnet ef database update` OK (`DomainModel`), full live lifecycle verified cleanly.
+- Suggested commit message(s): `Onay/ret akışı` · `Hekim paneli ve muayene notları` · `Yönetim randevu yönetimi`
+
 ## Key locations
-- Business rules: `Models/Result.cs` (`Result`, `Result<T>`), `Services/KlinikOkumaService.cs`, `Services/IletisimService.cs`, `Services/FileUploadService.cs`, `Services/AdminDashboardService.cs`, `Services/ClinicAdminServices.cs`, `Services/VeterinerService.cs`, `Services/VeterinerMusaitlikService.cs`, `Services/IcerikYonetimService.cs`, `Services/EvcilHayvanService.cs`, `Services/AsiKaydiService.cs`, `Services/RandevuService.cs`; entities/configs in `Models/Entities/` & `Data/Configurations/`; ER diagram in `docs/ER.md`
+- Business rules: `Models/Result.cs` (`Result`, `Result<T>`), `Services/KlinikOkumaService.cs`, `Services/IletisimService.cs`, `Services/FileUploadService.cs`, `Services/AdminDashboardService.cs`, `Services/ClinicAdminServices.cs`, `Services/VeterinerService.cs`, `Services/VeterinerMusaitlikService.cs`, `Services/IcerikYonetimService.cs`, `Services/EvcilHayvanService.cs`, `Services/AsiKaydiService.cs`, `Services/RandevuService.cs`, `Services/MuayeneNotuService.cs`; entities/configs in `Models/Entities/` & `Data/Configurations/`; ER diagram in `docs/ER.md`
 - Auth/ownership: `Services/ICurrentUser.cs` + `HttpContextCurrentUser.cs`; Identity in `src/Koko.Web/Program.cs`; custom localized Identity pages in `Areas/Identity/Pages/Account/` (`Register` assigns `Roles.Uye`); roles in `Models/Roles.cs`; seeding in `Data/Seed/DbSeeder.cs`
 - API: —
 - MCP: —
@@ -144,5 +155,5 @@
 - (Resolved 2026-12-06: Node.js installed; LocalDB works via full path; Day 1 committed as `31d7f96`; Day 2 committed as `ac50df7`; `Seed:AdminEmail` updated to `g231210551@sakarya.edu.tr`.)
 
 ## Next steps
-1. Day 7 — Vet panel & approval workflow (extend `RandevuService` with `OnaylaAsync`, `ReddetAsync`, `TamamlaAsync`; Veteriner area dashboard + `Randevularım` + `MuayeneNotu`; Admin appointments + revenue/reports).
+1. Day 8 — REST API & personal access tokens (`Erişim Anahtarlarım` SHA-256 tokens, `KokoToken` auth handler + `ApiAccess` policy returning 401/403 JSON, 5 REST API endpoints under `/api` returning DTOs + Swagger UI + API tests).
 2. Later: localize built-in model-binding error messages (e.g. "value is invalid") — not covered yet.

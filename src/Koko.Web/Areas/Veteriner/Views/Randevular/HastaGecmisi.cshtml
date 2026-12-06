@@ -1,0 +1,112 @@
+@model HastaGecmisiViewModel
+@{
+    ViewData["Title"] = $"{L["Vet_PatientHistory"]} — {Model.Ad}";
+
+    string BadgeClass(RandevuDurumu d) => d switch
+    {
+        RandevuDurumu.Bekliyor => "bg-warning text-dark",
+        RandevuDurumu.Onaylandi => "bg-primary",
+        RandevuDurumu.Reddedildi => "bg-danger",
+        RandevuDurumu.Tamamlandi => "bg-success",
+        _ => "bg-secondary"
+    };
+}
+
+<div class="mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <a asp-action="Index" class="btn btn-sm btn-outline-secondary rounded-pill px-3">@L["Common_BackToList"]</a>
+    <a asp-area="Veteriner" asp-controller="AsiKayitlari" asp-action="Create" asp-route-hayvanId="@Model.EvcilHayvanId"
+       class="btn btn-sm koko-btn-green rounded-pill px-3">+ @L["Vet_AddVaccine"]</a>
+</div>
+
+<div class="card koko-card p-4 mb-4">
+    <div class="d-flex flex-wrap align-items-center gap-3">
+        @if (!string.IsNullOrWhiteSpace(Model.FotografYolu))
+        {
+            <img src="@Model.FotografYolu" alt="@Model.Ad" width="72" height="72" class="rounded-circle object-fit-cover border" />
+        }
+        <div>
+            <h2 class="h5 fw-bold mb-1" style="color: var(--koko-dark);">@Model.Ad</h2>
+            <div class="small text-muted">
+                @Model.Tur.ToDisplayName(L) · @Model.Irk · @Model.DogumTarihi.ToString("yyyy-MM-dd") · @Model.Kilo.ToString("0.##") kg
+            </div>
+            <div class="small mt-1">
+                <strong>@L["Field_Sahip"]:</strong> @Model.SahipAdSoyad
+                @if (!string.IsNullOrWhiteSpace(Model.SahipTelefon))
+                {
+                    <span class="text-muted">(@Model.SahipTelefon)</span>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card koko-card p-3 mb-4">
+    <h3 class="h6 fw-bold mb-3" style="color: var(--koko-dark);">@L["Admin_Vaccines"]</h3>
+    @if (Model.Asilar.Count == 0)
+    {
+        <div class="text-muted small">@L["Admin_NoRecords"]</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>@L["Field_AsiAdi"]</th>
+                        <th>@L["Field_YapildigiTarih"]</th>
+                        <th>@L["Field_SonrakiDozTarihi"]</th>
+                        <th>@L["Field_Veteriner"]</th>
+                        <th>@L["Field_Notlar"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var a in Model.Asilar)
+                    {
+                        <tr class="@(a.YaklasanMi ? "table-warning" : "")">
+                            <td class="fw-semibold">@a.AsiAdi</td>
+                            <td>@a.YapildigiTarih.ToString("yyyy-MM-dd")</td>
+                            <td>@(a.SonrakiDozTarihi?.ToString("yyyy-MM-dd") ?? "—")</td>
+                            <td class="small">@(a.VeterinerAdSoyad ?? "—")</td>
+                            <td class="small">@(a.Notlar ?? "—")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<div class="card koko-card p-3">
+    <h3 class="h6 fw-bold mb-3" style="color: var(--koko-dark);">@L["Nav_MyAppointments"]</h3>
+    @if (Model.Randevular.Count == 0)
+    {
+        <div class="text-muted small">@L["Admin_NoRecords"]</div>
+    }
+    else
+    {
+        <div class="d-flex flex-column gap-3">
+            @foreach (var r in Model.Randevular)
+            {
+                <div class="border rounded-3 p-3">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                        <div class="fw-semibold">@r.Baslangic.ToString("yyyy-MM-dd HH:mm") — @r.HizmetAd (@r.VeterinerAdSoyad)</div>
+                        <span class="badge rounded-pill @BadgeClass(r.Durum)">@r.Durum.ToDisplayName(L)</span>
+                    </div>
+                    @if (r.MuayeneNotu != null)
+                    {
+                        <div class="bg-light rounded p-2 mt-2 small">
+                            <div class="fw-bold mb-1">@L["PetDetail_ExamNoteTitle"]</div>
+                            <div><strong>@L["Field_Bulgular"]:</strong> @r.MuayeneNotu.Bulgular</div>
+                            <div><strong>@L["Field_Tani"]:</strong> @r.MuayeneNotu.Tani</div>
+                            <div><strong>@L["Field_Tedavi"]:</strong> @r.MuayeneNotu.Tedavi</div>
+                            @if (!string.IsNullOrWhiteSpace(r.MuayeneNotu.Notlar))
+                            {
+                                <div><strong>@L["Field_Notlar"]:</strong> @r.MuayeneNotu.Notlar</div>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    }
+</div>

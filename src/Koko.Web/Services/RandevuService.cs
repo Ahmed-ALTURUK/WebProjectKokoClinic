@@ -4,6 +4,8 @@ using Koko.Web.Dtos;
 using Koko.Web.Models;
 using Koko.Web.Models.Entities;
 using Koko.Web.Models.Enums;
+using Koko.Web.ViewModels;
+using Koko.Web.ViewModels.Admin;
 using Microsoft.EntityFrameworkCore;
 
 namespace Koko.Web.Services;
@@ -343,6 +345,375 @@ public class RandevuService : IRandevuService
         return Result.Basari();
     }
 
+    public async Task<Result> OnaylaAsync(int id)
+    {
+        var yetki = await GetYonetimKapsamAsync();
+        if (!yetki.BasariliMi)
+        {
+            return Result.Basarisiz(yetki.Hata!);
+        }
+
+        var vetIdOpt = await _db.Randevular
+            .AsNoTracking()
+            .Where(r => r.Id == id && (!yetki.Deger.HasValue || r.VeterinerId == yetki.Deger.Value))
+            .Select(r => (int?)r.VeterinerId)
+            .FirstOrDefaultAsync();
+
+        if (!vetIdOpt.HasValue)
+        {
+            return Result.Basarisiz(RandevuHata.Bulunamadi);
+        }
+
+        var vetLock = GetVetLock(vetIdOpt.Value);
+        await vetLock.WaitAsync();
+        try
+        {
+            await using var tx = await _db.Database.BeginTransactionAsync();
+
+            var randevu = await _db.Randevular
+                .FirstOrDefaultAsync(r => r.Id == id && (!yetki.Deger.HasValue || r.VeterinerId == yetki.Deger.Value));
+
+            if (randevu == null)
+            {
+                return Result.Basarisiz(RandevuHata.Bulunamadi);
+            }
+
+            if (randevu.Durum != RandevuDurumu.Bekliyor)
+            {
+                return Result.Basarisiz(RandevuHata.GecersizDurumGecisi);
+            }
+
+            // Re-check conflicts against other active (Bekliyor/Onaylandi) appointments for vet and pet.
+            var hekimCakisma = await _db.Randevular
+                .AsNoTracking()
+                .AnyAsync(r => r.Id != id
+                    && r.VeterinerId == randevu.VeterinerId
+                    && (r.Durum == RandevuDurumu.Bekliyor || r.Durum == RandevuDurumu.Onaylandi)
+                    && r.Baslangic < randevu.Bitis
+                    && randevu.Baslangic < r.Bitis);
+
+            if (hekimCakisma)
+            {
+                return Result.Basarisiz(RandevuHata.HekimCakisma);
+            }
+
+            var hayvanCakisma = await _db.Randevular
+                .AsNoTracking()
+                .AnyAsync(r => r.Id != id
+                    && r.EvcilHayvanId == randevu.EvcilHayvanId
+                    && (r.Durum == RandevuDurumu.Bekliyor || r.Durum == RandevuDurumu.Onaylandi)
+                    && r.Baslangic < randevu.Bitis
+                    && randevu.Baslangic < r.Bitis);
+
+            if (hayvanCakisma)
+            {
+                return Result.Basarisiz(RandevuHata.HayvanCakisma);
+            }
+
+            randevu.Durum = RandevuDurumu.Onaylandi;
+            randevu.RedNedeni = null;
+            randevu.GuncellemeTarihi = SimdiLocal();
+
+            await _db.SaveChangesAsync();
+            await tx.CommitAsync();
+
+            return Result.Basari();
+        }
+        finally
+        {
+            vetLock.Release();
+        }
+    }
+
+    public async Task<Result> ReddetAsync(int id, string redNedeni)
+    {
+        var yetki = await GetYonetimKapsamAsync();
+        if (!yetki.BasariliMi)
+        {
+            return Result.Basarisiz(yetki.Hata!);
+        }
+
+        var trimmed = redNedeni?.Trim() ?? string.Empty;
+        if (string.IsNullOrEmpty(trimmed) || trimmed.Length > 500)
+        {
+            return Result.Basarisiz(RandevuHata.RedNedeniZorunlu);
+        }
+
+        var randevu = await _db.Randevular
+            .FirstOrDefaultAsync(r => r.Id == id && (!yetki.Deger.HasValue || r.VeterinerId == yetki.Deger.Value));
+
+        if (randevu == null)
+        {
+            return Result.Basarisiz(RandevuHata.Bulunamadi);
+        }
+
+        if (randevu.Durum != RandevuDurumu.Bekliyor)
+        {
+            return Result.Basarisiz(RandevuHata.GecersizDurumGecisi);
+        }
+
+        randevu.Durum = RandevuDurumu.Reddedildi;
+        randevu.RedNedeni = trimmed;
+        randevu.GuncellemeTarihi = SimdiLocal();
+
+        await _db.SaveChangesAsync();
+        return Result.Basari();
+    }
+
+    public async Task<Result> TamamlaAsync(int id)
+    {
+        var yetki = await GetYonetimKapsamAsync();
+        if (!yetki.BasariliMi)
+        {
+            return Result.Basarisiz(yetki.Hata!);
+        }
+
+        var randevu = await _db.Randevular
+            .FirstOrDefaultAsync(r => r.Id == id && (!yetki.Deger.HasValue || r.VeterinerId == yetki.Deger.Value));
+
+        if (randevu == null)
+        {
+            return Result.Basarisiz(RandevuHata.Bulunamadi);
+        }
+
+        if (randevu.Durum != RandevuDurumu.Onaylandi)
+        {
+            return Result.Basarisiz(RandevuHata.GecersizDurumGecisi);
+        }
+
+        var now = SimdiLocal();
+        if (now < randevu.Baslangic)
+        {
+            return Result.Basarisiz(RandevuHata.BaslamadanTamamlanamaz);
+        }
+
+        randevu.Durum = RandevuDurumu.Tamamlandi;
+        randevu.GuncellemeTarihi = now;
+
+        await _db.SaveChangesAsync();
+        return Result.Basari();
+    }
+
+    // Returns null VeterinerId for Admin (any vet), or the logged-in vet's ID; fails for non-staff.
+    private async Task<Result<int?>> GetYonetimKapsamAsync()
+    {
+        if (!_currentUser.IsAuthenticated)
+        {
+            return Result<int?>.Basarisiz(RandevuHata.Yetkisiz);
+        }
+
+        if (_currentUser.IsAdmin)
+        {
+            return Result<int?>.Basari(null);
+        }
+
+        if (_currentUser.IsVeteriner)
+        {
+            var vetId = await _currentUser.GetVeterinerIdAsync();
+            if (vetId.HasValue)
+            {
+                return Result<int?>.Basari(vetId.Value);
+            }
+        }
+
+        return Result<int?>.Basarisiz(RandevuHata.Yetkisiz);
+    }
+
+    public async Task<VeterinerDashboardViewModel> GetVeterinerDashboardAsync()
+    {
+        var vetId = await _currentUser.GetVeterinerIdAsync();
+        if (!vetId.HasValue)
+        {
+            return new VeterinerDashboardViewModel();
+        }
+
+        var now = SimdiLocal();
+        var bugun = DateOnly.FromDateTime(now);
+        var gunBaslangic = bugun.ToDateTime(TimeOnly.MinValue);
+        var gunBitis = gunBaslangic.AddDays(1);
+
+        var hekimAd = await _db.Veterinerler
+            .AsNoTracking()
+            .Where(v => v.Id == vetId.Value)
+            .Select(v => v.AdSoyad)
+            .FirstOrDefaultAsync() ?? string.Empty;
+
+        var bekleyenSayisi = await _db.Randevular
+            .AsNoTracking()
+            .CountAsync(r => r.VeterinerId == vetId.Value && r.Durum == RandevuDurumu.Bekliyor);
+
+        var bugunku = await _db.Randevular
+            .AsNoTracking()
+            .Where(r => r.VeterinerId == vetId.Value && r.Baslangic >= gunBaslangic && r.Baslangic < gunBitis)
+            .OrderBy(r => r.Baslangic)
+            .Select(r => new YonetimRandevuSatirViewModel
+            {
+                Id = r.Id,
+                EvcilHayvanId = r.EvcilHayvanId,
+                EvcilHayvanAd = r.EvcilHayvan!.Ad,
+                SahipAdSoyad = r.EvcilHayvan.Sahip!.AdSoyad,
+                SahipTelefon = r.EvcilHayvan.Sahip.Telefon,
+                HizmetId = r.HizmetId,
+                HizmetAd = r.Hizmet!.Ad,
+                VeterinerId = r.VeterinerId,
+                VeterinerAdSoyad = r.Veteriner!.AdSoyad,
+                Baslangic = r.Baslangic,
+                Bitis = r.Bitis,
+                SureDakika = r.SureDakika,
+                Ucret = r.Ucret,
+                Durum = r.Durum,
+                SahipNotu = r.SahipNotu,
+                RedNedeni = r.RedNedeni,
+                MuayeneNotuVar = r.MuayeneNotu != null,
+                TamamlanabilirMi = r.Durum == RandevuDurumu.Onaylandi && r.Baslangic <= now
+            })
+            .ToListAsync();
+
+        return new VeterinerDashboardViewModel
+        {
+            HekimAdSoyad = hekimAd,
+            BugunkuSayisi = bugunku.Count,
+            BekleyenSayisi = bekleyenSayisi,
+            BugunkuRandevular = bugunku
+        };
+    }
+
+    public async Task<List<YonetimRandevuSatirViewModel>> ListeleVeterinerRandevulariAsync(DateOnly? tarih, RandevuDurumu? durum)
+    {
+        var vetId = await _currentUser.GetVeterinerIdAsync();
+        if (!vetId.HasValue)
+        {
+            return new List<YonetimRandevuSatirViewModel>();
+        }
+
+        var now = SimdiLocal();
+        var query = _db.Randevular
+            .AsNoTracking()
+            .Where(r => r.VeterinerId == vetId.Value);
+
+        if (tarih.HasValue)
+        {
+            var bas = tarih.Value.ToDateTime(TimeOnly.MinValue);
+            var bit = bas.AddDays(1);
+            query = query.Where(r => r.Baslangic >= bas && r.Baslangic < bit);
+        }
+
+        if (durum.HasValue)
+        {
+            query = query.Where(r => r.Durum == durum.Value);
+        }
+
+        return await query
+            .OrderByDescending(r => r.Baslangic)
+            .Select(r => new YonetimRandevuSatirViewModel
+            {
+                Id = r.Id,
+                EvcilHayvanId = r.EvcilHayvanId,
+                EvcilHayvanAd = r.EvcilHayvan!.Ad,
+                SahipAdSoyad = r.EvcilHayvan.Sahip!.AdSoyad,
+                SahipTelefon = r.EvcilHayvan.Sahip.Telefon,
+                HizmetId = r.HizmetId,
+                HizmetAd = r.Hizmet!.Ad,
+                VeterinerId = r.VeterinerId,
+                VeterinerAdSoyad = r.Veteriner!.AdSoyad,
+                Baslangic = r.Baslangic,
+                Bitis = r.Bitis,
+                SureDakika = r.SureDakika,
+                Ucret = r.Ucret,
+                Durum = r.Durum,
+                SahipNotu = r.SahipNotu,
+                RedNedeni = r.RedNedeni,
+                MuayeneNotuVar = r.MuayeneNotu != null,
+                TamamlanabilirMi = r.Durum == RandevuDurumu.Onaylandi && r.Baslangic <= now
+            })
+            .ToListAsync();
+    }
+
+    public async Task<HastaGecmisiViewModel?> GetHastaGecmisiAsync(int evcilHayvanId)
+    {
+        if (!_currentUser.IsAuthenticated)
+        {
+            return null;
+        }
+
+        if (!_currentUser.IsAdmin)
+        {
+            if (!_currentUser.IsVeteriner)
+            {
+                return null;
+            }
+
+            var vetId = await _currentUser.GetVeterinerIdAsync();
+            if (!vetId.HasValue)
+            {
+                return null;
+            }
+
+            var iliskiliMi = await _db.Randevular
+                .AsNoTracking()
+                .AnyAsync(r => r.EvcilHayvanId == evcilHayvanId && r.VeterinerId == vetId.Value);
+
+            if (!iliskiliMi)
+            {
+                return null;
+            }
+        }
+
+        var bugun = DateOnly.FromDateTime(SimdiLocal());
+
+        return await _db.EvcilHayvanlar
+            .AsNoTracking()
+            .Where(h => h.Id == evcilHayvanId)
+            .Select(h => new HastaGecmisiViewModel
+            {
+                EvcilHayvanId = h.Id,
+                Ad = h.Ad,
+                Tur = h.Tur,
+                Irk = h.Irk,
+                DogumTarihi = h.DogumTarihi,
+                Kilo = h.Kilo,
+                FotografYolu = h.FotografYolu,
+                SahipAdSoyad = h.Sahip!.AdSoyad,
+                SahipTelefon = h.Sahip.Telefon,
+                Asilar = h.AsiKayitlari
+                    .OrderByDescending(a => a.YapildigiTarih)
+                    .Select(a => new AsiKaydiSatirViewModel
+                    {
+                        Id = a.Id,
+                        AsiAdi = a.AsiAdi,
+                        YapildigiTarih = a.YapildigiTarih,
+                        SonrakiDozTarihi = a.SonrakiDozTarihi,
+                        VeterinerAdSoyad = a.Veteriner != null ? a.Veteriner.AdSoyad : null,
+                        Notlar = a.Notlar,
+                        YaklasanMi = a.SonrakiDozTarihi.HasValue && a.SonrakiDozTarihi.Value >= bugun
+                    })
+                    .ToList(),
+                Randevular = h.Randevular
+                    .OrderByDescending(r => r.Baslangic)
+                    .Select(r => new HayvanRandevuSatirViewModel
+                    {
+                        Id = r.Id,
+                        Baslangic = r.Baslangic,
+                        Bitis = r.Bitis,
+                        HizmetAd = r.Hizmet!.Ad,
+                        VeterinerAdSoyad = r.Veteriner!.AdSoyad,
+                        Ucret = r.Ucret,
+                        Durum = r.Durum,
+                        RedNedeni = r.RedNedeni,
+                        MuayeneNotu = r.MuayeneNotu != null ? new MuayeneNotuOzetViewModel
+                        {
+                            Bulgular = r.MuayeneNotu.Bulgular,
+                            Tani = r.MuayeneNotu.Tani,
+                            Tedavi = r.MuayeneNotu.Tedavi,
+                            Notlar = r.MuayeneNotu.Notlar,
+                            Tarih = r.MuayeneNotu.Tarih
+                        } : null
+                    })
+                    .ToList()
+            })
+            .FirstOrDefaultAsync();
+    }
+
     public async Task<List<RandevuOzetDto>> ListeleBenimRandevularimAsync(RandevuDurumu? durum = null)
     {
         if (!_currentUser.IsAuthenticated || string.IsNullOrEmpty(_currentUser.UserId))
@@ -422,19 +793,20 @@ public class RandevuService : IRandevuService
     private sealed record BookingSnapshot(DateTime Bitis, int SureDakika, decimal Ucret);
 
     // Enforces rules (a) through (f) from AGENTS.md in one place.
+    // When userId is null (Admin booking on behalf of a member), checks only that the pet exists.
     private async Task<Result<BookingSnapshot>> DogrulaBookingAsync(
         RandevuOlusturDto dto,
-        string userId,
+        string? userId,
         int? haricRandevuId)
     {
         var now = SimdiLocal();
 
-        // Ownership check: the pet must belong to the booking user (return Bulunamadi, do not reveal existence).
-        var hayvanSahipMi = await _db.EvcilHayvanlar
-            .AsNoTracking()
-            .AnyAsync(h => h.Id == dto.EvcilHayvanId && h.SahipId == userId);
+        // Ownership check: the pet must belong to the booking user (or exist, for Admin).
+        var hayvanVarMi = userId == null
+            ? await _db.EvcilHayvanlar.AsNoTracking().AnyAsync(h => h.Id == dto.EvcilHayvanId)
+            : await _db.EvcilHayvanlar.AsNoTracking().AnyAsync(h => h.Id == dto.EvcilHayvanId && h.SahipId == userId);
 
-        if (!hayvanSahipMi)
+        if (!hayvanVarMi)
         {
             return Result<BookingSnapshot>.Basarisiz(RandevuHata.Bulunamadi);
         }
@@ -534,5 +906,303 @@ public class RandevuService : IRandevuService
         }
 
         return Result<BookingSnapshot>.Basari(new BookingSnapshot(bitis, hizmet.SureDakika, hizmet.Ucret));
+    }
+
+    public async Task<AdminRandevuListeViewModel> ListeleAdminRandevulariAsync(
+        DateOnly? tarih,
+        int? veterinerId,
+        RandevuDurumu? durum,
+        int sayfa = 1,
+        int sayfaBoyutu = 15)
+    {
+        if (!_currentUser.IsAdmin)
+        {
+            return new AdminRandevuListeViewModel();
+        }
+
+        sayfa = Math.Max(1, sayfa);
+        var now = SimdiLocal();
+
+        var query = _db.Randevular.AsNoTracking().AsQueryable();
+
+        if (tarih.HasValue)
+        {
+            var bas = tarih.Value.ToDateTime(TimeOnly.MinValue);
+            var bit = bas.AddDays(1);
+            query = query.Where(r => r.Baslangic >= bas && r.Baslangic < bit);
+        }
+
+        if (veterinerId.HasValue)
+        {
+            query = query.Where(r => r.VeterinerId == veterinerId.Value);
+        }
+
+        if (durum.HasValue)
+        {
+            query = query.Where(r => r.Durum == durum.Value);
+        }
+
+        var total = await query.CountAsync();
+        var items = await query
+            .OrderByDescending(r => r.Baslangic)
+            .Skip((sayfa - 1) * sayfaBoyutu)
+            .Take(sayfaBoyutu)
+            .Select(r => new YonetimRandevuSatirViewModel
+            {
+                Id = r.Id,
+                EvcilHayvanId = r.EvcilHayvanId,
+                EvcilHayvanAd = r.EvcilHayvan!.Ad,
+                SahipAdSoyad = r.EvcilHayvan.Sahip!.AdSoyad,
+                SahipTelefon = r.EvcilHayvan.Sahip.Telefon,
+                HizmetId = r.HizmetId,
+                HizmetAd = r.Hizmet!.Ad,
+                VeterinerId = r.VeterinerId,
+                VeterinerAdSoyad = r.Veteriner!.AdSoyad,
+                Baslangic = r.Baslangic,
+                Bitis = r.Bitis,
+                SureDakika = r.SureDakika,
+                Ucret = r.Ucret,
+                Durum = r.Durum,
+                SahipNotu = r.SahipNotu,
+                RedNedeni = r.RedNedeni,
+                MuayeneNotuVar = r.MuayeneNotu != null,
+                TamamlanabilirMi = r.Durum == RandevuDurumu.Onaylandi && r.Baslangic <= now
+            })
+            .ToListAsync();
+
+        var veterinerler = await _db.Veterinerler
+            .AsNoTracking()
+            .OrderBy(v => v.AdSoyad)
+            .Select(v => new SecimOgesiViewModel { Id = v.Id, Ad = v.AdSoyad })
+            .ToListAsync();
+
+        return new AdminRandevuListeViewModel
+        {
+            Tarih = tarih,
+            VeterinerId = veterinerId,
+            Durum = durum,
+            Veterinerler = veterinerler,
+            Sayfa = new PagedResult<YonetimRandevuSatirViewModel>
+            {
+                Items = items,
+                Page = sayfa,
+                PageSize = sayfaBoyutu,
+                TotalCount = total
+            }
+        };
+    }
+
+    public async Task<RandevuDetayDto?> GetAdminRandevuDetayAsync(int id)
+    {
+        if (!_currentUser.IsAdmin)
+        {
+            return null;
+        }
+
+        return await _db.Randevular
+            .AsNoTracking()
+            .Where(r => r.Id == id)
+            .Select(r => new RandevuDetayDto
+            {
+                Id = r.Id,
+                EvcilHayvanId = r.EvcilHayvanId,
+                EvcilHayvanAd = r.EvcilHayvan!.Ad,
+                HizmetId = r.HizmetId,
+                HizmetAd = r.Hizmet!.Ad,
+                VeterinerId = r.VeterinerId,
+                VeterinerAdSoyad = r.Veteriner!.AdSoyad,
+                Baslangic = r.Baslangic,
+                Bitis = r.Bitis,
+                SureDakika = r.SureDakika,
+                Ucret = r.Ucret,
+                Durum = r.Durum,
+                SahipNotu = r.SahipNotu,
+                RedNedeni = r.RedNedeni,
+                OlusturmaTarihi = r.OlusturmaTarihi,
+                MuayeneNotuVar = r.MuayeneNotu != null,
+                MuayeneBulgular = r.MuayeneNotu != null ? r.MuayeneNotu.Bulgular : null,
+                MuayeneTani = r.MuayeneNotu != null ? r.MuayeneNotu.Tani : null,
+                MuayeneTedavi = r.MuayeneNotu != null ? r.MuayeneNotu.Tedavi : null,
+                MuayeneNotlar = r.MuayeneNotu != null ? r.MuayeneNotu.Notlar : null,
+                MuayeneTarih = r.MuayeneNotu != null ? r.MuayeneNotu.Tarih : null
+            })
+            .FirstOrDefaultAsync();
+    }
+
+    public async Task<AdminRandevuFormViewModel> GetAdminFormSeceneklerAsync(AdminRandevuFormViewModel? existing = null)
+    {
+        var model = existing ?? new AdminRandevuFormViewModel();
+
+        model.Hayvanlar = await _db.EvcilHayvanlar
+            .AsNoTracking()
+            .OrderBy(h => h.Ad)
+            .Select(h => new SecimOgesiViewModel
+            {
+                Id = h.Id,
+                Ad = h.Ad + " (" + h.Sahip!.AdSoyad + ")"
+            })
+            .ToListAsync();
+
+        model.Hizmetler = await _db.Hizmetler
+            .AsNoTracking()
+            .Where(h => h.AktifMi)
+            .OrderBy(h => h.Ad)
+            .Select(h => new HizmetKartViewModel
+            {
+                Id = h.Id,
+                Ad = h.Ad,
+                SureDakika = h.SureDakika,
+                Ucret = h.Ucret,
+                IkonAdi = h.IkonAdi
+            })
+            .ToListAsync();
+
+        if (model.EvcilHayvanId == 0 && model.Hayvanlar.Count > 0)
+        {
+            model.EvcilHayvanId = model.Hayvanlar[0].Id;
+        }
+
+        if (model.HizmetId == 0 && model.Hizmetler.Count > 0)
+        {
+            model.HizmetId = model.Hizmetler[0].Id;
+        }
+
+        return model;
+    }
+
+    public async Task<Result<int>> AdminOlusturAsync(RandevuOlusturDto dto)
+    {
+        if (!_currentUser.IsAdmin)
+        {
+            return Result<int>.Basarisiz(RandevuHata.Yetkisiz);
+        }
+
+        var vetLock = GetVetLock(dto.VeterinerId);
+        await vetLock.WaitAsync();
+        try
+        {
+            await using var tx = await _db.Database.BeginTransactionAsync();
+
+            var validasyon = await DogrulaBookingAsync(dto, userId: null, haricRandevuId: null);
+            if (!validasyon.BasariliMi)
+            {
+                return Result<int>.Basarisiz(validasyon.Hata!);
+            }
+
+            var info = validasyon.Deger!;
+            var now = SimdiLocal();
+
+            var randevu = new Randevu
+            {
+                EvcilHayvanId = dto.EvcilHayvanId,
+                HizmetId = dto.HizmetId,
+                VeterinerId = dto.VeterinerId,
+                Baslangic = dto.Baslangic,
+                Bitis = info.Bitis,
+                SureDakika = info.SureDakika,
+                Ucret = info.Ucret,
+                Durum = RandevuDurumu.Bekliyor,
+                SahipNotu = string.IsNullOrWhiteSpace(dto.SahipNotu) ? null : dto.SahipNotu.Trim(),
+                OlusturmaTarihi = now,
+                GuncellemeTarihi = now
+            };
+
+            _db.Randevular.Add(randevu);
+            await _db.SaveChangesAsync();
+            await tx.CommitAsync();
+
+            return Result<int>.Basari(randevu.Id);
+        }
+        finally
+        {
+            vetLock.Release();
+        }
+    }
+
+    public async Task<Result> AdminGuncelleAsync(int id, RandevuOlusturDto dto)
+    {
+        if (!_currentUser.IsAdmin)
+        {
+            return Result.Basarisiz(RandevuHata.Yetkisiz);
+        }
+
+        var existingVetId = await _db.Randevular
+            .AsNoTracking()
+            .Where(r => r.Id == id)
+            .Select(r => (int?)r.VeterinerId)
+            .FirstOrDefaultAsync();
+
+        if (!existingVetId.HasValue)
+        {
+            return Result.Basarisiz(RandevuHata.Bulunamadi);
+        }
+
+        var vetIdsToLock = existingVetId.Value == dto.VeterinerId
+            ? new[] { dto.VeterinerId }
+            : new[] { existingVetId.Value, dto.VeterinerId }.OrderBy(x => x).ToArray();
+
+        var locks = vetIdsToLock.Select(GetVetLock).ToArray();
+        foreach (var l in locks)
+        {
+            await l.WaitAsync();
+        }
+
+        try
+        {
+            await using var tx = await _db.Database.BeginTransactionAsync();
+
+            var randevu = await _db.Randevular.FirstOrDefaultAsync(r => r.Id == id);
+            if (randevu == null)
+            {
+                return Result.Basarisiz(RandevuHata.Bulunamadi);
+            }
+
+            var validasyon = await DogrulaBookingAsync(dto, userId: null, haricRandevuId: id);
+            if (!validasyon.BasariliMi)
+            {
+                return Result.Basarisiz(validasyon.Hata!);
+            }
+
+            var info = validasyon.Deger!;
+            randevu.EvcilHayvanId = dto.EvcilHayvanId;
+            randevu.HizmetId = dto.HizmetId;
+            randevu.VeterinerId = dto.VeterinerId;
+            randevu.Baslangic = dto.Baslangic;
+            randevu.Bitis = info.Bitis;
+            randevu.SureDakika = info.SureDakika;
+            randevu.Ucret = info.Ucret;
+            randevu.SahipNotu = string.IsNullOrWhiteSpace(dto.SahipNotu) ? null : dto.SahipNotu.Trim();
+            randevu.GuncellemeTarihi = SimdiLocal();
+
+            await _db.SaveChangesAsync();
+            await tx.CommitAsync();
+
+            return Result.Basari();
+        }
+        finally
+        {
+            for (var i = locks.Length - 1; i >= 0; i--)
+            {
+                locks[i].Release();
+            }
+        }
+    }
+
+    public async Task<Result> AdminSilAsync(int id)
+    {
+        if (!_currentUser.IsAdmin)
+        {
+            return Result.Basarisiz(RandevuHata.Yetkisiz);
+        }
+
+        var randevu = await _db.Randevular.FirstOrDefaultAsync(r => r.Id == id);
+        if (randevu == null)
+        {
+            return Result.Basarisiz(RandevuHata.Bulunamadi);
+        }
+
+        _db.Randevular.Remove(randevu);
+        await _db.SaveChangesAsync();
+        return Result.Basari();
     }
 }

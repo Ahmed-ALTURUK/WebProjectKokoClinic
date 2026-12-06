@@ -1,0 +1,45 @@
+@model RandevuDetayDto
+@{
+    ViewData["Title"] = $"{L["Admin_Appointments"]} — {L["Admin_Details"]}";
+}
+
+<div class="card koko-card p-4" style="max-width: 760px;">
+    <dl class="row mb-4">
+        <dt class="col-sm-4 text-muted">@L["Field_Baslangic"]</dt>
+        <dd class="col-sm-8 fw-semibold">@Model.Baslangic.ToString("yyyy-MM-dd HH:mm") – @Model.Bitis.ToString("HH:mm") (@Model.SureDakika @L["Common_Minutes"])</dd>
+
+        <dt class="col-sm-4 text-muted">@L["Field_EvcilHayvan"]</dt>
+        <dd class="col-sm-8">@Model.EvcilHayvanAd</dd>
+
+        <dt class="col-sm-4 text-muted">@L["Field_Hizmet"]</dt>
+        <dd class="col-sm-8">@Model.HizmetAd (@Model.Ucret.ToString("0.##") ₺)</dd>
+
+        <dt class="col-sm-4 text-muted">@L["Field_Veteriner"]</dt>
+        <dd class="col-sm-8">@Model.VeterinerAdSoyad</dd>
+
+        <dt class="col-sm-4 text-muted">@L["Field_Durum"]</dt>
+        <dd class="col-sm-8 fw-semibold">@Model.Durum.ToDisplayName(L)</dd>
+
+        @if (!string.IsNullOrWhiteSpace(Model.SahipNotu))
+        {
+            <dt class="col-sm-4 text-muted">@L["Field_SahipNotu"]</dt>
+            <dd class="col-sm-8">@Model.SahipNotu</dd>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.RedNedeni))
+        {
+            <dt class="col-sm-4 text-danger">@L["Field_RedNedeni"]</dt>
+            <dd class="col-sm-8 text-danger">@Model.RedNedeni</dd>
+        }
+    </dl>
+
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">@L["Common_BackToList"]</a>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary rounded-pill px-4">@L["Admin_Edit"]</a>
+        @if (Model.MuayeneNotuVar)
+        {
+            <a asp-area="Admin" asp-controller="MuayeneNotlari" asp-action="Details" asp-route-randevuId="@Model.Id"
+               class="btn btn-outline-info rounded-pill px-4">@L["PetDetail_ExamNoteTitle"]</a>
+        }
+    </div>
+</div>

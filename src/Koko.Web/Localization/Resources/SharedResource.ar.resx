@@ -279,4 +279,24 @@
   <data name="Booking_EditTitle" xml:space="preserve"><value>تعديل الموعد</value></data>
   <data name="Booking_UpdatedSuccess" xml:space="preserve"><value>تم تحديث موعدك بنجاح.</value></data>
   <data name="Booking_DeletedSuccess" xml:space="preserve"><value>تم إلغاء موعدك بنجاح.</value></data>
+  <data name="RandevuHata_GecersizDurumGecisi" xml:space="preserve"><value>لا يمكن تنفيذ هذا الإجراء في حالة الموعد الحالية.</value></data>
+  <data name="RandevuHata_RedNedeniZorunlu" xml:space="preserve"><value>يرجى إدخال سبب صالح لرفض الموعد.</value></data>
+  <data name="RandevuHata_BaslamadanTamamlanamaz" xml:space="preserve"><value>لا يمكن إكمال الموعد قبل حلول وقت بدايته.</value></data>
+  <data name="Vet_TodayAppointments" xml:space="preserve"><value>مواعيد اليوم</value></data>
+  <data name="Vet_PendingAppointments" xml:space="preserve"><value>بانتظار الموافقة</value></data>
+  <data name="Vet_Approve" xml:space="preserve"><value>قبول</value></data>
+  <data name="Vet_Reject" xml:space="preserve"><value>رفض</value></data>
+  <data name="Vet_Complete" xml:space="preserve"><value>إكمال</value></data>
+  <data name="Vet_RejectModalTitle" xml:space="preserve"><value>رفض الموعد</value></data>
+  <data name="Vet_RejectReasonPlaceholder" xml:space="preserve"><value>اكتب سبب الرفض...</value></data>
+  <data name="Vet_PatientHistory" xml:space="preserve"><value>سجل المريض</value></data>
+  <data name="Vet_AddVaccine" xml:space="preserve"><value>إضافة لقاح</value></data>
+  <data name="Vet_ApprovedSuccess" xml:space="preserve"><value>تمت الموافقة على الموعد.</value></data>
+  <data name="Vet_RejectedSuccess" xml:space="preserve"><value>تم رفض الموعد.</value></data>
+  <data name="Vet_CompletedSuccess" xml:space="preserve"><value>تم إكمال الموعد بنجاح.</value></data>
+  <data name="MuayeneNotuHata_Bulunamadi" xml:space="preserve"><value>لم يتم العثور على ملاحظة الفحص أو الموعد المصرح به.</value></data>
+  <data name="MuayeneNotuHata_Yetkisiz" xml:space="preserve"><value>ليس لديك صلاحية لتنفيذ هذا الإجراء على ملاحظة الفحص.</value></data>
+  <data name="MuayeneNotuHata_SadeceTamamlananRandevu" xml:space="preserve"><value>يمكن إضافة أو تعديل ملاحظة الفحص للمواعيد المكتملة فقط.</value></data>
+  <data name="MuayeneNotuHata_GecersizVeri" xml:space="preserve"><value>يرجى تعبئة حقول النتائج والتشخيص والعلاج.</value></data>
+  <data name="Admin_Appointments" xml:space="preserve"><value>المواعيد</value></data>
 </root>

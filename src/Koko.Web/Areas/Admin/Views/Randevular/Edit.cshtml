@@ -1,0 +1,73 @@
+@model AdminRandevuFormViewModel
+@{
+    ViewData["Title"] = $"{L["Admin_Appointments"]} — {L["Admin_Edit"]}";
+}
+
+<div class="card koko-card p-4" style="max-width: 840px;">
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post" novalidate>
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+        <partial name="_RandevuFormFields" model="Model" />
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn koko-btn-green rounded-pill px-4">@L["Admin_Save"]</button>
+            <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">@L["Admin_Cancel"]</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function ($) {
+            const slotsUrl = '@Url.Action("UygunSaatler", "Randevular", new { area = "Admin" })';
+            const haricId = @(Model.Id ?? 0);
+            const loadingText = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Booking_LoadingSlots"].Value));
+            const emptyText = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Booking_NoSlotsAvailable"].Value));
+            const summaryPrefix = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Booking_SelectedSummary"].Value));
+
+            const $hizmet = $('#adminHizmet'), $tarih = $('#adminTarih'), $container = $('#adminSlotsContainer');
+            const $vetInput = $('#adminVetId'), $saatInput = $('#adminSaat'), $summary = $('#adminSummary');
+
+            function updateSummary(vetName, saat) {
+                if (vetName && saat) $summary.text(summaryPrefix + ': ' + vetName + ' — ' + $tarih.val() + ' ' + saat).removeClass('d-none');
+                else $summary.addClass('d-none').text('');
+            }
+
+            function loadSlots(preserve) {
+                const hizmetId = $hizmet.val(), tarih = $tarih.val();
+                if (!hizmetId || !tarih) return;
+                const prevVet = preserve ? $vetInput.val() : '', prevSaat = preserve ? $saatInput.val() : '';
+                if (!preserve) { $vetInput.val('0'); $saatInput.val(''); updateSummary('', ''); }
+                $container.html('<div class="text-muted small">' + loadingText + '</div>');
+
+                $.getJSON(slotsUrl, { hizmetId: hizmetId, tarih: tarih, haricRandevuId: haricId }).done(function (data) {
+                    $container.empty();
+                    if (!data || data.length === 0) {
+                        $container.html('<div class="alert alert-warning mb-0 small">' + emptyText + '</div>');
+                        return;
+                    }
+                    data.forEach(function (vet) {
+                        const $card = $('<div class="bg-white rounded-3 p-3 mb-2 border"></div>');
+                        $card.append($('<div class="fw-bold mb-2"></div>').text(vet.adSoyad + ' (' + vet.unvan + ')'));
+                        const $btns = $('<div class="d-flex flex-wrap gap-2"></div>');
+                        vet.saatler.forEach(function (saat) {
+                            const sel = preserve && String(vet.veterinerId) === String(prevVet) && saat === prevSaat;
+                            if (sel) updateSummary(vet.adSoyad, saat);
+                            $btns.append($('<button type="button" class="btn btn-sm rounded-pill px-3 slot-btn"></button>')
+                                .addClass(sel ? 'btn-primary' : 'btn-outline-primary').text(saat)
+                                .on('click', function () {
+                                    $container.find('.slot-btn').removeClass('btn-primary').addClass('btn-outline-primary');
+                                    $(this).removeClass('btn-outline-primary').addClass('btn-primary');
+                                    $vetInput.val(vet.veterinerId); $saatInput.val(saat); updateSummary(vet.adSoyad, saat);
+                                }));
+                        });
+                        $card.append($btns); $container.append($card);
+                    });
+                });
+            }
+
+            $hizmet.on('change', function () { loadSlots(false); });
+            $tarih.on('change', function () { loadSlots(false); });
+            loadSlots(true);
+        })(jQuery);
+    </script>
+}

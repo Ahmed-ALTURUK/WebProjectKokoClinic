@@ -12,5 +12,8 @@ public enum RandevuHata
     HekimMusaitDegil = 6,
     HekimCakisma = 7,
     HayvanCakisma = 8,
-    SadeceBekliyorDuzenlenebilir = 9
+    SadeceBekliyorDuzenlenebilir = 9,
+    GecersizDurumGecisi = 10,
+    RedNedeniZorunlu = 11,
+    BaslamadanTamamlanamaz = 12
 }

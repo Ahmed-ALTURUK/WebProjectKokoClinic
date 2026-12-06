@@ -1,0 +1,36 @@
+@model MuayeneNotuDetayViewModel
+@{
+    ViewData["Title"] = L["PetDetail_ExamNoteTitle"].Value;
+}
+
+<div class="card koko-card p-4" style="max-width: 760px;">
+    <div class="mb-3 pb-2 border-bottom">
+        <div class="fw-bold" style="color: var(--koko-dark);">@Model.EvcilHayvanAd — @Model.HizmetAd</div>
+        <div class="small text-muted">@Model.VeterinerAdSoyad · @Model.RandevuBaslangic.ToString("yyyy-MM-dd HH:mm") · @L["Field_Sahip"]: @Model.SahipAdSoyad</div>
+    </div>
+
+    <dl class="row mb-4">
+        <dt class="col-sm-3 text-muted">@L["Field_Bulgular"]</dt>
+        <dd class="col-sm-9">@Model.Bulgular</dd>
+
+        <dt class="col-sm-3 text-muted">@L["Field_Tani"]</dt>
+        <dd class="col-sm-9">@Model.Tani</dd>
+
+        <dt class="col-sm-3 text-muted">@L["Field_Tedavi"]</dt>
+        <dd class="col-sm-9">@Model.Tedavi</dd>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Notlar))
+        {
+            <dt class="col-sm-3 text-muted">@L["Field_Notlar"]</dt>
+            <dd class="col-sm-9">@Model.Notlar</dd>
+        }
+    </dl>
+
+    <div class="d-flex gap-2">
+        <form asp-action="Delete" asp-route-randevuId="@Model.RandevuId" method="post"
+              onsubmit="return confirm('@L["Admin_DeleteConfirmPrompt"]');">
+            <button type="submit" class="btn btn-danger rounded-pill px-4">@L["Admin_Delete"]</button>
+        </form>
+        <a asp-controller="Dashboard" asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">@L["Common_BackToList"]</a>
+    </div>
+</div>

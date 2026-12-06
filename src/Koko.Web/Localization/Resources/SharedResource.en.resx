@@ -279,4 +279,24 @@
   <data name="Booking_EditTitle" xml:space="preserve"><value>Edit Appointment</value></data>
   <data name="Booking_UpdatedSuccess" xml:space="preserve"><value>Your appointment has been updated.</value></data>
   <data name="Booking_DeletedSuccess" xml:space="preserve"><value>Your appointment has been cancelled.</value></data>
+  <data name="RandevuHata_GecersizDurumGecisi" xml:space="preserve"><value>This action is not allowed for the appointment's current status.</value></data>
+  <data name="RandevuHata_RedNedeniZorunlu" xml:space="preserve"><value>Please enter a valid reason to reject the appointment.</value></data>
+  <data name="RandevuHata_BaslamadanTamamlanamaz" xml:space="preserve"><value>An appointment cannot be completed before its start time.</value></data>
+  <data name="Vet_TodayAppointments" xml:space="preserve"><value>Today's Appointments</value></data>
+  <data name="Vet_PendingAppointments" xml:space="preserve"><value>Pending Approvals</value></data>
+  <data name="Vet_Approve" xml:space="preserve"><value>Approve</value></data>
+  <data name="Vet_Reject" xml:space="preserve"><value>Reject</value></data>
+  <data name="Vet_Complete" xml:space="preserve"><value>Complete</value></data>
+  <data name="Vet_RejectModalTitle" xml:space="preserve"><value>Reject Appointment</value></data>
+  <data name="Vet_RejectReasonPlaceholder" xml:space="preserve"><value>Enter rejection reason...</value></data>
+  <data name="Vet_PatientHistory" xml:space="preserve"><value>Patient History</value></data>
+  <data name="Vet_AddVaccine" xml:space="preserve"><value>Add Vaccine</value></data>
+  <data name="Vet_ApprovedSuccess" xml:space="preserve"><value>Appointment approved.</value></data>
+  <data name="Vet_RejectedSuccess" xml:space="preserve"><value>Appointment rejected.</value></data>
+  <data name="Vet_CompletedSuccess" xml:space="preserve"><value>Appointment marked as completed.</value></data>
+  <data name="MuayeneNotuHata_Bulunamadi" xml:space="preserve"><value>Examination note or authorized appointment not found.</value></data>
+  <data name="MuayeneNotuHata_Yetkisiz" xml:space="preserve"><value>You are not authorized to perform this examination note action.</value></data>
+  <data name="MuayeneNotuHata_SadeceTamamlananRandevu" xml:space="preserve"><value>Examination notes can only be created or edited for completed appointments.</value></data>
+  <data name="MuayeneNotuHata_GecersizVeri" xml:space="preserve"><value>Please fill out findings, diagnosis, and treatment fields.</value></data>
+  <data name="Admin_Appointments" xml:space="preserve"><value>Appointments</value></data>
 </root>

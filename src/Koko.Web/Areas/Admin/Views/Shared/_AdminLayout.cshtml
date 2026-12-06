@@ -67,6 +67,8 @@
                    asp-area="Admin" asp-controller="IletisimMesajlari" asp-action="Index">@L["Admin_Messages"]</a>
 
                 <div class="koko-admin-group mt-2">@L["Admin_MenuUsers"]</div>
+                <a class="nav-link koko-admin-link @(currentController == "Randevular" ? "active" : "")"
+                   asp-area="Admin" asp-controller="Randevular" asp-action="Index">@L["Admin_Appointments"]</a>
                 <a class="nav-link koko-admin-link @(currentController == "Uyeler" ? "active" : "")"
                    asp-area="Admin" asp-controller="Uyeler" asp-action="Index">@L["Admin_Members"]</a>
                 <a class="nav-link koko-admin-link @(currentController == "AsiKayitlari" ? "active" : "")"
@@ -122,6 +124,13 @@
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@L["Common_Close"]"></button>
                     </div>
                 }
+                @if (TempData["AdminError"] is string errMsg)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        @errMsg
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@L["Common_Close"]"></button>
+                    </div>
+                }
                 @RenderBody()
             </main>
         </div>
@@ -146,6 +155,7 @@
             <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="MusteriYorumlari" asp-action="Index">@L["Admin_Reviews"]</a>
             <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="GaleriFotolar" asp-action="Index">@L["Nav_Gallery"]</a>
             <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="IletisimMesajlari" asp-action="Index">@L["Admin_Messages"]</a>
+            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="Randevular" asp-action="Index">@L["Admin_Appointments"]</a>
             <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="Uyeler" asp-action="Index">@L["Admin_Members"]</a>
             <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="AsiKayitlari" asp-action="Index">@L["Admin_Vaccines"]</a>
             <hr class="border-light border-opacity-25" />
