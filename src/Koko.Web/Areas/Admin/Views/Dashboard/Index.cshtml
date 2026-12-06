@@ -1,15 +1,41 @@
-@using Koko.Web
-@using Koko.Web.Models
-@using Koko.Web.Localization
-@using Microsoft.Extensions.Localization
-@inject IStringLocalizer<SharedResource> L
-@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model AdminDashboardViewModel
 @{
-    Layout = "/Views/Shared/_Layout.cshtml";
-    ViewData["Title"] = L["Nav_AdminPanel"].Value;
+    ViewData["Title"] = L["Admin_Dashboard"].Value;
 }
 
-<div class="card koko-card shadow-sm p-4 mx-auto" style="max-width: 640px;">
-    <h2 class="h4 koko-section-title mb-3">@L["Nav_AdminPanel"]</h2>
-    <div class="alert alert-info mb-0">@L["Panel_ComingSoon"]</div>
+<div class="row g-3 g-md-4">
+    <div class="col-sm-6 col-xl">
+        <div class="card koko-card p-3 h-100 border-start border-4" style="border-color: var(--koko-primary) !important;">
+            <div class="text-muted small fw-semibold">@L["Admin_StatPendingAppointments"]</div>
+            <div class="display-6 fw-bold mt-1" style="color: var(--koko-dark);">@Model.BekleyenRandevuSayisi</div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl">
+        <div class="card koko-card p-3 h-100 border-start border-4" style="border-color: var(--koko-green) !important;">
+            <div class="text-muted small fw-semibold">@L["Admin_StatTodayAppointments"]</div>
+            <div class="display-6 fw-bold mt-1" style="color: var(--koko-green);">@Model.BugunkuRandevuSayisi</div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl">
+        <div class="card koko-card p-3 h-100 border-start border-4" style="border-color: var(--koko-dark) !important;">
+            <div class="text-muted small fw-semibold">@L["Admin_StatMembers"]</div>
+            <div class="display-6 fw-bold mt-1" style="color: var(--koko-dark);">@Model.UyeSayisi</div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl">
+        <div class="card koko-card p-3 h-100 border-start border-4" style="border-color: var(--koko-primary) !important;">
+            <div class="text-muted small fw-semibold">@L["Admin_StatPets"]</div>
+            <div class="display-6 fw-bold mt-1" style="color: var(--koko-primary);">@Model.EvcilHayvanSayisi</div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl">
+        <div class="card koko-card p-3 h-100 border-start border-4" style="border-color: var(--koko-red) !important;">
+            <div class="text-muted small fw-semibold">@L["Admin_StatUnreadMessages"]</div>
+            <div class="display-6 fw-bold mt-1" style="color: var(--koko-red);">@Model.OkunmamisMesajSayisi</div>
+        </div>
+    </div>
 </div>

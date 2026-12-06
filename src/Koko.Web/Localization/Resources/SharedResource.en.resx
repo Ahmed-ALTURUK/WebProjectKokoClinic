@@ -178,4 +178,26 @@
   <data name="Nav_VetPanel" xml:space="preserve"><value>Vet Panel</value></data>
   <data name="Nav_AdminPanel" xml:space="preserve"><value>Admin Panel</value></data>
   <data name="Panel_ComingSoon" xml:space="preserve"><value>This section will be activated on its scheduled day.</value></data>
+  <data name="DosyaHata_BosDosya" xml:space="preserve"><value>Please select an image file.</value></data>
+  <data name="DosyaHata_GecersizUzanti" xml:space="preserve"><value>Only JPG, PNG, or WEBP images are allowed.</value></data>
+  <data name="DosyaHata_DosyaCokBuyuk" xml:space="preserve"><value>File size must be at most 2 MB.</value></data>
+  <data name="DosyaHata_GecersizKlasor" xml:space="preserve"><value>Invalid upload folder.</value></data>
+  <data name="Admin_Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Admin_BackToSite" xml:space="preserve"><value>Back to Site</value></data>
+  <data name="Admin_MenuClinic" xml:space="preserve"><value>Clinic Management</value></data>
+  <data name="Admin_MenuTeam" xml:space="preserve"><value>Veterinarians</value></data>
+  <data name="Admin_MenuContent" xml:space="preserve"><value>Content &amp; Messages</value></data>
+  <data name="Admin_MenuUsers" xml:space="preserve"><value>Members</value></data>
+  <data name="Admin_WorkingHours" xml:space="preserve"><value>Working Hours</value></data>
+  <data name="Admin_ClinicInfo" xml:space="preserve"><value>Clinic Info</value></data>
+  <data name="Admin_Specialties" xml:space="preserve"><value>Specialties</value></data>
+  <data name="Admin_Availability" xml:space="preserve"><value>Vet Availability</value></data>
+  <data name="Admin_Reviews" xml:space="preserve"><value>Testimonials</value></data>
+  <data name="Admin_Messages" xml:space="preserve"><value>Contact Messages</value></data>
+  <data name="Admin_Members" xml:space="preserve"><value>Members List</value></data>
+  <data name="Admin_StatPendingAppointments" xml:space="preserve"><value>Pending Appointments</value></data>
+  <data name="Admin_StatTodayAppointments" xml:space="preserve"><value>Today&apos;s Appointments</value></data>
+  <data name="Admin_StatMembers" xml:space="preserve"><value>Registered Members</value></data>
+  <data name="Admin_StatPets" xml:space="preserve"><value>Pets</value></data>
+  <data name="Admin_StatUnreadMessages" xml:space="preserve"><value>Unread Messages</value></data>
 </root>

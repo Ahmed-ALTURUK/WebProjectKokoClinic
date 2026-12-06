@@ -178,4 +178,26 @@
   <data name="Nav_VetPanel" xml:space="preserve"><value>لوحة الطبيب</value></data>
   <data name="Nav_AdminPanel" xml:space="preserve"><value>لوحة الإدارة</value></data>
   <data name="Panel_ComingSoon" xml:space="preserve"><value>سيتم تفعيل هذا القسم في اليوم المخصص له.</value></data>
+  <data name="DosyaHata_BosDosya" xml:space="preserve"><value>يرجى اختيار ملف صورة.</value></data>
+  <data name="DosyaHata_GecersizUzanti" xml:space="preserve"><value>يُسمح فقط بصور JPG أو PNG أو WEBP.</value></data>
+  <data name="DosyaHata_DosyaCokBuyuk" xml:space="preserve"><value>يجب ألا يتجاوز حجم الملف 2 ميغابايت.</value></data>
+  <data name="DosyaHata_GecersizKlasor" xml:space="preserve"><value>مجلد الرفع غير صالح.</value></data>
+  <data name="Admin_Dashboard" xml:space="preserve"><value>لوحة الملخص</value></data>
+  <data name="Admin_BackToSite" xml:space="preserve"><value>العودة للموقع</value></data>
+  <data name="Admin_MenuClinic" xml:space="preserve"><value>إدارة العيادة</value></data>
+  <data name="Admin_MenuTeam" xml:space="preserve"><value>الأطباء</value></data>
+  <data name="Admin_MenuContent" xml:space="preserve"><value>المحتوى والرسائل</value></data>
+  <data name="Admin_MenuUsers" xml:space="preserve"><value>الأعضاء</value></data>
+  <data name="Admin_WorkingHours" xml:space="preserve"><value>ساعات العمل</value></data>
+  <data name="Admin_ClinicInfo" xml:space="preserve"><value>بيانات العيادة</value></data>
+  <data name="Admin_Specialties" xml:space="preserve"><value>التخصصات</value></data>
+  <data name="Admin_Availability" xml:space="preserve"><value>أوقات الأطباء</value></data>
+  <data name="Admin_Reviews" xml:space="preserve"><value>آراء العملاء</value></data>
+  <data name="Admin_Messages" xml:space="preserve"><value>رسائل التواصل</value></data>
+  <data name="Admin_Members" xml:space="preserve"><value>قائمة الأعضاء</value></data>
+  <data name="Admin_StatPendingAppointments" xml:space="preserve"><value>مواعيد بانتظار الموافقة</value></data>
+  <data name="Admin_StatTodayAppointments" xml:space="preserve"><value>مواعيد اليوم</value></data>
+  <data name="Admin_StatMembers" xml:space="preserve"><value>الأعضاء المسجلون</value></data>
+  <data name="Admin_StatPets" xml:space="preserve"><value>الحيوانات الأليفة</value></data>
+  <data name="Admin_StatUnreadMessages" xml:space="preserve"><value>رسائل غير مقروءة</value></data>
 </root>

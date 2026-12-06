@@ -1,9 +1,9 @@
 # KOKO — Progress
 
 ## Current status
-- Current day: Day 3 — Design & public pages (Done) — next: Day 4
+- Current day: Day 4 — Admin panel (In progress: step 1 of 6 done)
 - Last updated: 2026-12-06 by Antigravity
-- Build: OK (0 warnings) · Tests: 18/18 · Last migration: DomainModel
+- Build: OK (0 warnings) · Tests: 22/22 · Last migration: DomainModel
 
 ## Day checklist
 - [x] Day 1 — Foundation
@@ -89,6 +89,16 @@
 - How to test: `dotnet run --project src/Koko.Web` and switch TR | EN | AR in the top bar.
 - Suggested commit message(s): `Tema tasarımı, genel sayfalar ve kimlik sayfaları`
 
+### Day 4 — Admin panel — 2026-12-06 (in progress)
+- Done:
+  - Step 1: Built `Areas/Admin` sidebar layout (`Areas/Admin/Views/Shared/_AdminLayout.cshtml` with KOKO colors, RTL support, mobile offcanvas, TR|EN|AR switcher, TempData alerts, and `_ViewImports.cshtml`/`_ViewStart.cshtml`) and Admin Dashboard (`AdminDashboardViewModel`, `IAdminDashboardService` / `AdminDashboardService`, `DashboardController` with `[Authorize(Roles = Roles.Admin)]`, `Dashboard/Index.cshtml` showing the 5 counts: pending appointments, today's appointments, members, pets, unread messages).
+  - Implemented `IFileUploadService` / `FileUploadService` + `Models/Enums/DosyaHata.cs`: validates `.jpg`/`.jpeg`/`.png`/`.webp` extension AND magic bytes, max 2 MB, safe folder name, random `Guid` filename under `wwwroot/uploads/{folder}`, deletes old `/uploads/...` file on replace (never deletes seeded `/img/*` assets). Added 4 unit tests in `tests/Koko.Tests/FileUploadServiceTests.cs`. Synced 22 new keys across `SharedResource(.en/.ar).resx` (194 keys total).
+- Not done: steps 2–6 (`Hizmet`, `UzmanlikAlani`, `KlinikCalismaSaati`, `KlinikBilgi` CRUD; `Veteriner` transactional CRUD; `VeterinerMusaitlik` CRUD + overlap tests; Content & Messages CRUD; read-only Members list).
+- Verification: build OK (0 warnings), tests 22/22, no model changes; verified live `/Admin` returns 200 with sidebar for Admin and 302 -> `AccessDenied` for `uye1@koko.local`.
+- Decisions: `FileUploadService` checks both file extension AND magic bytes (JPEG/PNG/WEBP header) and restricts deletion to `/uploads/` so seeded `/img/*.svg` placeholders stay safe.
+- How to test: log in as Admin (`g231210551@sakarya.edu.tr` / `sau`) -> open `/Admin`; log in as `uye1@koko.local` -> `/Admin` shows AccessDenied.
+- Suggested commit message(s): `Yönetim paneli düzeni, özet dashboard ve FileUploadService eklendi`
+
 ## Key locations
 - Business rules: `Models/Result.cs` (`Result`, `Result<T>`), `Services/KlinikOkumaService.cs` (`AsNoTracking` public reads), `Services/IletisimService.cs`; entities/configs in `Models/Entities/` & `Data/Configurations/`; ER diagram in `docs/ER.md`
 - Auth/ownership: Identity in `src/Koko.Web/Program.cs`; custom localized Identity pages in `Areas/Identity/Pages/Account/` (`Register` assigns `Roles.Uye`); roles in `Models/Roles.cs`; seeding in `Data/Seed/DbSeeder.cs`
@@ -98,9 +108,10 @@
 - Seed data: `src/Koko.Web/Data/Seed/DbSeeder.cs` (roles, admin, clinic info/hours, 5 services, 4 specialties, 3 vets, 2 members, 3 pets, vaccines, 6 appointments + exam note, blog/FAQ/testimonials/gallery; passwords in `appsettings.json` `Seed:*`)
 
 ## Open issues / known bugs
-- `Seed:AdminEmail` is still the placeholder `OGRENCI_NO@sakarya.edu.tr` (set the real one before Day 10).
-- (Resolved 2026-12-06: Node.js installed; LocalDB works via full path; Day 1 committed as `31d7f96`; Day 2 committed as `ac50df7`.)
+- (none)
+- (Resolved 2026-12-06: Node.js installed; LocalDB works via full path; Day 1 committed as `31d7f96`; Day 2 committed as `ac50df7`; `Seed:AdminEmail` updated to `g231210551@sakarya.edu.tr`.)
 
 ## Next steps
-1. Start Day 4 — Admin panel (`Area "Admin"` sidebar layout & dashboard counts; `FileUploadService`; full CRUD for `Hizmet` with soft-deactivation, `UzmanlikAlani`, `KlinikCalismaSaati`, `KlinikBilgi`, `Veteriner` transactional user+vet creation & soft-deactivation, `VeterinerMusaitlik` overlap validation + tests, content CRUD, `IletisimMesaji`, and read-only members list).
+1. Day 4 step 2: Full CRUD (Index with search/paging, Details, Create, Edit, Delete confirm) with client+server validation for `Hizmet` (soft-deactivate if it has appointments), `UzmanlikAlani`, `KlinikCalismaSaati` (edit 7 days), and `KlinikBilgi` (edit only).
+2. Then steps 3–6 of Day 4 (`Veteriner` transactional CRUD, `VeterinerMusaitlik` CRUD + tests, Content & Messages CRUD, Members list).
 2. Later: localize built-in model-binding error messages (e.g. "value is invalid") — not covered yet.

@@ -29,9 +29,11 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<AppDbContext>();
 
-// Public read & contact services
+// Public read, contact, file upload & admin dashboard services
 builder.Services.AddScoped<IKlinikOkumaService, KlinikOkumaService>();
 builder.Services.AddScoped<IIletisimService, IletisimService>();
+builder.Services.AddScoped<IFileUploadService, FileUploadService>();
+builder.Services.AddScoped<IAdminDashboardService, AdminDashboardService>();
 
 // Localization: texts come from Localization/Resources/SharedResource*.resx
 builder.Services.AddLocalization(options => options.ResourcesPath = "Localization/Resources");

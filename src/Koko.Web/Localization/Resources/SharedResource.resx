@@ -178,4 +178,26 @@
   <data name="Nav_VetPanel" xml:space="preserve"><value>Hekim Paneli</value></data>
   <data name="Nav_AdminPanel" xml:space="preserve"><value>Yönetim Paneli</value></data>
   <data name="Panel_ComingSoon" xml:space="preserve"><value>Bu bölüm ilgili geliştirme gününde aktif olacaktır.</value></data>
+  <data name="DosyaHata_BosDosya" xml:space="preserve"><value>Lütfen bir görsel dosyası seçiniz.</value></data>
+  <data name="DosyaHata_GecersizUzanti" xml:space="preserve"><value>Yalnızca JPG, PNG veya WEBP görseller yüklenebilir.</value></data>
+  <data name="DosyaHata_DosyaCokBuyuk" xml:space="preserve"><value>Dosya boyutu en fazla 2 MB olabilir.</value></data>
+  <data name="DosyaHata_GecersizKlasor" xml:space="preserve"><value>Geçersiz yükleme klasörü.</value></data>
+  <data name="Admin_Dashboard" xml:space="preserve"><value>Özet Panel</value></data>
+  <data name="Admin_BackToSite" xml:space="preserve"><value>Siteye Dön</value></data>
+  <data name="Admin_MenuClinic" xml:space="preserve"><value>Klinik Yönetimi</value></data>
+  <data name="Admin_MenuTeam" xml:space="preserve"><value>Hekimler</value></data>
+  <data name="Admin_MenuContent" xml:space="preserve"><value>İçerik ve İletişim</value></data>
+  <data name="Admin_MenuUsers" xml:space="preserve"><value>Üyeler</value></data>
+  <data name="Admin_WorkingHours" xml:space="preserve"><value>Çalışma Saatleri</value></data>
+  <data name="Admin_ClinicInfo" xml:space="preserve"><value>Klinik Bilgileri</value></data>
+  <data name="Admin_Specialties" xml:space="preserve"><value>Uzmanlık Alanları</value></data>
+  <data name="Admin_Availability" xml:space="preserve"><value>Hekim Müsaitlikleri</value></data>
+  <data name="Admin_Reviews" xml:space="preserve"><value>Müşteri Yorumları</value></data>
+  <data name="Admin_Messages" xml:space="preserve"><value>İletişim Mesajları</value></data>
+  <data name="Admin_Members" xml:space="preserve"><value>Üye Listesi</value></data>
+  <data name="Admin_StatPendingAppointments" xml:space="preserve"><value>Bekleyen Randevu</value></data>
+  <data name="Admin_StatTodayAppointments" xml:space="preserve"><value>Bugünkü Randevu</value></data>
+  <data name="Admin_StatMembers" xml:space="preserve"><value>Kayıtlı Üye</value></data>
+  <data name="Admin_StatPets" xml:space="preserve"><value>Evcil Hayvan</value></data>
+  <data name="Admin_StatUnreadMessages" xml:space="preserve"><value>Okunmamış Mesaj</value></data>
 </root>

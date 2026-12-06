@@ -1,17 +1,25 @@
 using Koko.Web.Models;
+using Koko.Web.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Koko.Web.Areas.Admin.Controllers;
 
-// Admin area dashboard (expanded with full sidebar & CRUD on Day 4).
 [Area("Admin")]
 [Authorize(Roles = Roles.Admin)]
 public class DashboardController : Controller
 {
-    [HttpGet]
-    public IActionResult Index()
+    private readonly IAdminDashboardService _dashboardService;
+
+    public DashboardController(IAdminDashboardService dashboardService)
     {
-        return View();
+        _dashboardService = dashboardService;
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Index()
+    {
+        var model = await _dashboardService.GetOzetAsync();
+        return View(model);
     }
 }

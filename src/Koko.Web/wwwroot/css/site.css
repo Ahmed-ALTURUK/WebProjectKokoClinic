@@ -406,3 +406,35 @@ a {
 .validation-summary-valid {
   display: none;
 }
+
+/* 6) Admin / Panel Sidebar Layout */
+.koko-admin-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, var(--koko-dark) 0%, #0f3678 100%);
+  color: #ffffff;
+}
+
+.koko-admin-group {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.55);
+  padding: 0.35rem 0.75rem 0.15rem;
+  font-weight: 700;
+}
+
+.koko-admin-link {
+  color: rgba(255, 255, 255, 0.88);
+  border-radius: 0.65rem;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+}
+
+.koko-admin-link:hover,
+.koko-admin-link.active {
+  color: #ffffff;
+  background-color: var(--koko-primary);
+}

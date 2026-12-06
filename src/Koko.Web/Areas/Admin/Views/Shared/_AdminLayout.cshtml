@@ -1,0 +1,158 @@
+@using System.Globalization
+@{
+    var lang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var isRtl = AppCultures.IsRtl(CultureInfo.CurrentUICulture);
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+}
+<!DOCTYPE html>
+<html lang="@lang" dir="@(isRtl ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - @L["Nav_AdminPanel"]</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    @if (isRtl)
+    {
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" />
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" />
+    }
+    else
+    {
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" />
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    }
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="@(isRtl ? "font-cairo" : "font-montserrat") bg-light">
+    <div class="koko-admin-shell d-flex min-vh-100">
+        @* Desktop Sidebar *@
+        <aside class="koko-admin-sidebar d-none d-lg-flex flex-column p-3">
+            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index"
+               class="bg-white rounded-3 p-2 text-center mb-3 text-decoration-none shadow-sm">
+                <img src="~/img/logo.svg" alt="@L["App_Name"]" height="36" />
+            </a>
+
+            <nav class="nav flex-column gap-1 flex-grow-1">
+                <a class="nav-link koko-admin-link @(currentController == "Dashboard" ? "active" : "")"
+                   asp-area="Admin" asp-controller="Dashboard" asp-action="Index">@L["Admin_Dashboard"]</a>
+
+                <div class="koko-admin-group mt-2">@L["Admin_MenuClinic"]</div>
+                <a class="nav-link koko-admin-link @(currentController == "Hizmetler" ? "active" : "")"
+                   asp-area="Admin" asp-controller="Hizmetler" asp-action="Index">@L["Nav_Services"]</a>
+                <a class="nav-link koko-admin-link @(currentController == "UzmanlikAlanlari" ? "active" : "")"
+                   asp-area="Admin" asp-controller="UzmanlikAlanlari" asp-action="Index">@L["Admin_Specialties"]</a>
+                <a class="nav-link koko-admin-link @(currentController == "CalismaSaatleri" ? "active" : "")"
+                   asp-area="Admin" asp-controller="CalismaSaatleri" asp-action="Index">@L["Admin_WorkingHours"]</a>
+                <a class="nav-link koko-admin-link @(currentController == "KlinikBilgi" ? "active" : "")"
+                   asp-area="Admin" asp-controller="KlinikBilgi" asp-action="Edit">@L["Admin_ClinicInfo"]</a>
+
+                <div class="koko-admin-group mt-2">@L["Admin_MenuTeam"]</div>
+                <a class="nav-link koko-admin-link @(currentController == "Veterinerler" ? "active" : "")"
+                   asp-area="Admin" asp-controller="Veterinerler" asp-action="Index">@L["Nav_Vets"]</a>
+                <a class="nav-link koko-admin-link @(currentController == "Musaitlikler" ? "active" : "")"
+                   asp-area="Admin" asp-controller="Musaitlikler" asp-action="Index">@L["Admin_Availability"]</a>
+
+                <div class="koko-admin-group mt-2">@L["Admin_MenuContent"]</div>
+                <a class="nav-link koko-admin-link @(currentController == "BlogYazilari" ? "active" : "")"
+                   asp-area="Admin" asp-controller="BlogYazilari" asp-action="Index">@L["Nav_Blog"]</a>
+                <a class="nav-link koko-admin-link @(currentController == "Sssler" ? "active" : "")"
+                   asp-area="Admin" asp-controller="Sssler" asp-action="Index">@L["Nav_Faq"]</a>
+                <a class="nav-link koko-admin-link @(currentController == "MusteriYorumlari" ? "active" : "")"
+                   asp-area="Admin" asp-controller="MusteriYorumlari" asp-action="Index">@L["Admin_Reviews"]</a>
+                <a class="nav-link koko-admin-link @(currentController == "GaleriFotolar" ? "active" : "")"
+                   asp-area="Admin" asp-controller="GaleriFotolar" asp-action="Index">@L["Nav_Gallery"]</a>
+                <a class="nav-link koko-admin-link @(currentController == "IletisimMesajlari" ? "active" : "")"
+                   asp-area="Admin" asp-controller="IletisimMesajlari" asp-action="Index">@L["Admin_Messages"]</a>
+
+                <div class="koko-admin-group mt-2">@L["Admin_MenuUsers"]</div>
+                <a class="nav-link koko-admin-link @(currentController == "Uyeler" ? "active" : "")"
+                   asp-area="Admin" asp-controller="Uyeler" asp-action="Index">@L["Admin_Members"]</a>
+            </nav>
+
+            <div class="pt-3 border-top border-light border-opacity-25">
+                <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-sm btn-light w-100 rounded-pill fw-semibold">
+                    @L["Admin_BackToSite"]
+                </a>
+            </div>
+        </aside>
+
+        @* Main Area *@
+        <div class="flex-grow-1 d-flex flex-column min-w-0">
+            <header class="bg-white border-bottom px-3 px-md-4 py-2 d-flex flex-wrap align-items-center justify-content-between gap-2 shadow-sm">
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-sm btn-outline-primary d-lg-none" type="button"
+                            data-bs-toggle="offcanvas" data-bs-target="#adminMobileNav" aria-controls="adminMobileNav">
+                        ☰
+                    </button>
+                    <h1 class="h5 fw-bold mb-0" style="color: var(--koko-dark);">@ViewData["Title"]</h1>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                    <div class="lang-switcher">
+                        @foreach (var code in AppCultures.Supported)
+                        {
+                            <a class="lang-link @(code == lang ? "active border" : "")"
+                               style="color: var(--koko-dark); @(code == lang ? "background-color: #eaf4fb;" : "")"
+                               asp-area="" asp-controller="Language" asp-action="Set"
+                               asp-route-culture="@code" asp-route-returnUrl="@returnUrl">@code.ToUpperInvariant()</a>
+                        }
+                    </div>
+                    <form class="d-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" method="post">
+                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">@L["Nav_Logout"]</button>
+                    </form>
+                </div>
+            </header>
+
+            <main class="p-3 p-md-4 flex-grow-1">
+                @if (TempData["AdminSuccess"] is string successMsg)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        @successMsg
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@L["Common_Close"]"></button>
+                    </div>
+                }
+                @if (TempData["AdminInfo"] is string infoMsg)
+                {
+                    <div class="alert alert-info alert-dismissible fade show" role="alert">
+                        @infoMsg
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@L["Common_Close"]"></button>
+                    </div>
+                }
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    @* Mobile Offcanvas Sidebar *@
+    <div class="offcanvas offcanvas-start koko-admin-sidebar text-white" tabindex="-1" id="adminMobileNav">
+        <div class="offcanvas-header">
+            <span class="fw-bold">@L["Nav_AdminPanel"]</span>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="@L["Common_Close"]"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column gap-1">
+            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">@L["Admin_Dashboard"]</a>
+            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="Hizmetler" asp-action="Index">@L["Nav_Services"]</a>
+            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="UzmanlikAlanlari" asp-action="Index">@L["Admin_Specialties"]</a>
+            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="CalismaSaatleri" asp-action="Index">@L["Admin_WorkingHours"]</a>
+            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="KlinikBilgi" asp-action="Edit">@L["Admin_ClinicInfo"]</a>
+            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="Veterinerler" asp-action="Index">@L["Nav_Vets"]</a>
+            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="Musaitlikler" asp-action="Index">@L["Admin_Availability"]</a>
+            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="BlogYazilari" asp-action="Index">@L["Nav_Blog"]</a>
+            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="Sssler" asp-action="Index">@L["Nav_Faq"]</a>
+            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="MusteriYorumlari" asp-action="Index">@L["Admin_Reviews"]</a>
+            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="GaleriFotolar" asp-action="Index">@L["Nav_Gallery"]</a>
+            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="IletisimMesajlari" asp-action="Index">@L["Admin_Messages"]</a>
+            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="Uyeler" asp-action="Index">@L["Admin_Members"]</a>
+            <hr class="border-light border-opacity-25" />
+            <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-sm btn-light rounded-pill fw-semibold">@L["Admin_BackToSite"]</a>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
