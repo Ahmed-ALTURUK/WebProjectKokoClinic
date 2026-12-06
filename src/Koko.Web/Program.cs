@@ -44,8 +44,10 @@ builder.Services.AddScoped<IKlinikAyarService, KlinikAyarService>();
 builder.Services.AddScoped<IVeterinerService, VeterinerService>();
 builder.Services.AddScoped<IVeterinerMusaitlikService, VeterinerMusaitlikService>();
 builder.Services.AddScoped<IIcerikYonetimService, IcerikYonetimService>();
+builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<IEvcilHayvanService, EvcilHayvanService>();
 builder.Services.AddScoped<IAsiKaydiService, AsiKaydiService>();
+builder.Services.AddScoped<IRandevuService, RandevuService>();
 
 // Localization: texts come from Localization/Resources/SharedResource*.resx
 builder.Services.AddLocalization(options => options.ResourcesPath = "Localization/Resources");

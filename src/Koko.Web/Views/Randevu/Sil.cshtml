@@ -1,0 +1,17 @@
+@model RandevuDetayDto
+@{
+    ViewData["Title"] = L["Admin_DeleteConfirmTitle"].Value;
+}
+
+<div class="card koko-card shadow-sm p-4 mx-auto" style="max-width: 560px;">
+    <h2 class="h5 fw-bold mb-3" style="color: var(--koko-dark);">@L["Admin_DeleteConfirmTitle"]</h2>
+    <p class="fw-semibold mb-2">@L["Admin_DeleteConfirmPrompt"]</p>
+    <p class="mb-4">
+        <strong>@Model.EvcilHayvanAd</strong> — @Model.HizmetAd<br />
+        <span class="text-muted small">@Model.VeterinerAdSoyad · @Model.Baslangic.ToString("yyyy-MM-dd HH:mm")</span>
+    </p>
+    <form asp-action="Sil" asp-route-id="@Model.Id" method="post" class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger rounded-pill px-4">@L["Admin_Delete"]</button>
+        <a asp-action="Randevularim" class="btn btn-outline-secondary rounded-pill px-4">@L["Admin_Cancel"]</a>
+    </form>
+</div>

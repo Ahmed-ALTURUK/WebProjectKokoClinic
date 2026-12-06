@@ -256,4 +256,27 @@
   <data name="Field_EvcilHayvan" xml:space="preserve"><value>Pet</value></data>
   <data name="Field_Sahip" xml:space="preserve"><value>Owner</value></data>
   <data name="Vet_NoRelatedPets" xml:space="preserve"><value>You do not have any pets with appointments yet, so no vaccine record can be added.</value></data>
+  <data name="RandevuHata_Bulunamadi" xml:space="preserve"><value>Appointment or pet was not found.</value></data>
+  <data name="RandevuHata_Yetkisiz" xml:space="preserve"><value>You must be signed in to perform this action.</value></data>
+  <data name="RandevuHata_GecmisTarih" xml:space="preserve"><value>Appointments cannot be booked in the past.</value></data>
+  <data name="RandevuHata_HizmetVerilmiyor" xml:space="preserve"><value>The selected veterinarian does not offer this service or it is inactive.</value></data>
+  <data name="RandevuHata_KlinikKapali" xml:space="preserve"><value>Our clinic is closed on the selected day or time interval.</value></data>
+  <data name="RandevuHata_HekimMusaitDegil" xml:space="preserve"><value>The selected veterinarian is not available during this time interval.</value></data>
+  <data name="RandevuHata_HekimCakisma" xml:space="preserve"><value>The selected veterinarian already has an appointment during this time.</value></data>
+  <data name="RandevuHata_HayvanCakisma" xml:space="preserve"><value>Your pet already has an appointment during this time.</value></data>
+  <data name="RandevuHata_SadeceBekliyorDuzenlenebilir" xml:space="preserve"><value>Only pending appointments can be edited or deleted.</value></data>
+  <data name="Field_Hizmet" xml:space="preserve"><value>Service</value></data>
+  <data name="Booking_TimeLabel" xml:space="preserve"><value>Time</value></data>
+  <data name="Booking_NoPetsPrompt" xml:space="preserve"><value>Please add at least one pet before booking an appointment.</value></data>
+  <data name="Booking_AddPetLink" xml:space="preserve"><value>Add a Pet</value></data>
+  <data name="Booking_SelectSlotPrompt" xml:space="preserve"><value>Choose Available Veterinarian &amp; Time Slot</value></data>
+  <data name="Booking_LoadingSlots" xml:space="preserve"><value>Loading available time slots...</value></data>
+  <data name="Booking_NoSlotsAvailable" xml:space="preserve"><value>No available slots were found for this service and date. Please choose another date or service.</value></data>
+  <data name="Booking_ConfirmButton" xml:space="preserve"><value>Confirm Appointment</value></data>
+  <data name="Booking_CreatedSuccess" xml:space="preserve"><value>Your appointment has been created and is awaiting approval.</value></data>
+  <data name="Booking_SelectedSummary" xml:space="preserve"><value>Selected slot</value></data>
+  <data name="Booking_AllStatuses" xml:space="preserve"><value>All</value></data>
+  <data name="Booking_EditTitle" xml:space="preserve"><value>Edit Appointment</value></data>
+  <data name="Booking_UpdatedSuccess" xml:space="preserve"><value>Your appointment has been updated.</value></data>
+  <data name="Booking_DeletedSuccess" xml:space="preserve"><value>Your appointment has been cancelled.</value></data>
 </root>

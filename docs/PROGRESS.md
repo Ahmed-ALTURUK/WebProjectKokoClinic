@@ -1,9 +1,9 @@
 # KOKO — Progress
 
 ## Current status
-- Current day: Day 5 — Pets, vaccines, ownership (Done)
+- Current day: Day 6 — Appointment service & booking (Done)
 - Last updated: 2026-12-07 by Antigravity
-- Build: OK (0 warnings) · Tests: 38/38 · Last migration: DomainModel
+- Build: OK (0 warnings) · Tests: 48/48 · Last migration: DomainModel
 
 ## Day checklist
 - [x] Day 1 — Foundation
@@ -11,7 +11,7 @@
 - [x] Day 3 — Design & public pages
 - [x] Day 4 — Admin panel
 - [x] Day 5 — Pets, vaccines, ownership
-- [ ] Day 6 — Appointment service & booking
+- [x] Day 6 — Appointment service & booking
 - [ ] Day 7 — Vet panel & approval workflow
 - [ ] Day 8 — REST API & tokens
 - [ ] Day 9 — MCP server
@@ -119,8 +119,20 @@
 - How to test: `dotnet test Koko.sln` · log in as `uye1@koko.local` / `sau` -> `/Hayvanlarim` & try `/Hayvanlarim/Details/3` (404); log in as `vet1@koko.local` -> `/Veteriner/AsiKayitlari`.
 - Suggested commit message(s): `Evcil hayvan ve aşı kayıtları, sahiplik kontrolleri`
 
+### Day 6 — Appointment service & booking — 2026-12-07 (Done)
+- Done:
+  - Step 1: Built `RandevuService` read side (`Dtos/RandevuDtos.cs`, `Services/IRandevuService.cs`, `Services/RandevuService.cs`, registered with `TimeProvider.System` in `Program.cs`). Implements `GetUygunSaatlerAsync(hizmetId, tarih, veterinerId?, haricRandevuId?)` (15-minute steps inside the intersection of clinic working hours and each active vet's availability windows for that weekday, checking full service duration, excluding past times and overlaps with `Bekliyor`/`Onaylandi` appointments via `aStart < bEnd && bStart < aEnd`, while allowing back-to-back slots and ignoring `Reddedildi`) and `GetUygunHekimlerAsync(hizmetId, tarih)`.
+  - Step 2: Built `RandevuService` write side & error localization (`Models/Enums/RandevuHata.cs`, `Dtos/RandevuDtos.cs` extended with `RandevuOlusturDto`, `RandevuOzetDto`, `RandevuDetayDto`, `Services/IRandevuService.cs` & `Services/RandevuService.cs`). Implements `OlusturAsync` (enforces ownership + rules a–f, snapshots `SureDakika` and `Ucret`, sets `Durum=Bekliyor`), `GuncelleAsync` / `SilAsync` (owner only, `Bekliyor` only, full re-validation excluding self), and `ListeleBenimRandevularimAsync` / `GetBenimRandevuDetayAsync`. Uses per-vet `SemaphoreSlim` (`ConcurrentDictionary<int, SemaphoreSlim>`) + DB transaction so two simultaneous bookings for the same vet cannot both succeed. Synced 9 `RandevuHata_*` keys across `SharedResource(.en/.ar).resx` (259 keys total).
+  - Step 3: Added 10 comprehensive unit tests in `tests/Koko.Tests/RandevuServiceTests.cs` (SQLite in-memory + deterministic `FixedTimeProvider`) covering every rule: past date, service not offered by vet, clinic closed day, outside clinic hours, outside vet window / lunch gap, vet overlap (including partial duration overlap), back-to-back appointments allowed, pet overlap across different vets, `Reddedildi` does not block booking or slot list, `GetUygunSaatlerAsync`/`GetUygunHekimlerAsync` exclusions, snapshot preservation, foreign-pet guard, and owner edit/delete restricted to `Bekliyor`.
+  - Step 4: Built interactive "Randevu Al" booking flow (`ViewModels/RandevuViewModels.cs`, `Controllers/RandevuController.cs` with `[Authorize(Roles = Roles.Uye)]`, `Al` GET/POST, and internal JSON AJAX endpoint `GET /Randevu/UygunSaatler` delegating to `IRandevuService`, plus `Views/Randevu/Al.cshtml` with jQuery AJAX vet+slot picker, pre-fill from Home quick widget, no-pet prompt, and localized server error display). Synced 10 new keys across `SharedResource(.en/.ar).resx` (269 keys total).
+  - Step 5: Built "Randevularım" full flow (`Randevularim`, `Detay`, `Duzenle`, `Sil` actions in `Controllers/RandevuController.cs` and views `Views/Randevu/Randevularim.cshtml`, `Detay.cshtml`, `Duzenle.cshtml`, `Sil.cshtml`): localized status badges, status filter pills, read-only `MuayeneNotu` in details, and edit (with `haricRandevuId` slot exclusion) / delete restricted to `Bekliyor`. Synced 4 new keys across `SharedResource(.en/.ar).resx` (273 keys total).
+- Not done: nothing in Day 6.
+- Verification (end of day): build OK (0 warnings, 0 errors), tests 48/48, `dotnet ef database update` OK (`DomainModel`), live end-to-end check as `uye1@koko.local` passed: `/Randevu/Randevularim` (scoped, filter works), `/Randevu/Al` + `/Randevu/UygunSaatler` JSON, live booking -> conflict rejection on duplicate slot -> `Detay` -> `Duzenle` -> `Sil` verified cleanly.
+- Decisions: Injected `TimeProvider` (defaulting to `TimeProvider.System`) into `RandevuService` so past-time and same-day slot rules can be unit-tested deterministically; used per-vet `SemaphoreSlim` (ordered by vet ID on updates to avoid deadlocks) + DB transaction so concurrency protection works cleanly on both SQL Server and SQLite in-memory; added optional `haricRandevuId` to `GetUygunSaatlerAsync` so editing a pending appointment displays its own current slot.
+- Suggested commit message(s): `Randevu servisi ve çakışma kuralları` · `Randevu kuralları için birim testleri` · `Randevu alma ekranı ve Randevularım`
+
 ## Key locations
-- Business rules: `Models/Result.cs` (`Result`, `Result<T>`), `Services/KlinikOkumaService.cs`, `Services/IletisimService.cs`, `Services/FileUploadService.cs`, `Services/AdminDashboardService.cs`, `Services/ClinicAdminServices.cs`, `Services/VeterinerService.cs`, `Services/VeterinerMusaitlikService.cs`, `Services/IcerikYonetimService.cs`, `Services/EvcilHayvanService.cs`, `Services/AsiKaydiService.cs`; entities/configs in `Models/Entities/` & `Data/Configurations/`; ER diagram in `docs/ER.md`
+- Business rules: `Models/Result.cs` (`Result`, `Result<T>`), `Services/KlinikOkumaService.cs`, `Services/IletisimService.cs`, `Services/FileUploadService.cs`, `Services/AdminDashboardService.cs`, `Services/ClinicAdminServices.cs`, `Services/VeterinerService.cs`, `Services/VeterinerMusaitlikService.cs`, `Services/IcerikYonetimService.cs`, `Services/EvcilHayvanService.cs`, `Services/AsiKaydiService.cs`, `Services/RandevuService.cs`; entities/configs in `Models/Entities/` & `Data/Configurations/`; ER diagram in `docs/ER.md`
 - Auth/ownership: `Services/ICurrentUser.cs` + `HttpContextCurrentUser.cs`; Identity in `src/Koko.Web/Program.cs`; custom localized Identity pages in `Areas/Identity/Pages/Account/` (`Register` assigns `Roles.Uye`); roles in `Models/Roles.cs`; seeding in `Data/Seed/DbSeeder.cs`
 - API: —
 - MCP: —
@@ -132,5 +144,5 @@
 - (Resolved 2026-12-06: Node.js installed; LocalDB works via full path; Day 1 committed as `31d7f96`; Day 2 committed as `ac50df7`; `Seed:AdminEmail` updated to `g231210551@sakarya.edu.tr`.)
 
 ## Next steps
-1. Day 6 — Appointment service & booking (`RandevuService` with all booking rules & 15-min slot calculator, member booking flow `/Randevu/Al` + `/Randevularim`, comprehensive appointment unit tests).
+1. Day 7 — Vet panel & approval workflow (extend `RandevuService` with `OnaylaAsync`, `ReddetAsync`, `TamamlaAsync`; Veteriner area dashboard + `Randevularım` + `MuayeneNotu`; Admin appointments + revenue/reports).
 2. Later: localize built-in model-binding error messages (e.g. "value is invalid") — not covered yet.

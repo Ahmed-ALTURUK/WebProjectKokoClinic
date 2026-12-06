@@ -1,8 +1,104 @@
+@model RandevularimViewModel
 @{
     ViewData["Title"] = L["Nav_MyAppointments"].Value;
+
+    string StatusBadgeClass(RandevuDurumu durum) => durum switch
+    {
+        RandevuDurumu.Bekliyor => "bg-warning text-dark",
+        RandevuDurumu.Onaylandi => "bg-primary",
+        RandevuDurumu.Reddedildi => "bg-danger",
+        RandevuDurumu.Tamamlandi => "bg-success",
+        _ => "bg-secondary"
+    };
 }
 
-<div class="card koko-card shadow-sm p-4 mx-auto" style="max-width: 640px;">
-    <h2 class="h4 koko-section-title mb-3">@L["Nav_MyAppointments"]</h2>
-    <div class="alert alert-info mb-0">@L["Panel_ComingSoon"]</div>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h2 class="h4 koko-section-title mb-0">@L["Nav_MyAppointments"]</h2>
+    <a asp-action="Al" class="btn koko-btn-green rounded-pill px-4">+ @L["Nav_BookAppointment"]</a>
+</div>
+
+@if (TempData["RandevuSuccess"] is string okMsg)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @okMsg
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@L["Common_Close"]"></button>
+    </div>
+}
+@if (TempData["RandevuError"] is string errMsg)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @errMsg
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@L["Common_Close"]"></button>
+    </div>
+}
+
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <a asp-action="Randevularim"
+       class="btn btn-sm rounded-pill px-3 @(Model.SecilenDurum == null ? "btn-primary" : "btn-outline-primary")">
+        @L["Booking_AllStatuses"]
+    </a>
+    @foreach (RandevuDurumu durum in Enum.GetValues<RandevuDurumu>())
+    {
+        <a asp-action="Randevularim" asp-route-durum="@durum"
+           class="btn btn-sm rounded-pill px-3 @(Model.SecilenDurum == durum ? "btn-primary" : "btn-outline-primary")">
+            @durum.ToDisplayName(L)
+        </a>
+    }
+</div>
+
+<div class="card koko-card p-3">
+    @if (Model.Randevular.Count == 0)
+    {
+        <div class="text-muted text-center py-4">@L["Admin_NoRecords"]</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>@L["Field_Baslangic"]</th>
+                        <th>@L["Field_EvcilHayvan"]</th>
+                        <th>@L["Field_Hizmet"]</th>
+                        <th>@L["Field_Veteriner"]</th>
+                        <th>@L["Field_Ucret"]</th>
+                        <th>@L["Field_Durum"]</th>
+                        <th class="text-end">@L["Admin_Actions"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model.Randevular)
+                    {
+                        <tr>
+                            <td class="text-nowrap fw-semibold">
+                                @r.Baslangic.ToString("yyyy-MM-dd HH:mm")
+                                <div class="small text-muted fw-normal">@r.SureDakika @L["Common_Minutes"]</div>
+                            </td>
+                            <td>@r.EvcilHayvanAd</td>
+                            <td>@r.HizmetAd</td>
+                            <td>@r.VeterinerAdSoyad</td>
+                            <td class="text-nowrap">@r.Ucret.ToString("0.##") ₺</td>
+                            <td>
+                                <span class="badge rounded-pill @StatusBadgeClass(r.Durum)">
+                                    @r.Durum.ToDisplayName(L)
+                                </span>
+                                @if (!string.IsNullOrWhiteSpace(r.RedNedeni))
+                                {
+                                    <div class="small text-danger mt-1">@r.RedNedeni</div>
+                                }
+                            </td>
+                            <td class="text-end text-nowrap">
+                                <a asp-action="Detay" asp-route-id="@r.Id" class="btn btn-sm btn-outline-secondary">@L["Admin_Details"]</a>
+                                @if (r.Durum == RandevuDurumu.Bekliyor)
+                                {
+                                    <a asp-action="Duzenle" asp-route-id="@r.Id" class="btn btn-sm btn-outline-primary">@L["Admin_Edit"]</a>
+                                    <a asp-action="Sil" asp-route-id="@r.Id" class="btn btn-sm btn-outline-danger">@L["Admin_Delete"]</a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
 </div>

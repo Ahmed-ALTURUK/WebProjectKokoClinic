@@ -256,4 +256,27 @@
   <data name="Field_EvcilHayvan" xml:space="preserve"><value>Evcil Hayvan</value></data>
   <data name="Field_Sahip" xml:space="preserve"><value>Hayvan Sahibi</value></data>
   <data name="Vet_NoRelatedPets" xml:space="preserve"><value>Henüz randevusu olan bir hastanız bulunmadığı için aşı kaydı eklenemez.</value></data>
+  <data name="RandevuHata_Bulunamadi" xml:space="preserve"><value>Randevu veya evcil hayvan bulunamadı.</value></data>
+  <data name="RandevuHata_Yetkisiz" xml:space="preserve"><value>Bu işlem için giriş yapmanız gerekmektedir.</value></data>
+  <data name="RandevuHata_GecmisTarih" xml:space="preserve"><value>Geçmiş bir tarih veya saat için randevu alınamaz.</value></data>
+  <data name="RandevuHata_HizmetVerilmiyor" xml:space="preserve"><value>Seçilen veteriner hekim bu hizmeti vermemektedir veya hizmet aktif değildir.</value></data>
+  <data name="RandevuHata_KlinikKapali" xml:space="preserve"><value>Seçilen gün veya saat aralığında kliniğimiz kapalıdır.</value></data>
+  <data name="RandevuHata_HekimMusaitDegil" xml:space="preserve"><value>Seçilen veteriner hekim bu saat aralığında müsait değildir.</value></data>
+  <data name="RandevuHata_HekimCakisma" xml:space="preserve"><value>Seçilen veteriner hekimin bu saat aralığında başka bir randevusu bulunmaktadır.</value></data>
+  <data name="RandevuHata_HayvanCakisma" xml:space="preserve"><value>Evcil hayvanınızın bu saat aralığında başka bir randevusu bulunmaktadır.</value></data>
+  <data name="RandevuHata_SadeceBekliyorDuzenlenebilir" xml:space="preserve"><value>Yalnızca onay bekleyen randevular düzenlenebilir veya silinebilir.</value></data>
+  <data name="Field_Hizmet" xml:space="preserve"><value>Hizmet</value></data>
+  <data name="Booking_TimeLabel" xml:space="preserve"><value>Saat</value></data>
+  <data name="Booking_NoPetsPrompt" xml:space="preserve"><value>Randevu alabilmek için önce en az bir evcil hayvan eklemelisiniz.</value></data>
+  <data name="Booking_AddPetLink" xml:space="preserve"><value>Evcil Hayvan Ekle</value></data>
+  <data name="Booking_SelectSlotPrompt" xml:space="preserve"><value>Uygun Veteriner Hekim ve Saat Seçimi</value></data>
+  <data name="Booking_LoadingSlots" xml:space="preserve"><value>Uygun saatler yükleniyor...</value></data>
+  <data name="Booking_NoSlotsAvailable" xml:space="preserve"><value>Seçilen hizmet ve tarih için uygun saat bulunamadı. Lütfen başka bir tarih veya hizmet seçiniz.</value></data>
+  <data name="Booking_ConfirmButton" xml:space="preserve"><value>Randevuyu Onayla</value></data>
+  <data name="Booking_CreatedSuccess" xml:space="preserve"><value>Randevunuz oluşturuldu ve onay bekliyor.</value></data>
+  <data name="Booking_SelectedSummary" xml:space="preserve"><value>Seçilen randevu</value></data>
+  <data name="Booking_AllStatuses" xml:space="preserve"><value>Tümü</value></data>
+  <data name="Booking_EditTitle" xml:space="preserve"><value>Randevuyu Düzenle</value></data>
+  <data name="Booking_UpdatedSuccess" xml:space="preserve"><value>Randevunuz güncellendi.</value></data>
+  <data name="Booking_DeletedSuccess" xml:space="preserve"><value>Randevunuz iptal edildi.</value></data>
 </root>

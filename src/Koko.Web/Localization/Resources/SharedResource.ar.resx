@@ -256,4 +256,27 @@
   <data name="Field_EvcilHayvan" xml:space="preserve"><value>الحيوان الأليف</value></data>
   <data name="Field_Sahip" xml:space="preserve"><value>المالك</value></data>
   <data name="Vet_NoRelatedPets" xml:space="preserve"><value>لا توجد حيوانات مرتبطة بمواعيدك بعد لإضافة سجل لقاح.</value></data>
+  <data name="RandevuHata_Bulunamadi" xml:space="preserve"><value>لم يتم العثور على الموعد أو الحيوان الأليف.</value></data>
+  <data name="RandevuHata_Yetkisiz" xml:space="preserve"><value>يجب تسجيل الدخول لإتمام هذه العملية.</value></data>
+  <data name="RandevuHata_GecmisTarih" xml:space="preserve"><value>لا يمكن حجز موعد في تاريخ أو وقت سابق.</value></data>
+  <data name="RandevuHata_HizmetVerilmiyor" xml:space="preserve"><value>الطبيب البيطري المختار لا يقدم هذه الخدمة أو الخدمة غير مفعّلة.</value></data>
+  <data name="RandevuHata_KlinikKapali" xml:space="preserve"><value>العيادة مغلقة في اليوم أو الوقت المختار.</value></data>
+  <data name="RandevuHata_HekimMusaitDegil" xml:space="preserve"><value>الطبيب البيطري المختار غير متاح في هذه الفترة الزمنية.</value></data>
+  <data name="RandevuHata_HekimCakisma" xml:space="preserve"><value>لدى الطبيب البيطري المختار موعد آخر متعارض في هذا الوقت.</value></data>
+  <data name="RandevuHata_HayvanCakisma" xml:space="preserve"><value>لدى حيوانك الأليف موعد آخر متعارض في هذا الوقت.</value></data>
+  <data name="RandevuHata_SadeceBekliyorDuzenlenebilir" xml:space="preserve"><value>يمكن تعديل أو حذف المواعيد قيد الانتظار فقط.</value></data>
+  <data name="Field_Hizmet" xml:space="preserve"><value>الخدمة</value></data>
+  <data name="Booking_TimeLabel" xml:space="preserve"><value>الوقت</value></data>
+  <data name="Booking_NoPetsPrompt" xml:space="preserve"><value>يرجى إضافة حيوان أليف واحد على الأقل قبل حجز موعد.</value></data>
+  <data name="Booking_AddPetLink" xml:space="preserve"><value>إضافة حيوان أليف</value></data>
+  <data name="Booking_SelectSlotPrompt" xml:space="preserve"><value>اختر الطبيب البيطري والوقت المتاح</value></data>
+  <data name="Booking_LoadingSlots" xml:space="preserve"><value>جاري تحميل الأوقات المتاحة...</value></data>
+  <data name="Booking_NoSlotsAvailable" xml:space="preserve"><value>لا توجد أوقات متاحة لهذه الخدمة في هذا التاريخ. يرجى اختيار تاريخ أو خدمة أخرى.</value></data>
+  <data name="Booking_ConfirmButton" xml:space="preserve"><value>تأكيد الموعد</value></data>
+  <data name="Booking_CreatedSuccess" xml:space="preserve"><value>تم إنشاء موعدك وهو بانتظار الموافقة.</value></data>
+  <data name="Booking_SelectedSummary" xml:space="preserve"><value>الموعد المختار</value></data>
+  <data name="Booking_AllStatuses" xml:space="preserve"><value>الكل</value></data>
+  <data name="Booking_EditTitle" xml:space="preserve"><value>تعديل الموعد</value></data>
+  <data name="Booking_UpdatedSuccess" xml:space="preserve"><value>تم تحديث موعدك بنجاح.</value></data>
+  <data name="Booking_DeletedSuccess" xml:space="preserve"><value>تم إلغاء موعدك بنجاح.</value></data>
 </root>
