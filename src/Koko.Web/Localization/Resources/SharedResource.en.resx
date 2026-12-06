@@ -234,4 +234,26 @@
   <data name="Admin_Published" xml:space="preserve"><value>Published</value></data>
   <data name="Admin_Draft" xml:space="preserve"><value>Hidden</value></data>
   <data name="Admin_PetCount" xml:space="preserve"><value>Pet Count</value></data>
+  <data name="EvcilHayvanHata_Bulunamadi" xml:space="preserve"><value>Pet record not found.</value></data>
+  <data name="EvcilHayvanHata_GecersizVeri" xml:space="preserve"><value>Please fill out the pet fields validly.</value></data>
+  <data name="EvcilHayvanHata_GelecekDogumTarihi" xml:space="preserve"><value>Birth date cannot be in the future.</value></data>
+  <data name="EvcilHayvanHata_RandevusuVarSilinemez" xml:space="preserve"><value>This pet cannot be deleted because it has appointment records.</value></data>
+  <data name="Pets_AddButton" xml:space="preserve"><value>Add New Pet</value></data>
+  <data name="Pets_Empty" xml:space="preserve"><value>You have not added any pets yet.</value></data>
+  <data name="Pets_UpcomingVaccineBadge" xml:space="preserve"><value>Upcoming Vaccine</value></data>
+  <data name="Pets_PhotoOptionalHint" xml:space="preserve"><value>Optional (JPG, PNG, WEBP — max 2 MB)</value></data>
+  <data name="PetDetail_VaccinesTitle" xml:space="preserve"><value>Vaccine History &amp; Upcoming Doses</value></data>
+  <data name="PetDetail_NoVaccines" xml:space="preserve"><value>No vaccine records found.</value></data>
+  <data name="PetDetail_UpcomingDosesAlert" xml:space="preserve"><value>Upcoming vaccine doses:</value></data>
+  <data name="PetDetail_AppointmentsTitle" xml:space="preserve"><value>Appointments &amp; Exam Notes</value></data>
+  <data name="PetDetail_NoAppointments" xml:space="preserve"><value>No appointments found for this pet.</value></data>
+  <data name="PetDetail_ExamNoteTitle" xml:space="preserve"><value>Examination Note</value></data>
+  <data name="AsiHata_Bulunamadi" xml:space="preserve"><value>Vaccine record or authorized pet not found.</value></data>
+  <data name="AsiHata_GecersizVeri" xml:space="preserve"><value>Please fill out the vaccine fields validly.</value></data>
+  <data name="AsiHata_GelecekYapildigiTarih" xml:space="preserve"><value>Administered date cannot be in the future.</value></data>
+  <data name="AsiHata_SonrakiDozOnceOlamaz" xml:space="preserve"><value>Next dose date must be after the administered date.</value></data>
+  <data name="Admin_Vaccines" xml:space="preserve"><value>Vaccine Records</value></data>
+  <data name="Field_EvcilHayvan" xml:space="preserve"><value>Pet</value></data>
+  <data name="Field_Sahip" xml:space="preserve"><value>Owner</value></data>
+  <data name="Vet_NoRelatedPets" xml:space="preserve"><value>You do not have any pets with appointments yet, so no vaccine record can be added.</value></data>
 </root>

@@ -234,4 +234,26 @@
   <data name="Admin_Published" xml:space="preserve"><value>Yayında</value></data>
   <data name="Admin_Draft" xml:space="preserve"><value>Gizli</value></data>
   <data name="Admin_PetCount" xml:space="preserve"><value>Evcil Hayvan Sayısı</value></data>
+  <data name="EvcilHayvanHata_Bulunamadi" xml:space="preserve"><value>Evcil hayvan kaydı bulunamadı.</value></data>
+  <data name="EvcilHayvanHata_GecersizVeri" xml:space="preserve"><value>Lütfen hayvan bilgilerini geçerli biçimde doldurunuz.</value></data>
+  <data name="EvcilHayvanHata_GelecekDogumTarihi" xml:space="preserve"><value>Doğum tarihi bugünden ileri bir tarih olamaz.</value></data>
+  <data name="EvcilHayvanHata_RandevusuVarSilinemez" xml:space="preserve"><value>Bu hayvana ait randevu kayıtları bulunduğu için silinemez.</value></data>
+  <data name="Pets_AddButton" xml:space="preserve"><value>Yeni Hayvan Ekle</value></data>
+  <data name="Pets_Empty" xml:space="preserve"><value>Henüz kayıtlı bir evcil hayvanınız bulunmamaktadır.</value></data>
+  <data name="Pets_UpcomingVaccineBadge" xml:space="preserve"><value>Yaklaşan Aşı</value></data>
+  <data name="Pets_PhotoOptionalHint" xml:space="preserve"><value>İsteğe bağlı (JPG, PNG, WEBP — en fazla 2 MB)</value></data>
+  <data name="PetDetail_VaccinesTitle" xml:space="preserve"><value>Aşı Geçmişi ve Yaklaşan Dozlar</value></data>
+  <data name="PetDetail_NoVaccines" xml:space="preserve"><value>Kayıtlı aşı bilgisi bulunmamaktadır.</value></data>
+  <data name="PetDetail_UpcomingDosesAlert" xml:space="preserve"><value>Yaklaşan aşı dozu bulunmaktadır:</value></data>
+  <data name="PetDetail_AppointmentsTitle" xml:space="preserve"><value>Randevular ve Muayene Notları</value></data>
+  <data name="PetDetail_NoAppointments" xml:space="preserve"><value>Bu hayvan için kayıtlı randevu bulunmamaktadır.</value></data>
+  <data name="PetDetail_ExamNoteTitle" xml:space="preserve"><value>Muayene Notu</value></data>
+  <data name="AsiHata_Bulunamadi" xml:space="preserve"><value>Aşı kaydı veya yetkili olunan hayvan bulunamadı.</value></data>
+  <data name="AsiHata_GecersizVeri" xml:space="preserve"><value>Lütfen aşı bilgilerini geçerli biçimde doldurunuz.</value></data>
+  <data name="AsiHata_GelecekYapildigiTarih" xml:space="preserve"><value>Aşının yapıldığı tarih gelecekte olamaz.</value></data>
+  <data name="AsiHata_SonrakiDozOnceOlamaz" xml:space="preserve"><value>Sonraki doz tarihi, yapıldığı tarihten sonra olmalıdır.</value></data>
+  <data name="Admin_Vaccines" xml:space="preserve"><value>Aşı Kayıtları</value></data>
+  <data name="Field_EvcilHayvan" xml:space="preserve"><value>Evcil Hayvan</value></data>
+  <data name="Field_Sahip" xml:space="preserve"><value>Hayvan Sahibi</value></data>
+  <data name="Vet_NoRelatedPets" xml:space="preserve"><value>Henüz randevusu olan bir hastanız bulunmadığı için aşı kaydı eklenemez.</value></data>
 </root>

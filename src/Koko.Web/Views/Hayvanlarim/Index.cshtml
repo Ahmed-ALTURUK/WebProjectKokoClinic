@@ -1,8 +1,73 @@
+@model List<EvcilHayvanKartViewModel>
+@using Koko.Web.Models.Enums
 @{
     ViewData["Title"] = L["Nav_MyPets"].Value;
+    string DefaultPhoto(EvcilHayvanTuru tur) => tur switch
+    {
+        EvcilHayvanTuru.Kopek => "/img/pet-dog.svg",
+        EvcilHayvanTuru.Kus => "/img/pet-bird.svg",
+        _ => "/img/pet-cat.svg"
+    };
 }
 
-<div class="card koko-card shadow-sm p-4 mx-auto" style="max-width: 640px;">
-    <h2 class="h4 koko-section-title mb-3">@L["Nav_MyPets"]</h2>
-    <div class="alert alert-info mb-0">@L["Panel_ComingSoon"]</div>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h2 class="h4 koko-section-title mb-0">@L["Nav_MyPets"]</h2>
+    <a asp-action="Create" class="btn koko-btn-green rounded-pill px-4">+ @L["Pets_AddButton"]</a>
 </div>
+
+@if (TempData["MemberSuccess"] is string okMsg)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @okMsg
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@L["Common_Close"]"></button>
+    </div>
+}
+
+@if (Model.Count == 0)
+{
+    <div class="card koko-card p-5 text-center">
+        <p class="text-muted mb-3">@L["Pets_Empty"]</p>
+        <div>
+            <a asp-action="Create" class="btn koko-btn-green rounded-pill px-4">+ @L["Pets_AddButton"]</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var pet in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card koko-card h-100 overflow-hidden shadow-sm">
+                    <img src="@(string.IsNullOrWhiteSpace(pet.FotografYolu) ? DefaultPhoto(pet.Tur) : pet.FotografYolu)"
+                         alt="@pet.Ad" class="w-100" style="height: 210px; object-fit: cover; background-color: #eaf4fb;" />
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                            <div>
+                                <h3 class="h5 fw-bold mb-0">@pet.Ad</h3>
+                                <div class="text-muted small">@pet.Tur.ToDisplayName(L) · @pet.Irk</div>
+                            </div>
+                            @if (pet.YaklasanAsiSayisi > 0)
+                            {
+                                <span class="badge rounded-pill text-bg-warning">
+                                    @L["Pets_UpcomingVaccineBadge"]: @pet.YaklasanAsiSayisi
+                                </span>
+                            }
+                        </div>
+
+                        <div class="small text-muted mb-3">
+                            <div><strong>@L["Field_DogumTarihi"]:</strong> @pet.DogumTarihi.ToString("yyyy-MM-dd")</div>
+                            <div><strong>@L["Field_Kilo"]:</strong> @pet.Kilo.ToString("0.##") kg</div>
+                        </div>
+
+                        <div class="d-flex gap-2 mt-auto">
+                            <a asp-action="Details" asp-route-id="@pet.Id" class="btn btn-sm btn-primary rounded-pill flex-grow-1">@L["Common_Details"]</a>
+                            <a asp-action="Edit" asp-route-id="@pet.Id" class="btn btn-sm btn-outline-primary rounded-pill">@L["Admin_Edit"]</a>
+                            <a asp-action="Delete" asp-route-id="@pet.Id" class="btn btn-sm btn-outline-danger rounded-pill">@L["Admin_Delete"]</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

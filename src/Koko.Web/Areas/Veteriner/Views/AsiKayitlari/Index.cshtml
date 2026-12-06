@@ -1,0 +1,53 @@
+@model PagedResult<AsiKaydiListeItemViewModel>
+@{
+    ViewData["Title"] = L["Admin_Vaccines"].Value;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <form method="get" class="d-flex gap-2">
+        <input type="search" name="q" value="@Model.Search" class="form-control form-control-sm" placeholder="@L["Admin_SearchPlaceholder"]" />
+        <button type="submit" class="btn btn-sm btn-primary">@L["Header_SearchButton"]</button>
+    </form>
+    <a asp-action="Create" class="btn btn-sm koko-btn-green rounded-pill px-3">+ @L["Admin_Create"]</a>
+</div>
+
+<div class="card koko-card p-3">
+    @if (Model.Items.Count == 0)
+    {
+        <div class="text-muted text-center py-4">@L["Admin_NoRecords"]</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>@L["Field_EvcilHayvan"]</th>
+                        <th>@L["Field_Sahip"]</th>
+                        <th>@L["Field_AsiAdi"]</th>
+                        <th>@L["Field_YapildigiTarih"]</th>
+                        <th>@L["Field_SonrakiDozTarihi"]</th>
+                        <th class="text-end">@L["Admin_Actions"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr class="@(item.YaklasanMi ? "table-warning" : "")">
+                            <td class="fw-semibold">@item.EvcilHayvanAd</td>
+                            <td class="small text-muted">@item.SahipAdSoyad</td>
+                            <td>@item.AsiAdi</td>
+                            <td>@item.YapildigiTarih.ToString("yyyy-MM-dd")</td>
+                            <td>@(item.SonrakiDozTarihi?.ToString("yyyy-MM-dd") ?? "—")</td>
+                            <td class="text-end text-nowrap">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">@L["Admin_Edit"]</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">@L["Admin_Delete"]</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <partial name="/Areas/Admin/Views/Shared/_Pagination.cshtml" model="Model" />
+    }
+</div>

@@ -234,4 +234,26 @@
   <data name="Admin_Published" xml:space="preserve"><value>منشور</value></data>
   <data name="Admin_Draft" xml:space="preserve"><value>مخفي</value></data>
   <data name="Admin_PetCount" xml:space="preserve"><value>عدد الحيوانات</value></data>
+  <data name="EvcilHayvanHata_Bulunamadi" xml:space="preserve"><value>لم يتم العثور على سجل الحيوان.</value></data>
+  <data name="EvcilHayvanHata_GecersizVeri" xml:space="preserve"><value>يرجى تعبئة بيانات الحيوان بشكل صحيح.</value></data>
+  <data name="EvcilHayvanHata_GelecekDogumTarihi" xml:space="preserve"><value>لا يمكن أن يكون تاريخ الميلاد في المستقبل.</value></data>
+  <data name="EvcilHayvanHata_RandevusuVarSilinemez" xml:space="preserve"><value>لا يمكن حذف هذا الحيوان لوجود مواعيد مسجلة له.</value></data>
+  <data name="Pets_AddButton" xml:space="preserve"><value>إضافة حيوان جديد</value></data>
+  <data name="Pets_Empty" xml:space="preserve"><value>لم تقم بإضافة أي حيوان أليف بعد.</value></data>
+  <data name="Pets_UpcomingVaccineBadge" xml:space="preserve"><value>لقاح قادم</value></data>
+  <data name="Pets_PhotoOptionalHint" xml:space="preserve"><value>اختياري (JPG أو PNG أو WEBP — بحد أقصى 2 ميغابايت)</value></data>
+  <data name="PetDetail_VaccinesTitle" xml:space="preserve"><value>سجل اللقاحات والجرعات القادمة</value></data>
+  <data name="PetDetail_NoVaccines" xml:space="preserve"><value>لا توجد سجلات لقاحات بعد.</value></data>
+  <data name="PetDetail_UpcomingDosesAlert" xml:space="preserve"><value>توجد جرعات لقاح قادمة:</value></data>
+  <data name="PetDetail_AppointmentsTitle" xml:space="preserve"><value>المواعيد وملاحظات الفحص</value></data>
+  <data name="PetDetail_NoAppointments" xml:space="preserve"><value>لا توجد مواعيد مسجلة لهذا الحيوان.</value></data>
+  <data name="PetDetail_ExamNoteTitle" xml:space="preserve"><value>ملاحظة الفحص الطبي</value></data>
+  <data name="AsiHata_Bulunamadi" xml:space="preserve"><value>لم يتم العثور على سجل اللقاح أو الحيوان المصرح به.</value></data>
+  <data name="AsiHata_GecersizVeri" xml:space="preserve"><value>يرجى تعبئة بيانات اللقاح بشكل صحيح.</value></data>
+  <data name="AsiHata_GelecekYapildigiTarih" xml:space="preserve"><value>لا يمكن أن يكون تاريخ إعطاء اللقاح في المستقبل.</value></data>
+  <data name="AsiHata_SonrakiDozOnceOlamaz" xml:space="preserve"><value>يجب أن يكون تاريخ الجرعة القادمة بعد تاريخ الإعطاء.</value></data>
+  <data name="Admin_Vaccines" xml:space="preserve"><value>سجلات اللقاحات</value></data>
+  <data name="Field_EvcilHayvan" xml:space="preserve"><value>الحيوان الأليف</value></data>
+  <data name="Field_Sahip" xml:space="preserve"><value>المالك</value></data>
+  <data name="Vet_NoRelatedPets" xml:space="preserve"><value>لا توجد حيوانات مرتبطة بمواعيدك بعد لإضافة سجل لقاح.</value></data>
 </root>

@@ -1,0 +1,56 @@
+@model AsiKaydiFormViewModel
+@{
+    var today = DateOnly.FromDateTime(DateTime.Today).ToString("yyyy-MM-dd");
+}
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="EvcilHayvanId" class="form-label fw-semibold"></label>
+        <select asp-for="EvcilHayvanId" class="form-select">
+            @foreach (var h in Model.Hayvanlar)
+            {
+                <option value="@h.Id">@h.Ad</option>
+            }
+        </select>
+        <span asp-validation-for="EvcilHayvanId" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="AsiAdi" class="form-label fw-semibold"></label>
+        <input asp-for="AsiAdi" class="form-control" />
+        <span asp-validation-for="AsiAdi" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="YapildigiTarih" class="form-label fw-semibold"></label>
+        <input asp-for="YapildigiTarih" type="date" max="@today"
+               value="@Model.YapildigiTarih.ToString("yyyy-MM-dd")" class="form-control" />
+        <span asp-validation-for="YapildigiTarih" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="SonrakiDozTarihi" class="form-label fw-semibold"></label>
+        <input asp-for="SonrakiDozTarihi" type="date"
+               value="@(Model.SonrakiDozTarihi?.ToString("yyyy-MM-dd") ?? "")" class="form-control" />
+        <span asp-validation-for="SonrakiDozTarihi" class="text-danger small"></span>
+    </div>
+
+    @if (Model.Veterinerler.Count > 0)
+    {
+        <div class="col-md-4">
+            <label asp-for="VeterinerId" class="form-label fw-semibold"></label>
+            <select asp-for="VeterinerId" class="form-select">
+                <option value="">—</option>
+                @foreach (var v in Model.Veterinerler)
+                {
+                    <option value="@v.Id">@v.Ad</option>
+                }
+            </select>
+        </div>
+    }
+
+    <div class="col-12">
+        <label asp-for="Notlar" class="form-label fw-semibold"></label>
+        <textarea asp-for="Notlar" rows="3" class="form-control"></textarea>
+        <span asp-validation-for="Notlar" class="text-danger small"></span>
+    </div>
+</div>

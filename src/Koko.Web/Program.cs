@@ -29,6 +29,10 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<AppDbContext>();
 
+// Current user abstraction (used by all Services across MVC, API, and MCP)
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUser, HttpContextCurrentUser>();
+
 // Public read, contact, file upload & admin dashboard services
 builder.Services.AddScoped<IKlinikOkumaService, KlinikOkumaService>();
 builder.Services.AddScoped<IIletisimService, IletisimService>();
@@ -40,6 +44,8 @@ builder.Services.AddScoped<IKlinikAyarService, KlinikAyarService>();
 builder.Services.AddScoped<IVeterinerService, VeterinerService>();
 builder.Services.AddScoped<IVeterinerMusaitlikService, VeterinerMusaitlikService>();
 builder.Services.AddScoped<IIcerikYonetimService, IcerikYonetimService>();
+builder.Services.AddScoped<IEvcilHayvanService, EvcilHayvanService>();
+builder.Services.AddScoped<IAsiKaydiService, AsiKaydiService>();
 
 // Localization: texts come from Localization/Resources/SharedResource*.resx
 builder.Services.AddLocalization(options => options.ResourcesPath = "Localization/Resources");

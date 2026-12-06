@@ -69,6 +69,8 @@
                 <div class="koko-admin-group mt-2">@L["Admin_MenuUsers"]</div>
                 <a class="nav-link koko-admin-link @(currentController == "Uyeler" ? "active" : "")"
                    asp-area="Admin" asp-controller="Uyeler" asp-action="Index">@L["Admin_Members"]</a>
+                <a class="nav-link koko-admin-link @(currentController == "AsiKayitlari" ? "active" : "")"
+                   asp-area="Admin" asp-controller="AsiKayitlari" asp-action="Index">@L["Admin_Vaccines"]</a>
             </nav>
 
             <div class="pt-3 border-top border-light border-opacity-25">
@@ -145,6 +147,7 @@
             <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="GaleriFotolar" asp-action="Index">@L["Nav_Gallery"]</a>
             <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="IletisimMesajlari" asp-action="Index">@L["Admin_Messages"]</a>
             <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="Uyeler" asp-action="Index">@L["Admin_Members"]</a>
+            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="AsiKayitlari" asp-action="Index">@L["Admin_Vaccines"]</a>
             <hr class="border-light border-opacity-25" />
             <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-sm btn-light rounded-pill fw-semibold">@L["Admin_BackToSite"]</a>
         </div>

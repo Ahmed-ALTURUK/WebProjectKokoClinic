@@ -71,7 +71,17 @@ public class IndexModel : PageModel
         user.AdSoyad = Input.AdSoyad.Trim();
         user.Telefon = string.IsNullOrWhiteSpace(Input.Telefon) ? null : Input.Telefon.Trim();
 
-        await _userManager.UpdateAsync(user);
+        var updateResult = await _userManager.UpdateAsync(user);
+        if (!updateResult.Succeeded)
+        {
+            foreach (var error in updateResult.Errors)
+            {
+                ModelState.AddModelError(string.Empty, error.Description);
+            }
+            Eposta = user.Email ?? string.Empty;
+            return Page();
+        }
+
         await _signInManager.RefreshSignInAsync(user);
 
         TempData["ProfilGuncellendi"] = true;

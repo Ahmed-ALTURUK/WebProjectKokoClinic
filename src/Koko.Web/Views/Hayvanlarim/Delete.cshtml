@@ -1,0 +1,19 @@
+@model EvcilHayvanKartViewModel
+@{
+    ViewData["Title"] = L["Admin_DeleteConfirmTitle"].Value;
+}
+
+<div class="card koko-card p-4 mx-auto" style="max-width: 560px;">
+    @if (TempData["MemberError"] is string errMsg)
+    {
+        <div class="alert alert-danger small">@errMsg</div>
+    }
+
+    <p class="fw-semibold mb-2">@L["Admin_DeleteConfirmPrompt"]</p>
+    <p class="mb-3"><strong>@Model.Ad</strong> (@Model.Tur.ToDisplayName(L) · @Model.Irk)</p>
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger rounded-pill px-4">@L["Admin_Delete"]</button>
+        <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">@L["Admin_Cancel"]</a>
+    </form>
+</div>

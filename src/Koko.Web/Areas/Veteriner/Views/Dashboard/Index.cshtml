@@ -1,15 +1,12 @@
-@using Koko.Web
-@using Koko.Web.Models
-@using Koko.Web.Localization
-@using Microsoft.Extensions.Localization
-@inject IStringLocalizer<SharedResource> L
-@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @{
-    Layout = "/Views/Shared/_Layout.cshtml";
     ViewData["Title"] = L["Nav_VetPanel"].Value;
 }
 
-<div class="card koko-card shadow-sm p-4 mx-auto" style="max-width: 640px;">
-    <h2 class="h4 koko-section-title mb-3">@L["Nav_VetPanel"]</h2>
-    <div class="alert alert-info mb-0">@L["Panel_ComingSoon"]</div>
+<div class="card koko-card p-4" style="max-width: 640px;">
+    <h2 class="h5 fw-bold mb-3" style="color: var(--koko-dark);">@L["Nav_VetPanel"]</h2>
+    <p class="text-muted mb-3">@L["Panel_ComingSoon"]</p>
+    <div>
+        <a asp-area="Veteriner" asp-controller="AsiKayitlari" asp-action="Index"
+           class="btn koko-btn-green rounded-pill px-4">@L["Admin_Vaccines"]</a>
+    </div>
 </div>

@@ -1,0 +1,20 @@
+@model AsiKaydiFormViewModel
+@{
+    ViewData["Title"] = $"{L["Admin_Vaccines"]} — {L["Admin_Edit"]}";
+}
+
+<div class="card koko-card p-4" style="max-width: 760px;">
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post" novalidate>
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+        <input type="hidden" asp-for="Id" />
+        <partial name="_AsiFormFields" model="Model" />
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-primary rounded-pill px-4">@L["Admin_Save"]</button>
+            <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">@L["Admin_Cancel"]</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,16 +1,16 @@
 # KOKO — Progress
 
 ## Current status
-- Current day: Day 4 — Admin panel (Done) — next: Day 5
-- Last updated: 2026-12-06 by Antigravity
-- Build: OK (0 warnings) · Tests: 31/31 · Last migration: DomainModel
+- Current day: Day 5 — Pets, vaccines, ownership (Done)
+- Last updated: 2026-12-07 by Antigravity
+- Build: OK (0 warnings) · Tests: 38/38 · Last migration: DomainModel
 
 ## Day checklist
 - [x] Day 1 — Foundation
 - [x] Day 2 — Data model & seed
 - [x] Day 3 — Design & public pages
 - [x] Day 4 — Admin panel
-- [ ] Day 5 — Pets, vaccines, ownership
+- [x] Day 5 — Pets, vaccines, ownership
 - [ ] Day 6 — Appointment service & booking
 - [ ] Day 7 — Vet panel & approval workflow
 - [ ] Day 8 — REST API & tokens
@@ -105,9 +105,23 @@
 - How to test: log in as Admin (`g231210551@sakarya.edu.tr` / `sau`) -> open `/Admin`; log in as `uye1@koko.local` -> `/Admin` shows AccessDenied.
 - Suggested commit message(s): `Yönetim paneli ve tüm yönetim CRUD işlemleri`
 
+### Day 5 — Pets, vaccines, ownership — 2026-12-07 (Done)
+- Done:
+  - Step 1: Implemented `Services/ICurrentUser.cs` and `Services/HttpContextCurrentUser.cs` (registered as Scoped with `AddHttpContextAccessor` in `Program.cs`). Reads `UserId`, `IsAuthenticated`, `IsAdmin`, `IsVeteriner`, `IsUye` from `HttpContext.User` claims and looks up `VeterinerId` asynchronously via `GetVeterinerIdAsync()` at most once per HTTP request (cached on the scoped instance). Added 2 unit tests in `tests/Koko.Tests/CurrentUserTests.cs`.
+  - Step 2: Built `Models/Enums/EvcilHayvanHata.cs`, `ViewModels/EvcilHayvanViewModels.cs`, `Services/IEvcilHayvanService.cs`, `Services/EvcilHayvanService.cs`, `Controllers/HayvanlarimController.cs` (`[Authorize(Roles = Roles.Uye)]`), and `Views/Hayvanlarim/` (`Index`, `Create`, `Edit`, `_PetFormFields`, `Delete`). Every query enforces `SahipId == _currentUser.UserId` (wrong/other user's id returns `404 NotFound`); validates `DogumTarihi <= today` and `Kilo` 0.01–200; supports optional photo upload/replace/delete via `FileUploadService`; blocks deletion cleanly if the pet has appointments. Synced 8 new keys across `SharedResource(.en/.ar).resx` (236 keys total).
+  - Step 3: Added `GetDetayAsync(int id)` to `IEvcilHayvanService` / `EvcilHayvanService` (filtered by `SahipId == _currentUser.UserId`, `AsNoTracking()` + `Select` projection), `HayvanlarimController.Details(int id)`, and `Views/Hayvanlarim/Details.cshtml` showing pet info, upcoming vaccine doses alert (`SonrakiDozTarihi >= today` highlighted), full vaccine history, appointments with localized status badges, rejection reason, and read-only `MuayeneNotu`. Synced 6 new keys across `SharedResource(.en/.ar).resx` (242 keys total).
+  - Step 4: Built `Models/Enums/AsiHata.cs`, `ViewModels/AsiKaydiViewModels.cs`, `Services/IAsiKaydiService.cs`, `Services/AsiKaydiService.cs` (Admin manages any pet; Veteriner only pets with `>= 1` appointment with that vet and auto-assigns `VeterinerId`; Owners read-only via `GetHayvanAsilariAsync`; validates `YapildigiTarih <= today` and `SonrakiDozTarihi > YapildigiTarih`). Added Admin vaccine CRUD (`Areas/Admin/Controllers/AsiKayitlariController.cs`, `Areas/Admin/Views/AsiKayitlari/`, sidebar link in `_AdminLayout.cshtml`) and `Areas/Veteriner` sidebar layout (`_VeterinerLayout.cshtml`, `_ViewStart.cshtml`, `_ViewImports.cshtml`, updated `Dashboard/Index.cshtml`) + vet vaccine CRUD (`Areas/Veteriner/Controllers/AsiKayitlariController.cs`, `Areas/Veteriner/Views/AsiKayitlari/`). Synced 8 new keys across `SharedResource(.en/.ar).resx` (250 keys total).
+  - Step 5: Verified Member Profile page (`Areas/Identity/Pages/Account/Manage/Index.cshtml` & `Index.cshtml.cs`) for editing `AdSoyad` (required, max 100) and `Telefon` (max 20) with localized client + server validation; hardened `OnPostAsync` to check `UpdateAsync` result and surface any Identity errors in `ModelState`.
+  - Step 6: Added 5 unit tests in `tests/Koko.Tests/OwnershipAndVaccineTests.cs` covering member pet ownership isolation, future birth date & appointment-delete guard, vet vaccine patient scope & auto-assigned `VeterinerId`, owner read-only vaccine isolation, and vaccine date rules (`YapildigiTarih <= today`, `SonrakiDozTarihi > YapildigiTarih`, nullable `SonrakiDozTarihi`).
+- Not done: nothing in Day 5.
+- Verification (end of day): build OK (0 warnings, 0 errors), tests 38/38, `dotnet ef database update` OK (`DomainModel`), live check verified `uye1` `/Hayvanlarim` = 200, `/Hayvanlarim/Details/1` (`Pamuk`) = 200, `/Hayvanlarim/Details/3` (`Maviş`) = 404, `vet1` `/Veteriner/AsiKayitlari` = 200 (scoped), `vet3` `/Veteriner/AsiKayitlari/Edit/1` = 404, `uye1` `/Veteriner/AsiKayitlari` -> `AccessDenied`, `/Identity/Account/Manage` GET+POST verified.
+- Decisions: `GetVeterinerIdAsync()` is async to obey Rule 6 ("Async EF everywhere") and caches per scoped request so repeated service calls never re-query `Veterinerler`.
+- How to test: `dotnet test Koko.sln` · log in as `uye1@koko.local` / `sau` -> `/Hayvanlarim` & try `/Hayvanlarim/Details/3` (404); log in as `vet1@koko.local` -> `/Veteriner/AsiKayitlari`.
+- Suggested commit message(s): `Evcil hayvan ve aşı kayıtları, sahiplik kontrolleri`
+
 ## Key locations
-- Business rules: `Models/Result.cs` (`Result`, `Result<T>`), `Services/KlinikOkumaService.cs`, `Services/IletisimService.cs`, `Services/FileUploadService.cs`, `Services/AdminDashboardService.cs`, `Services/ClinicAdminServices.cs`, `Services/VeterinerService.cs`, `Services/VeterinerMusaitlikService.cs`, `Services/IcerikYonetimService.cs`; entities/configs in `Models/Entities/` & `Data/Configurations/`; ER diagram in `docs/ER.md`
-- Auth/ownership: Identity in `src/Koko.Web/Program.cs`; custom localized Identity pages in `Areas/Identity/Pages/Account/` (`Register` assigns `Roles.Uye`); roles in `Models/Roles.cs`; seeding in `Data/Seed/DbSeeder.cs`
+- Business rules: `Models/Result.cs` (`Result`, `Result<T>`), `Services/KlinikOkumaService.cs`, `Services/IletisimService.cs`, `Services/FileUploadService.cs`, `Services/AdminDashboardService.cs`, `Services/ClinicAdminServices.cs`, `Services/VeterinerService.cs`, `Services/VeterinerMusaitlikService.cs`, `Services/IcerikYonetimService.cs`, `Services/EvcilHayvanService.cs`, `Services/AsiKaydiService.cs`; entities/configs in `Models/Entities/` & `Data/Configurations/`; ER diagram in `docs/ER.md`
+- Auth/ownership: `Services/ICurrentUser.cs` + `HttpContextCurrentUser.cs`; Identity in `src/Koko.Web/Program.cs`; custom localized Identity pages in `Areas/Identity/Pages/Account/` (`Register` assigns `Roles.Uye`); roles in `Models/Roles.cs`; seeding in `Data/Seed/DbSeeder.cs`
 - API: —
 - MCP: —
 - Localization: `src/Koko.Web/Localization/` (SharedResource, AppCultures, EnumExtensions, binder) + `Localization/Resources/*.resx`; `Controllers/LanguageController.cs`
@@ -118,5 +132,5 @@
 - (Resolved 2026-12-06: Node.js installed; LocalDB works via full path; Day 1 committed as `31d7f96`; Day 2 committed as `ac50df7`; `Seed:AdminEmail` updated to `g231210551@sakarya.edu.tr`.)
 
 ## Next steps
-1. Start Day 5 — Pets, vaccines, ownership (`ICurrentUser` from HttpContext claims; `EvcilHayvanService` + member "Hayvanlarım" CRUD with ownership filtering -> 404 on wrong id; pet detail page with upcoming vaccines/appointments/notes; `AsiKaydiService` + Admin & `Veteriner` area vaccine pages; ownership & date-validation tests).
+1. Day 6 — Appointment service & booking (`RandevuService` with all booking rules & 15-min slot calculator, member booking flow `/Randevu/Al` + `/Randevularim`, comprehensive appointment unit tests).
 2. Later: localize built-in model-binding error messages (e.g. "value is invalid") — not covered yet.
