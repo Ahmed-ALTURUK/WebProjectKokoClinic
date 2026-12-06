@@ -1,9 +1,9 @@
 # KOKO — Progress
 
 ## Current status
-- Current day: Day 7 — Vet panel & approval workflow (Done)
+- Current day: Day 8 — REST API & tokens (Done)
 - Last updated: 2026-12-07 by Antigravity
-- Build: OK (0 warnings) · Tests: 54/54 · Last migration: DomainModel
+- Build: OK (0 warnings) · Tests: 58/58 · Last migration: DomainModel
 
 ## Day checklist
 - [x] Day 1 — Foundation
@@ -13,7 +13,7 @@
 - [x] Day 5 — Pets, vaccines, ownership
 - [x] Day 6 — Appointment service & booking
 - [x] Day 7 — Vet panel & approval workflow
-- [ ] Day 8 — REST API & tokens
+- [x] Day 8 — REST API & tokens
 - [ ] Day 9 — MCP server
 - [ ] Day 10 — Hardening & report
 
@@ -142,10 +142,26 @@
 - Verification (end of day): build OK (0 warnings, 0 errors, Release), tests 54/54, `dotnet ef database update` OK (`DomainModel`), full live lifecycle verified cleanly.
 - Suggested commit message(s): `Onay/ret akışı` · `Hekim paneli ve muayene notları` · `Yönetim randevu yönetimi`
 
+### Day 8 — REST API & tokens — 2026-12-07 (Done)
+- Done:
+  - Step 1: Built personal access token service & profile page (`ViewModels/ErisimAnahtariViewModels.cs`, `Services/IKisiselErisimAnahtariService.cs`, `Services/KisiselErisimAnahtariService.cs`, registered in `Program.cs`, `Areas/Identity/Pages/Account/Manage/Tokens.cshtml` & `.cshtml.cs`, tab navigation added to `Manage/Index.cshtml`). Generates `"koko_" + 32 random bytes base64url` (48 chars), stores ONLY SHA-256 hex hash + 8-char prefix (`Onek`), shows plain token once via `TempData` with Copy button, lists tokens, and revokes (`IptalMi = true`). Synced 13 new keys across `SharedResource(.en/.ar).resx` (306 keys total).
+  - Step 2: Implemented `Authentication/KokoTokenAuthenticationHandler.cs` (`KokoToken` scheme reading `Authorization: Bearer koko_...`, mapping to `ApplicationUser` + Identity roles, updating `SonKullanimTarihi`, returning 401/403 JSON `ProblemDetails` with `Response.HasStarted` guard for multi-scheme challenges). Registered `KokoToken` + `ApiAccess` policy (Cookie OR `KokoToken`) and updated `ConfigureApplicationCookie` in `Program.cs` so `/api/*` and `/mcp/*` ALWAYS return 401/403 JSON and never redirect to the HTML login page.
+  - Step 3: Built REST API endpoints A–D (`Dtos/ApiDtos.cs`, `Services/IRaporService.cs`, `Services/RaporService.cs` registered in `Program.cs`, `Api/VeterinerlerApiController.cs`, `Api/HayvanlarApiController.cs`, `Api/RaporlarApiController.cs`):
+    - A) `GET /api/veterinerler?uzmanlik=&hizmetId=` (public, 200 DTO list)
+    - B) `GET /api/veterinerler/uygun?hizmetId=&tarih=yyyy-MM-dd` (200 free slots via `IRandevuService`, 400 invalid params, 404 unknown/inactive service)
+    - C) `GET /api/hayvanlar/{id}/asilar` (`ApiAccess`, 200 `{ gecmis[], yaklasan[] }`, 401 no auth, 404 unknown or unauthorized pet)
+    - D) `GET /api/raporlar/hizmetler?baslangic=&bitis=` (`ApiAccess` + `Admin`, LINQ `GroupBy` counting ONLY `Onaylandi` + `Tamamlandi`, 401/403/400/200)
+  - Step 4: Built Endpoint E (`Api/RandevularApiController.cs` + `GetRandevuDetayYetkiliAsync` in `IRandevuService`/`RandevuService`): `POST /api/randevular` (`Uye`, returns `201 Created` + `Location` + `RandevuDetayDto`; `400` validation/rule failure; `404` unknown/foreign pet; `409 Conflict` with `ProblemDetails` + `errorCode` on vet/pet overlap) and `GET /api/randevular/{id}` (owner / appointment's vet / Admin; `404` otherwise).
+  - Step 5: Configured OpenAPI document (`/openapi/v1.json`) with Bearer (`koko_token`) security scheme and Swagger UI at `/api-docs` in `Program.cs`. Created `src/Koko.Web/Koko.http` with sample requests for every endpoint (placeholder token variables only).
+  - Step 6: Added 4 tests in `tests/Koko.Tests/ApiAndReportTests.cs` verifying revenue report status filter (`Onaylandi`+`Tamamlandi` only) & date range, `404` on another user's pet vaccines, `201` on create & `409` on conflict, and SHA-256 token hashing/usage/revocation.
+- Not done: nothing in Day 8.
+- Verification (end of day): build OK (0 warnings, 0 errors, Release), tests 58/58, `dotnet ef database update` OK (`DomainModel`), all 5 API endpoints + Swagger UI (`/api-docs`) + Bearer token auth + 401/403/400/404/409/201 verified live.
+- Suggested commit message(s): `Kişisel erişim anahtarı ve kimlik doğrulama` · `REST API uçları, DTO'lar, Swagger UI ve testler`
+
 ## Key locations
-- Business rules: `Models/Result.cs` (`Result`, `Result<T>`), `Services/KlinikOkumaService.cs`, `Services/IletisimService.cs`, `Services/FileUploadService.cs`, `Services/AdminDashboardService.cs`, `Services/ClinicAdminServices.cs`, `Services/VeterinerService.cs`, `Services/VeterinerMusaitlikService.cs`, `Services/IcerikYonetimService.cs`, `Services/EvcilHayvanService.cs`, `Services/AsiKaydiService.cs`, `Services/RandevuService.cs`, `Services/MuayeneNotuService.cs`; entities/configs in `Models/Entities/` & `Data/Configurations/`; ER diagram in `docs/ER.md`
-- Auth/ownership: `Services/ICurrentUser.cs` + `HttpContextCurrentUser.cs`; Identity in `src/Koko.Web/Program.cs`; custom localized Identity pages in `Areas/Identity/Pages/Account/` (`Register` assigns `Roles.Uye`); roles in `Models/Roles.cs`; seeding in `Data/Seed/DbSeeder.cs`
-- API: —
+- Business rules: `Models/Result.cs` (`Result`, `Result<T>`), `Services/KlinikOkumaService.cs`, `Services/IletisimService.cs`, `Services/FileUploadService.cs`, `Services/AdminDashboardService.cs`, `Services/ClinicAdminServices.cs`, `Services/VeterinerService.cs`, `Services/VeterinerMusaitlikService.cs`, `Services/IcerikYonetimService.cs`, `Services/EvcilHayvanService.cs`, `Services/AsiKaydiService.cs`, `Services/RandevuService.cs`, `Services/MuayeneNotuService.cs`, `Services/KisiselErisimAnahtariService.cs`, `Services/RaporService.cs`; entities/configs in `Models/Entities/` & `Data/Configurations/`; ER diagram in `docs/ER.md`
+- Auth/ownership: `Services/ICurrentUser.cs` + `HttpContextCurrentUser.cs`; `Authentication/KokoTokenAuthenticationHandler.cs` (`KokoToken` + `ApiAccess`); Identity in `src/Koko.Web/Program.cs`; custom localized Identity pages in `Areas/Identity/Pages/Account/` (`Register`, `Manage/Index`, `Manage/Tokens`); roles in `Models/Roles.cs`; seeding in `Data/Seed/DbSeeder.cs`
+- API: `src/Koko.Web/Api/` (`VeterinerlerApiController`, `HayvanlarApiController`, `RaporlarApiController`, `RandevularApiController`), `Dtos/ApiDtos.cs`, OpenAPI `/openapi/v1.json`, Swagger UI `/api-docs`, `src/Koko.Web/Koko.http`
 - MCP: —
 - Localization: `src/Koko.Web/Localization/` (SharedResource, AppCultures, EnumExtensions, binder) + `Localization/Resources/*.resx`; `Controllers/LanguageController.cs`
 - Seed data: `src/Koko.Web/Data/Seed/DbSeeder.cs` (roles, admin, clinic info/hours, 5 services, 4 specialties, 3 vets, 2 members, 3 pets, vaccines, 6 appointments + exam note, blog/FAQ/testimonials/gallery; passwords in `appsettings.json` `Seed:*`)
@@ -155,5 +171,5 @@
 - (Resolved 2026-12-06: Node.js installed; LocalDB works via full path; Day 1 committed as `31d7f96`; Day 2 committed as `ac50df7`; `Seed:AdminEmail` updated to `g231210551@sakarya.edu.tr`.)
 
 ## Next steps
-1. Day 8 — REST API & personal access tokens (`Erişim Anahtarlarım` SHA-256 tokens, `KokoToken` auth handler + `ApiAccess` policy returning 401/403 JSON, 5 REST API endpoints under `/api` returning DTOs + Swagger UI + API tests).
+1. Day 9 — MCP Server (`ModelContextProtocol.AspNetCore` HTTP transport at `/mcp`, protected by `KokoToken` scheme only; thin MCP tools in `Mcp/` calling the SAME services; MCP tests & setup docs).
 2. Later: localize built-in model-binding error messages (e.g. "value is invalid") — not covered yet.

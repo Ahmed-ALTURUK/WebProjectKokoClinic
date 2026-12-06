@@ -299,4 +299,17 @@
   <data name="MuayeneNotuHata_SadeceTamamlananRandevu" xml:space="preserve"><value>Examination notes can only be created or edited for completed appointments.</value></data>
   <data name="MuayeneNotuHata_GecersizVeri" xml:space="preserve"><value>Please fill out findings, diagnosis, and treatment fields.</value></data>
   <data name="Admin_Appointments" xml:space="preserve"><value>Appointments</value></data>
+  <data name="Tokens_Title" xml:space="preserve"><value>My Access Tokens</value></data>
+  <data name="Tokens_Subtitle" xml:space="preserve"><value>Create personal access tokens for REST API and MCP clients.</value></data>
+  <data name="Tokens_NamePlaceholder" xml:space="preserve"><value>e.g. VS Code MCP or Swagger Test</value></data>
+  <data name="Tokens_CreateButton" xml:space="preserve"><value>Create New Token</value></data>
+  <data name="Tokens_OnceWarning" xml:space="preserve"><value>This token is shown only once. Copy it somewhere safe now; it cannot be viewed again.</value></data>
+  <data name="Tokens_CopyButton" xml:space="preserve"><value>Copy</value></data>
+  <data name="Tokens_Copied" xml:space="preserve"><value>Copied!</value></data>
+  <data name="Tokens_Prefix" xml:space="preserve"><value>Prefix</value></data>
+  <data name="Tokens_CreatedAt" xml:space="preserve"><value>Created</value></data>
+  <data name="Tokens_LastUsed" xml:space="preserve"><value>Last Used</value></data>
+  <data name="Tokens_Revoke" xml:space="preserve"><value>Revoke</value></data>
+  <data name="Tokens_Revoked" xml:space="preserve"><value>Revoked</value></data>
+  <data name="Tokens_RevokedSuccess" xml:space="preserve"><value>Access token has been revoked.</value></data>
 </root>

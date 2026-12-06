@@ -299,4 +299,17 @@
   <data name="MuayeneNotuHata_SadeceTamamlananRandevu" xml:space="preserve"><value>يمكن إضافة أو تعديل ملاحظة الفحص للمواعيد المكتملة فقط.</value></data>
   <data name="MuayeneNotuHata_GecersizVeri" xml:space="preserve"><value>يرجى تعبئة حقول النتائج والتشخيص والعلاج.</value></data>
   <data name="Admin_Appointments" xml:space="preserve"><value>المواعيد</value></data>
+  <data name="Tokens_Title" xml:space="preserve"><value>مفاتيح الوصول الخاصة بي</value></data>
+  <data name="Tokens_Subtitle" xml:space="preserve"><value>يمكنك إنشاء مفاتيح وصول شخصية لاستخدامها مع REST API وعملاء MCP.</value></data>
+  <data name="Tokens_NamePlaceholder" xml:space="preserve"><value>مثال: VS Code MCP أو Swagger</value></data>
+  <data name="Tokens_CreateButton" xml:space="preserve"><value>إنشاء مفتاح جديد</value></data>
+  <data name="Tokens_OnceWarning" xml:space="preserve"><value>يظهر هذا المفتاح مرة واحدة فقط. يرجى نسخه الآن في مكان آمن ولن يمكن عرضه مجدداً.</value></data>
+  <data name="Tokens_CopyButton" xml:space="preserve"><value>نسخ</value></data>
+  <data name="Tokens_Copied" xml:space="preserve"><value>تم النسخ!</value></data>
+  <data name="Tokens_Prefix" xml:space="preserve"><value>البادئة</value></data>
+  <data name="Tokens_CreatedAt" xml:space="preserve"><value>تاريخ الإنشاء</value></data>
+  <data name="Tokens_LastUsed" xml:space="preserve"><value>آخر استخدام</value></data>
+  <data name="Tokens_Revoke" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Tokens_Revoked" xml:space="preserve"><value>ملغي</value></data>
+  <data name="Tokens_RevokedSuccess" xml:space="preserve"><value>تم إلغاء مفتاح الوصول بنجاح.</value></data>
 </root>

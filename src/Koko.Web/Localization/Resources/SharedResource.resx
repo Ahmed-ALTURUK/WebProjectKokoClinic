@@ -299,4 +299,17 @@
   <data name="MuayeneNotuHata_SadeceTamamlananRandevu" xml:space="preserve"><value>Muayene notu yalnızca tamamlanan randevular için eklenebilir veya düzenlenebilir.</value></data>
   <data name="MuayeneNotuHata_GecersizVeri" xml:space="preserve"><value>Lütfen bulgular, tanı ve tedavi alanlarını doldurunuz.</value></data>
   <data name="Admin_Appointments" xml:space="preserve"><value>Randevular</value></data>
+  <data name="Tokens_Title" xml:space="preserve"><value>Erişim Anahtarlarım</value></data>
+  <data name="Tokens_Subtitle" xml:space="preserve"><value>REST API ve MCP istemcileri için kişisel erişim anahtarı oluşturabilirsiniz.</value></data>
+  <data name="Tokens_NamePlaceholder" xml:space="preserve"><value>Örn: VS Code MCP veya Swagger Test</value></data>
+  <data name="Tokens_CreateButton" xml:space="preserve"><value>Yeni Anahtar Oluştur</value></data>
+  <data name="Tokens_OnceWarning" xml:space="preserve"><value>Bu anahtar yalnızca bir kez gösterilir. Lütfen şimdi güvenli bir yere kopyalayın; tekrar görüntülenemez.</value></data>
+  <data name="Tokens_CopyButton" xml:space="preserve"><value>Kopyala</value></data>
+  <data name="Tokens_Copied" xml:space="preserve"><value>Kopyalandı!</value></data>
+  <data name="Tokens_Prefix" xml:space="preserve"><value>Önek</value></data>
+  <data name="Tokens_CreatedAt" xml:space="preserve"><value>Oluşturma</value></data>
+  <data name="Tokens_LastUsed" xml:space="preserve"><value>Son Kullanım</value></data>
+  <data name="Tokens_Revoke" xml:space="preserve"><value>İptal Et</value></data>
+  <data name="Tokens_Revoked" xml:space="preserve"><value>İptal Edildi</value></data>
+  <data name="Tokens_RevokedSuccess" xml:space="preserve"><value>Erişim anahtarı iptal edildi.</value></data>
 </root>

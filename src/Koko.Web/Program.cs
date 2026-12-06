@@ -1,12 +1,16 @@
+using Koko.Web.Authentication;
 using Koko.Web.Data;
 using Koko.Web.Data.Seed;
 using Koko.Web;
 using Koko.Web.Localization;
 using Koko.Web.Services;
 using Koko.Web.Models.Entities;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -29,6 +33,61 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<AppDbContext>();
 
+// API and MCP endpoints must return 401/403 JSON (ProblemDetails), never redirect to the HTML login page.
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.Events.OnRedirectToLogin = async ctx =>
+    {
+        if (ctx.Request.Path.StartsWithSegments("/api") || ctx.Request.Path.StartsWithSegments("/mcp"))
+        {
+            if (ctx.Response.HasStarted) return;
+            ctx.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            ctx.Response.Headers.WWWAuthenticate = "Bearer realm=\"KokoApi\"";
+            await ctx.Response.WriteAsJsonAsync(new ProblemDetails
+            {
+                Status = StatusCodes.Status401Unauthorized,
+                Title = "Unauthorized",
+                Detail = "Authentication is required."
+            });
+            return;
+        }
+        ctx.Response.Redirect(ctx.RedirectUri);
+    };
+
+    options.Events.OnRedirectToAccessDenied = async ctx =>
+    {
+        if (ctx.Request.Path.StartsWithSegments("/api") || ctx.Request.Path.StartsWithSegments("/mcp"))
+        {
+            if (ctx.Response.HasStarted) return;
+            ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
+            await ctx.Response.WriteAsJsonAsync(new ProblemDetails
+            {
+                Status = StatusCodes.Status403Forbidden,
+                Title = "Forbidden",
+                Detail = "You do not have permission to access this resource."
+            });
+            return;
+        }
+        ctx.Response.Redirect(ctx.RedirectUri);
+    };
+});
+
+// Personal access token authentication ("Authorization: Bearer koko_...") + ApiAccess policy (Cookie OR KokoToken).
+builder.Services.AddAuthentication()
+    .AddScheme<AuthenticationSchemeOptions, KokoTokenAuthenticationHandler>(
+        KokoTokenAuthenticationDefaults.AuthenticationScheme, _ => { });
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy(KokoTokenAuthenticationDefaults.ApiAccessPolicy, policy =>
+    {
+        policy.AddAuthenticationSchemes(
+            IdentityConstants.ApplicationScheme,
+            KokoTokenAuthenticationDefaults.AuthenticationScheme);
+        policy.RequireAuthenticatedUser();
+    });
+});
+
 // Current user abstraction (used by all Services across MVC, API, and MCP)
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ICurrentUser, HttpContextCurrentUser>();
@@ -49,6 +108,8 @@ builder.Services.AddScoped<IEvcilHayvanService, EvcilHayvanService>();
 builder.Services.AddScoped<IAsiKaydiService, AsiKaydiService>();
 builder.Services.AddScoped<IRandevuService, RandevuService>();
 builder.Services.AddScoped<IMuayeneNotuService, MuayeneNotuService>();
+builder.Services.AddScoped<IKisiselErisimAnahtariService, KisiselErisimAnahtariService>();
+builder.Services.AddScoped<IRaporService, RaporService>();
 
 // Localization: texts come from Localization/Resources/SharedResource*.resx
 builder.Services.AddLocalization(options => options.ResourcesPath = "Localization/Resources");
@@ -64,6 +125,35 @@ builder.Services.AddControllersWithViews(options =>
     .AddDataAnnotationsLocalization(options =>
         options.DataAnnotationLocalizerProvider = (type, factory) => factory.Create(typeof(SharedResource)));
 builder.Services.AddRazorPages(); // needed for the Identity UI pages
+
+// OpenAPI document (/openapi/v1.json) + Bearer koko_ security scheme for Swagger UI (/api-docs)
+builder.Services.AddOpenApi(options =>
+{
+    options.AddDocumentTransformer((document, context, ct) =>
+    {
+        document.Info.Title = "KOKO Veteriner Kliniği REST API";
+        document.Info.Version = "v1";
+        document.Info.Description = "KOKO Veteriner Kliniği randevu, hekim, aşı ve raporlama API uçları.";
+
+        document.Components ??= new OpenApiComponents();
+        document.Components.SecuritySchemes ??= new Dictionary<string, IOpenApiSecurityScheme>();
+        document.Components.SecuritySchemes["Bearer"] = new OpenApiSecurityScheme
+        {
+            Type = SecuritySchemeType.Http,
+            Scheme = "bearer",
+            BearerFormat = "koko_token",
+            Description = "Kişisel erişim anahtarınızı girin (koko_...)."
+        };
+
+        document.Security ??= new List<OpenApiSecurityRequirement>();
+        document.Security.Add(new OpenApiSecurityRequirement
+        {
+            [new OpenApiSecuritySchemeReference("Bearer", document)] = new List<string>()
+        });
+
+        return Task.CompletedTask;
+    });
+});
 
 var app = builder.Build();
 
@@ -96,6 +186,13 @@ app.UseRouting();
 
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.MapOpenApi();
+app.UseSwaggerUI(options =>
+{
+    options.RoutePrefix = "api-docs";
+    options.SwaggerEndpoint("/openapi/v1.json", "KOKO Veteriner Kliniği API v1");
+});
 
 app.MapStaticAssets();
 

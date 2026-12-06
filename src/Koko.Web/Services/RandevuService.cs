@@ -790,6 +790,58 @@ public class RandevuService : IRandevuService
             .FirstOrDefaultAsync();
     }
 
+    public async Task<RandevuDetayDto?> GetRandevuDetayYetkiliAsync(int id)
+    {
+        if (!_currentUser.IsAuthenticated)
+        {
+            return null;
+        }
+
+        var query = _db.Randevular.AsNoTracking().Where(r => r.Id == id);
+
+        if (_currentUser.IsAdmin)
+        {
+            // Admin can read any appointment.
+        }
+        else if (_currentUser.IsVeteriner)
+        {
+            var vetId = await _currentUser.GetVeterinerIdAsync();
+            if (!vetId.HasValue) return null;
+            query = query.Where(r => r.VeterinerId == vetId.Value);
+        }
+        else
+        {
+            query = query.Where(r => r.EvcilHayvan!.SahipId == _currentUser.UserId);
+        }
+
+        return await query
+            .Select(r => new RandevuDetayDto
+            {
+                Id = r.Id,
+                EvcilHayvanId = r.EvcilHayvanId,
+                EvcilHayvanAd = r.EvcilHayvan!.Ad,
+                HizmetId = r.HizmetId,
+                HizmetAd = r.Hizmet!.Ad,
+                VeterinerId = r.VeterinerId,
+                VeterinerAdSoyad = r.Veteriner!.AdSoyad,
+                Baslangic = r.Baslangic,
+                Bitis = r.Bitis,
+                SureDakika = r.SureDakika,
+                Ucret = r.Ucret,
+                Durum = r.Durum,
+                SahipNotu = r.SahipNotu,
+                RedNedeni = r.RedNedeni,
+                OlusturmaTarihi = r.OlusturmaTarihi,
+                MuayeneNotuVar = r.MuayeneNotu != null,
+                MuayeneBulgular = r.MuayeneNotu != null ? r.MuayeneNotu.Bulgular : null,
+                MuayeneTani = r.MuayeneNotu != null ? r.MuayeneNotu.Tani : null,
+                MuayeneTedavi = r.MuayeneNotu != null ? r.MuayeneNotu.Tedavi : null,
+                MuayeneNotlar = r.MuayeneNotu != null ? r.MuayeneNotu.Notlar : null,
+                MuayeneTarih = r.MuayeneNotu != null ? r.MuayeneNotu.Tarih : null
+            })
+            .FirstOrDefaultAsync();
+    }
+
     private sealed record BookingSnapshot(DateTime Bitis, int SureDakika, decimal Ucret);
 
     // Enforces rules (a) through (f) from AGENTS.md in one place.

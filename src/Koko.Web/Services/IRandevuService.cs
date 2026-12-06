@@ -23,6 +23,8 @@ public interface IRandevuService
 
     Task<List<RandevuOzetDto>> ListeleBenimRandevularimAsync(RandevuDurumu? durum = null);
     Task<RandevuDetayDto?> GetBenimRandevuDetayAsync(int id);
+    // Authorized read for API/MCP: returns appointment if caller is owner, appointment's vet, or Admin.
+    Task<RandevuDetayDto?> GetRandevuDetayYetkiliAsync(int id);
 
     // Veteriner panel read methods (strictly scoped to the logged-in veterinarian).
     Task<VeterinerDashboardViewModel> GetVeterinerDashboardAsync();

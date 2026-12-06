@@ -1,0 +1,69 @@
+# KOKO Veteriner Kliniği — REST API Örnek İstekleri
+# Profilim -> Erişim Anahtarlarım sayfasından bir anahtar oluşturup aşağıdaki değişkene yapıştırın.
+# Gerçek anahtarları asla git'e eklemeyin!
+
+@baseUrl = http://localhost:5222
+@uyeToken = PASTE_UYE_KOKO_TOKEN_HERE
+@adminToken = PASTE_ADMIN_KOKO_TOKEN_HERE
+
+### A) Veteriner listesi (herkese açık, isteğe bağlı uzmanlik & hizmetId filtresi)
+GET {{baseUrl}}/api/veterinerler
+Accept: application/json
+
+### A2) Veteriner listesi — uzmanlık ve hizmet filtresi ile
+GET {{baseUrl}}/api/veterinerler?uzmanlik=Cerrahi&hizmetId=1
+Accept: application/json
+
+### B) Uygun veterinerler ve 15 dakikalık boş saatler
+GET {{baseUrl}}/api/veterinerler/uygun?hizmetId=1&tarih=2027-01-12
+Accept: application/json
+
+### B2) Geçersiz tarih -> 400 ProblemDetails
+GET {{baseUrl}}/api/veterinerler/uygun?hizmetId=1&tarih=gecersiz
+Accept: application/json
+
+### B3) Bilinmeyen hizmet -> 404 ProblemDetails
+GET {{baseUrl}}/api/veterinerler/uygun?hizmetId=9999&tarih=2027-01-12
+Accept: application/json
+
+### C) Evcil hayvanın aşı geçmişi ve yaklaşan aşıları (Üye / ilgili Veteriner / Admin)
+GET {{baseUrl}}/api/hayvanlar/1/asilar
+Authorization: Bearer {{uyeToken}}
+Accept: application/json
+
+### C2) Kimlik doğrulama olmadan -> 401 Unauthorized (JSON)
+GET {{baseUrl}}/api/hayvanlar/1/asilar
+Accept: application/json
+
+### C3) Başka bir üyenin hayvanı -> 404 Not Found
+GET {{baseUrl}}/api/hayvanlar/3/asilar
+Authorization: Bearer {{uyeToken}}
+Accept: application/json
+
+### D) Hizmet bazlı randevu ve ciro raporu (sadece Admin — Onaylandi + Tamamlandi)
+GET {{baseUrl}}/api/raporlar/hizmetler?baslangic=2026-01-01&bitis=2027-12-31
+Authorization: Bearer {{adminToken}}
+Accept: application/json
+
+### D2) Üye anahtarı ile rapor isteği -> 403 Forbidden (JSON)
+GET {{baseUrl}}/api/raporlar/hizmetler
+Authorization: Bearer {{uyeToken}}
+Accept: application/json
+
+### E) Yeni randevu oluşturma (Üye) -> 201 Created + Location (+ aynı saat tekrar gönderilirse 409 Conflict)
+POST {{baseUrl}}/api/randevular
+Authorization: Bearer {{uyeToken}}
+Content-Type: application/json
+
+{
+  "evcilHayvanId": 1,
+  "hizmetId": 1,
+  "veterinerId": 1,
+  "baslangic": "2027-02-09T10:00:00",
+  "sahipNotu": "API üzerinden oluşturulan örnek randevu"
+}
+
+### E2) Randevu detayı (Location başlığındaki adres; sahip / hekim / admin)
+GET {{baseUrl}}/api/randevular/1
+Authorization: Bearer {{uyeToken}}
+Accept: application/json
