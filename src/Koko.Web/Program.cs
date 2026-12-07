@@ -86,6 +86,13 @@ builder.Services.AddAuthorization(options =>
             KokoTokenAuthenticationDefaults.AuthenticationScheme);
         policy.RequireAuthenticatedUser();
     });
+
+    // MCP server accepts ONLY Bearer personal access tokens (KokoToken scheme).
+    options.AddPolicy(KokoTokenAuthenticationDefaults.McpAccessPolicy, policy =>
+    {
+        policy.AddAuthenticationSchemes(KokoTokenAuthenticationDefaults.AuthenticationScheme);
+        policy.RequireAuthenticatedUser();
+    });
 });
 
 // Current user abstraction (used by all Services across MVC, API, and MCP)
@@ -125,6 +132,11 @@ builder.Services.AddControllersWithViews(options =>
     .AddDataAnnotationsLocalization(options =>
         options.DataAnnotationLocalizerProvider = (type, factory) => factory.Create(typeof(SharedResource)));
 builder.Services.AddRazorPages(); // needed for the Identity UI pages
+
+// MCP Server (official ModelContextProtocol.AspNetCore SDK) with Streamable HTTP transport at /mcp
+builder.Services.AddMcpServer()
+    .WithHttpTransport()
+    .WithToolsFromAssembly();
 
 // OpenAPI document (/openapi/v1.json) + Bearer koko_ security scheme for Swagger UI (/api-docs)
 builder.Services.AddOpenApi(options =>
@@ -169,9 +181,8 @@ if (!app.Environment.IsDevelopment())
     app.UseExceptionHandler("/Home/Error");
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
+    app.UseHttpsRedirection();
 }
-
-app.UseHttpsRedirection();
 
 // Pick the language for each request. Turkish is the default; only the cookie is used.
 var localizationOptions = new RequestLocalizationOptions()
@@ -207,6 +218,9 @@ app.MapControllerRoute(
     .WithStaticAssets();
 
 app.MapRazorPages().WithStaticAssets();
+
+// Streamable HTTP MCP endpoint protected strictly by KokoToken scheme.
+app.MapMcp("/mcp").RequireAuthorization(KokoTokenAuthenticationDefaults.McpAccessPolicy);
 
 
 app.Run();

@@ -2,7 +2,7 @@
 # Profilim -> Erişim Anahtarlarım sayfasından bir anahtar oluşturup aşağıdaki değişkene yapıştırın.
 # Gerçek anahtarları asla git'e eklemeyin!
 
-@baseUrl = http://localhost:5222
+@baseUrl = http://localhost:5048
 @uyeToken = PASTE_UYE_KOKO_TOKEN_HERE
 @adminToken = PASTE_ADMIN_KOKO_TOKEN_HERE
 

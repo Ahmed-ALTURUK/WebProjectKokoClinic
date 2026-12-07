@@ -1,9 +1,9 @@
 # KOKO — Progress
 
 ## Current status
-- Current day: Day 8 — REST API & tokens (Done)
+- Current day: Day 9 — MCP server (Done)
 - Last updated: 2026-12-07 by Antigravity
-- Build: OK (0 warnings) · Tests: 58/58 · Last migration: DomainModel
+- Build: OK (0 warnings) · Tests: 61/61 · Last migration: DomainModel
 
 ## Day checklist
 - [x] Day 1 — Foundation
@@ -14,7 +14,7 @@
 - [x] Day 6 — Appointment service & booking
 - [x] Day 7 — Vet panel & approval workflow
 - [x] Day 8 — REST API & tokens
-- [ ] Day 9 — MCP server
+- [x] Day 9 — MCP server
 - [ ] Day 10 — Hardening & report
 
 ## Log
@@ -158,11 +158,22 @@
 - Verification (end of day): build OK (0 warnings, 0 errors, Release), tests 58/58, `dotnet ef database update` OK (`DomainModel`), all 5 API endpoints + Swagger UI (`/api-docs`) + Bearer token auth + 401/403/400/404/409/201 verified live.
 - Suggested commit message(s): `Kişisel erişim anahtarı ve kimlik doğrulama` · `REST API uçları, DTO'lar, Swagger UI ve testler`
 
+### Day 9 — MCP server — 2026-12-07 (Done)
+- Done:
+  - Step 1: Verified `ModelContextProtocol.AspNetCore 2.4.1` APIs (`AddMcpServer().WithHttpTransport().WithToolsFromAssembly()`, `MapMcp("/mcp")`). Added `McpAccess` policy in `KokoTokenAuthenticationHandler.cs` & `Program.cs` using ONLY the `KokoToken` scheme (Cookies rejected with `401`). Mapped `/mcp` with `.RequireAuthorization(KokoTokenAuthenticationDefaults.McpAccessPolicy)` and scoped `UseHttpsRedirection()` to non-Development so HTTP MCP clients on localhost avoid dev-certificate redirects.
+  - Step 2: Built 5 thin MCP tools in `src/Koko.Web/Mcp/KokoMcpTools.cs` (`hizmetleri_listele`, `hayvanlarim`, `uygun_saatler`, `asi_takvimi`, `randevu_olustur`) with Turkish descriptions, delegating strictly to the SAME services (`IKlinikOkumaService`, `IEvcilHayvanService`, `IAsiKaydiService`, `IRandevuService`) and returning clean UTF-8 JSON / Turkish reasons.
+  - Step 3: Added 3 unit tests in `tests/Koko.Tests/McpToolsTests.cs` verifying caller-only isolation for `hayvanlarim` & `asi_takvimi` (`"bulunamadı"` for foreign pets), `randevu_olustur` creating `Bekliyor` and returning conflict reason (`HekimCakisma`), and `hizmetleri_listele` / `uygun_saatler`.
+  - Step 4: Created `.vscode/mcp.json` pointing to `http://localhost:5048/mcp` (exact HTTP dev port from `launchSettings.json`) with `promptString` input `koko-token` (`password: true`, no real token) and `Authorization: Bearer ${input:koko-token}`; aligned `@baseUrl` in `src/Koko.Web/Koko.http` to `http://localhost:5048`.
+  - Step 5: Added Turkish `REST API ve Swagger UI` + `MCP Sunucusu ve Test Rehberi` (MCP Inspector `npx @modelcontextprotocol/inspector` & VS Code Agent mode) sections to `README.md`.
+- Not done: nothing in Day 9.
+- Verification (end of day): build OK (0 warnings, 0 errors, Release), tests 61/61, `dotnet ef database update` OK (`DomainModel`), live end-to-end MCP verification passed: `/mcp` rejects missing/cookie auth (`401`), exposes all 5 tools, `asi_takvimi("pamuk")` returns seeded vaccine date, `asi_takvimi("Maviş")` returns `"bulunamadı"`, and `randevu_olustur` creates a `Bekliyor` appointment visible in `/Veteriner/Randevular`.
+- Suggested commit message(s): `MCP sunucusu ve araçları` · `VS Code MCP yapılandırması ve test rehberi`
+
 ## Key locations
 - Business rules: `Models/Result.cs` (`Result`, `Result<T>`), `Services/KlinikOkumaService.cs`, `Services/IletisimService.cs`, `Services/FileUploadService.cs`, `Services/AdminDashboardService.cs`, `Services/ClinicAdminServices.cs`, `Services/VeterinerService.cs`, `Services/VeterinerMusaitlikService.cs`, `Services/IcerikYonetimService.cs`, `Services/EvcilHayvanService.cs`, `Services/AsiKaydiService.cs`, `Services/RandevuService.cs`, `Services/MuayeneNotuService.cs`, `Services/KisiselErisimAnahtariService.cs`, `Services/RaporService.cs`; entities/configs in `Models/Entities/` & `Data/Configurations/`; ER diagram in `docs/ER.md`
-- Auth/ownership: `Services/ICurrentUser.cs` + `HttpContextCurrentUser.cs`; `Authentication/KokoTokenAuthenticationHandler.cs` (`KokoToken` + `ApiAccess`); Identity in `src/Koko.Web/Program.cs`; custom localized Identity pages in `Areas/Identity/Pages/Account/` (`Register`, `Manage/Index`, `Manage/Tokens`); roles in `Models/Roles.cs`; seeding in `Data/Seed/DbSeeder.cs`
+- Auth/ownership: `Services/ICurrentUser.cs` + `HttpContextCurrentUser.cs`; `Authentication/KokoTokenAuthenticationHandler.cs` (`KokoToken`, `ApiAccess`, `McpAccess`); Identity in `src/Koko.Web/Program.cs`; custom localized Identity pages in `Areas/Identity/Pages/Account/` (`Register`, `Manage/Index`, `Manage/Tokens`); roles in `Models/Roles.cs`; seeding in `Data/Seed/DbSeeder.cs`
 - API: `src/Koko.Web/Api/` (`VeterinerlerApiController`, `HayvanlarApiController`, `RaporlarApiController`, `RandevularApiController`), `Dtos/ApiDtos.cs`, OpenAPI `/openapi/v1.json`, Swagger UI `/api-docs`, `src/Koko.Web/Koko.http`
-- MCP: —
+- MCP: `src/Koko.Web/Mcp/KokoMcpTools.cs` mapped at `/mcp` (`McpAccess` = `KokoToken` only), `.vscode/mcp.json`, guide in `README.md`
 - Localization: `src/Koko.Web/Localization/` (SharedResource, AppCultures, EnumExtensions, binder) + `Localization/Resources/*.resx`; `Controllers/LanguageController.cs`
 - Seed data: `src/Koko.Web/Data/Seed/DbSeeder.cs` (roles, admin, clinic info/hours, 5 services, 4 specialties, 3 vets, 2 members, 3 pets, vaccines, 6 appointments + exam note, blog/FAQ/testimonials/gallery; passwords in `appsettings.json` `Seed:*`)
 
@@ -171,5 +182,5 @@
 - (Resolved 2026-12-06: Node.js installed; LocalDB works via full path; Day 1 committed as `31d7f96`; Day 2 committed as `ac50df7`; `Seed:AdminEmail` updated to `g231210551@sakarya.edu.tr`.)
 
 ## Next steps
-1. Day 9 — MCP Server (`ModelContextProtocol.AspNetCore` HTTP transport at `/mcp`, protected by `KokoToken` scheme only; thin MCP tools in `Mcp/` calling the SAME services; MCP tests & setup docs).
-2. Later: localize built-in model-binding error messages (e.g. "value is invalid") — not covered yet.
+1. Day 10 — Hardening, security & localization sweep, final report (`README.md` polish + project presentation notes).
+2. Later: localize built-in model-binding error messages (e.g. "value is invalid") — review on Day 10.

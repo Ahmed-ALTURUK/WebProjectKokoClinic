@@ -13,6 +13,7 @@ public static class KokoTokenAuthenticationDefaults
 {
     public const string AuthenticationScheme = "KokoToken";
     public const string ApiAccessPolicy = "ApiAccess";
+    public const string McpAccessPolicy = "McpAccess";
 }
 
 // Authenticates "Authorization: Bearer koko_..." personal access tokens against SHA-256 hashes in DB.
