@@ -312,4 +312,10 @@
   <data name="Tokens_Revoke" xml:space="preserve"><value>إلغاء</value></data>
   <data name="Tokens_Revoked" xml:space="preserve"><value>ملغي</value></data>
   <data name="Tokens_RevokedSuccess" xml:space="preserve"><value>تم إلغاء مفتاح الوصول بنجاح.</value></data>
+  <data name="Admin_Details" xml:space="preserve"><value>التفاصيل</value></data>
+  <data name="Error_404Title" xml:space="preserve"><value>الصفحة غير موجودة</value></data>
+  <data name="Error_404Message" xml:space="preserve"><value>الصفحة أو السجل المطلوب غير موجود أو لا تملك صلاحية الوصول إليه.</value></data>
+  <data name="Error_500Title" xml:space="preserve"><value>حدث خطأ غير متوقع</value></data>
+  <data name="Error_500Message" xml:space="preserve"><value>حدث خطأ أثناء معالجة طلبك. يرجى المحاولة مرة أخرى لاحقاً.</value></data>
+  <data name="Error_BackHome" xml:space="preserve"><value>العودة إلى الرئيسية</value></data>
 </root>

@@ -1,25 +1,15 @@
-﻿@model ErrorViewModel
+@model ErrorViewModel
 @{
-    ViewData["Title"] = "Error";
+    ViewData["Title"] = L["Error_500Title"].Value;
 }
 
-<h1 class="text-danger">Error.</h1>
-<h2 class="text-danger">An error occurred while processing your request.</h2>
-
-@if (Model.ShowRequestId)
-{
-    <p>
-        <strong>Request ID:</strong> <code>@Model.RequestId</code>
-    </p>
-}
-
-<h3>Development Mode</h3>
-<p>
-    Swapping to <strong>Development</strong> environment will display more detailed information about the error that occurred.
-</p>
-<p>
-    <strong>The Development environment shouldn't be enabled for deployed applications.</strong>
-    It can result in displaying sensitive information from exceptions to end users.
-    For local debugging, enable the <strong>Development</strong> environment by setting the <strong>ASPNETCORE_ENVIRONMENT</strong> environment variable to <strong>Development</strong>
-    and restarting the app.
-</p>
+<div class="card koko-card shadow-sm p-5 text-center mx-auto my-4" style="max-width: 560px;">
+    <div class="display-4 fw-bold mb-2" style="color: var(--koko-red);">500</div>
+    <h1 class="h4 koko-section-title mb-3">@L["Error_500Title"]</h1>
+    <p class="text-muted mb-4">@L["Error_500Message"]</p>
+    <div>
+        <a asp-area="" asp-controller="Home" asp-action="Index" class="btn koko-btn-green rounded-pill px-4 py-2">
+            @L["Error_BackHome"]
+        </a>
+    </div>
+</div>

@@ -312,4 +312,10 @@
   <data name="Tokens_Revoke" xml:space="preserve"><value>İptal Et</value></data>
   <data name="Tokens_Revoked" xml:space="preserve"><value>İptal Edildi</value></data>
   <data name="Tokens_RevokedSuccess" xml:space="preserve"><value>Erişim anahtarı iptal edildi.</value></data>
+  <data name="Admin_Details" xml:space="preserve"><value>Detay</value></data>
+  <data name="Error_404Title" xml:space="preserve"><value>Sayfa Bulunamadı</value></data>
+  <data name="Error_404Message" xml:space="preserve"><value>Aradığınız sayfa veya kayıt bulunamadı ya da erişim yetkiniz yok.</value></data>
+  <data name="Error_500Title" xml:space="preserve"><value>Bir Hata Oluştu</value></data>
+  <data name="Error_500Message" xml:space="preserve"><value>İsteğiniz işlenirken beklenmeyen bir hata oluştu. Lütfen daha sonra tekrar deneyiniz.</value></data>
+  <data name="Error_BackHome" xml:space="preserve"><value>Anasayfaya Dön</value></data>
 </root>

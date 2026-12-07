@@ -107,10 +107,13 @@ public class RandevuService : IRandevuService
         var gunBitis = gunBaslangic.AddDays(1);
 
         // Only Bekliyor and Onaylandi appointments block slots; Reddedildi does not block.
+        // Non-admin callers can only exclude their own appointment via haricRandevuId.
+        var callerUserId = _currentUser.UserId;
+        var isAdmin = _currentUser.IsAdmin;
         var aktifRandevular = await _db.Randevular
             .AsNoTracking()
             .Where(r => vetIds.Contains(r.VeterinerId)
-                && (!haricRandevuId.HasValue || r.Id != haricRandevuId.Value)
+                && (!haricRandevuId.HasValue || r.Id != haricRandevuId.Value || (!isAdmin && r.EvcilHayvan!.SahipId != callerUserId))
                 && (r.Durum == RandevuDurumu.Bekliyor || r.Durum == RandevuDurumu.Onaylandi)
                 && r.Baslangic < gunBitis
                 && r.Bitis > gunBaslangic)

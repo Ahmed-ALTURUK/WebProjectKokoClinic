@@ -312,4 +312,10 @@
   <data name="Tokens_Revoke" xml:space="preserve"><value>Revoke</value></data>
   <data name="Tokens_Revoked" xml:space="preserve"><value>Revoked</value></data>
   <data name="Tokens_RevokedSuccess" xml:space="preserve"><value>Access token has been revoked.</value></data>
+  <data name="Admin_Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Error_404Title" xml:space="preserve"><value>Page Not Found</value></data>
+  <data name="Error_404Message" xml:space="preserve"><value>The page or record you requested could not be found or you do not have access to it.</value></data>
+  <data name="Error_500Title" xml:space="preserve"><value>Something Went Wrong</value></data>
+  <data name="Error_500Message" xml:space="preserve"><value>An unexpected error occurred while processing your request. Please try again later.</value></data>
+  <data name="Error_BackHome" xml:space="preserve"><value>Back to Home</value></data>
 </root>

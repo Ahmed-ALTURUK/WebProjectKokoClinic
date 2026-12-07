@@ -193,6 +193,11 @@ localizationOptions.RequestCultureProviders.Clear();
 localizationOptions.RequestCultureProviders.Add(new CookieRequestCultureProvider());
 app.UseRequestLocalization(localizationOptions);
 
+// Friendly localized 404/500 pages for browser requests only (API and MCP stay pure JSON).
+app.UseWhen(
+    ctx => !ctx.Request.Path.StartsWithSegments("/api") && !ctx.Request.Path.StartsWithSegments("/mcp"),
+    branch => branch.UseStatusCodePagesWithReExecute("/Home/StatusCodePage", "?code={0}"));
+
 app.UseRouting();
 
 app.UseAuthentication();

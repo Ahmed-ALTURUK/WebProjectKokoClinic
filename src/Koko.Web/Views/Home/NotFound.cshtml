@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = L["Error_404Title"].Value;
+}
+
+<div class="card koko-card shadow-sm p-5 text-center mx-auto my-4" style="max-width: 560px;">
+    <div class="display-4 fw-bold mb-2" style="color: var(--koko-primary);">404</div>
+    <h1 class="h4 koko-section-title mb-3">@L["Error_404Title"]</h1>
+    <p class="text-muted mb-4">@L["Error_404Message"]</p>
+    <div>
+        <a asp-area="" asp-controller="Home" asp-action="Index" class="btn koko-btn-green rounded-pill px-4 py-2">
+            @L["Error_BackHome"]
+        </a>
+    </div>
+</div>

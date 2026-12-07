@@ -1,7 +1,7 @@
 # KOKO — Progress
 
 ## Current status
-- Current day: Day 9 — MCP server (Done)
+- Current day: Day 10 — Hardening & report (Done — ALL 10 DAYS COMPLETE!)
 - Last updated: 2026-12-07 by Antigravity
 - Build: OK (0 warnings) · Tests: 61/61 · Last migration: DomainModel
 
@@ -15,7 +15,7 @@
 - [x] Day 7 — Vet panel & approval workflow
 - [x] Day 8 — REST API & tokens
 - [x] Day 9 — MCP server
-- [ ] Day 10 — Hardening & report
+- [x] Day 10 — Hardening & report
 
 ## Log
 <!-- One entry per day (and per handover). Template:
@@ -169,6 +169,17 @@
 - Verification (end of day): build OK (0 warnings, 0 errors, Release), tests 61/61, `dotnet ef database update` OK (`DomainModel`), live end-to-end MCP verification passed: `/mcp` rejects missing/cookie auth (`401`), exposes all 5 tools, `asi_takvimi("pamuk")` returns seeded vaccine date, `asi_takvimi("Maviş")` returns `"bulunamadı"`, and `randevu_olustur` creates a `Bekliyor` appointment visible in `/Veteriner/Randevular`.
 - Suggested commit message(s): `MCP sunucusu ve araçları` · `VS Code MCP yapılandırması ve test rehberi`
 
+### Day 10 — Hardening & report — 2026-12-07 (Done)
+- Done:
+  - Step 1 (Security audit): Audited all 30 MVC controllers, 4 API controllers, and 5 MCP tools. Verified 100% of POST actions have `[ValidateAntiForgeryToken]`, 100% of non-public controllers/pages have `[Authorize]`, 100% of `id`-taking operations enforce ownership/role scope in services (returning `404` for unauthorized IDs), and 0 secrets/passwords/tokens exist in the repo. Hardened `RandevuService.GetUygunSaatlerAsync` so non-admin callers can only exclude their own appointment via `haricRandevuId`.
+  - Step 2 (Localization & RTL audit): Scanned every `.cshtml` and `.cs` file for `L[...]` / `_localizer[...]` and DataAnnotations keys. Found and added missing `Admin_Details` key across all 3 `SharedResource*.resx` files (309 keys in sync). Verified 0 non-RTL physical Bootstrap spacing/alignment classes (`ml-`, `mr-`, `pl-`, `pr-`, `text-left`, `text-right`) across all views; all 3 layouts (`_Layout`, `_AdminLayout`, `_VeterinerLayout`) enforce `dir="rtl"`, `bootstrap.rtl.min.css`, and `Cairo` font in Arabic.
+  - Step 3 (Validation & friendly error pages): Replaced default English `Views/Shared/Error.cshtml` with localized KOKO 500 error card, added localized KOKO `Views/Home/NotFound.cshtml` (404), added `HomeController.StatusCodePage`, and wired `UseWhen` + `UseStatusCodePagesWithReExecute("/Home/StatusCodePage", "?code={0}")` in `Program.cs` (excluding `/api` and `/mcp` so JSON endpoints stay pure). Synced 5 new `Error_*` keys across `SharedResource(.en/.ar).resx` (314 keys total).
+  - Step 4 (Final Turkish `README.md` report): Wrote the complete project report in `README.md` (header placeholders, roles & features, Mermaid ER diagram, `docs/screenshots/*.png` placeholders + `.gitkeep`, REST API table + 201 & 409 examples, MCP tools table + Inspector/VS Code guide, business rules, setup & demo accounts, localization/RTL).
+  - Step 5 (Final clean verification): Clean `--no-incremental` Release build succeeded (0 warnings, 0 errors); 61/61 unit tests pass; dropped and recreated `KokoVet` database from scratch via `dotnet ef database update` (`Initial_Identity` + `DomainModel`); booted app to auto-seed from zero and verified live Home (200), `/api/veterinerler` (3 seeded vets), Swagger UI (200), Admin `/Admin` (200), Vet `/Veteriner` (200), and Member `/Hayvanlarim` (200 with `Pamuk`).
+- Not done: Student-only manual items before SABİS submission (fill personal details in `README.md` header, capture 8 screenshots into `docs/screenshots/`, commit & push, upload 3-line `.txt` to SABİS).
+- Verification (end of day): clean build OK (0 warnings, 0 errors), tests 61/61, fresh DB drop + recreate + seed + live smoke test PASSED.
+- Suggested commit message(s): `Güvenlik ve dil denetimi, 404/500 hata sayfaları ve final proje raporu (README)`
+
 ## Key locations
 - Business rules: `Models/Result.cs` (`Result`, `Result<T>`), `Services/KlinikOkumaService.cs`, `Services/IletisimService.cs`, `Services/FileUploadService.cs`, `Services/AdminDashboardService.cs`, `Services/ClinicAdminServices.cs`, `Services/VeterinerService.cs`, `Services/VeterinerMusaitlikService.cs`, `Services/IcerikYonetimService.cs`, `Services/EvcilHayvanService.cs`, `Services/AsiKaydiService.cs`, `Services/RandevuService.cs`, `Services/MuayeneNotuService.cs`, `Services/KisiselErisimAnahtariService.cs`, `Services/RaporService.cs`; entities/configs in `Models/Entities/` & `Data/Configurations/`; ER diagram in `docs/ER.md`
 - Auth/ownership: `Services/ICurrentUser.cs` + `HttpContextCurrentUser.cs`; `Authentication/KokoTokenAuthenticationHandler.cs` (`KokoToken`, `ApiAccess`, `McpAccess`); Identity in `src/Koko.Web/Program.cs`; custom localized Identity pages in `Areas/Identity/Pages/Account/` (`Register`, `Manage/Index`, `Manage/Tokens`); roles in `Models/Roles.cs`; seeding in `Data/Seed/DbSeeder.cs`
@@ -182,5 +193,8 @@
 - (Resolved 2026-12-06: Node.js installed; LocalDB works via full path; Day 1 committed as `31d7f96`; Day 2 committed as `ac50df7`; `Seed:AdminEmail` updated to `g231210551@sakarya.edu.tr`.)
 
 ## Next steps
-1. Day 10 — Hardening, security & localization sweep, final report (`README.md` polish + project presentation notes).
-2. Later: localize built-in model-binding error messages (e.g. "value is invalid") — review on Day 10.
+1. Student manual checklist before SABİS submission:
+   - Replace `OGRENCI_NO`, `AD SOYAD`, `DERS_GRUBU`, `GitHub Linki` placeholders in `README.md`.
+   - Capture the 8 screenshots listed in `README.md` into `docs/screenshots/`.
+   - Commit & push to public GitHub repo; verify repo opens in an incognito window.
+   - Upload the 3-line `.txt` file to SABİS.
