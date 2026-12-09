@@ -1,0 +1,10 @@
+{
+    "chat.mcp.serverSampling": {
+        "WebProject/.vscode/mcp.json: koko": {
+            "allowedModels": [
+                "copilotcli/auto",
+                "copilot/auto"
+            ]
+        }
+    }
+}

@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
+using ModelContextProtocol.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -133,9 +134,14 @@ builder.Services.AddControllersWithViews(options =>
         options.DataAnnotationLocalizerProvider = (type, factory) => factory.Create(typeof(SharedResource)));
 builder.Services.AddRazorPages(); // needed for the Identity UI pages
 
-// MCP Server (official ModelContextProtocol.AspNetCore SDK) with Streamable HTTP transport at /mcp
+// MCP Server (official ModelContextProtocol.AspNetCore SDK) with Streamable HTTP transport at /mcp.
+// StatefulForInitializeClients supports both 2025-xx clients (VS Code / MCP Inspector GET SSE stream + Mcp-Session-Id)
+// and 2026-07+ stateless clients on the same endpoint.
 builder.Services.AddMcpServer()
-    .WithHttpTransport()
+    .WithHttpTransport(options =>
+    {
+        options.SessionMode = HttpServerSessionMode.StatefulForInitializeClients;
+    })
     .WithToolsFromAssembly();
 
 // OpenAPI document (/openapi/v1.json) + Bearer koko_ security scheme for Swagger UI (/api-docs)
