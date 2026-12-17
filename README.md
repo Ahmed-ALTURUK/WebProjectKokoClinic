@@ -14,7 +14,7 @@ Sakarya Üniversitesi Bilgisayar Mühendisliği **Web Programlama** dersi (2026-
 
 ## 1. Proje Tanıtımı
 
-**KOKO Veteriner Kliniği** uygulaması  , hayvan sahiplerinin evcil hayvanlarını kaydetmesini, aşı takvimlerini ve muayene geçmişlerini takip etmesini, uygun veteriner hekimlerden çakışmasız randevu almasını; veteriner hekimlerin randevu onay/ret/tamamlama ve muayene notu süreçlerini yönetmesini; yöneticinin ise kliniğin tüm verilerini, içeriklerini ve raporlarını tek bir panelden kontrol etmesini sağlar.
+**KOKO Veteriner Kliniği** uygulamasi  , hayvan sahiplerinin evcil hayvanlarını kaydetmesini, aşı takvimlerini ve muayene geçmişlerini takip etmesini, uygun veteriner hekimlerden çakışmasız randevu almasını; veteriner hekimlerin randevu onay/ret/tamamlama ve muayene notu süreçlerini yönetmesini; yöneticinin ise kliniğin tüm verilerini, içeriklerini ve raporlarını tek bir panelden kontrol etmesini sağlar.
 
 ### Roller ve Özellikler
 - **Ziyaretçi (Herkese Açık Sayfalar):** Anasayfa (hero slider, hızlı randevu widget'ı, hizmetler, hekimler, yorumlar, son 3 blog), Hakkımızda, Hizmetlerimiz (+detay), Veteriner Hekimlerimiz (+detay), Galeri (Lightbox), Blog (+detay), SSS (Accordion), İletişim (veritabanına kaydedilir).
