@@ -5,10 +5,10 @@ Sakarya Üniversitesi Bilgisayar Mühendisliği **Web Programlama** dersi (2026-
 | Alan | Değer |
 |---|---|
 | **Proje Başlığı** | KOKO Veteriner Kliniği — Randevu ve Hasta Takip Sistemi |
-| **Öğrenci No** | `OGRENCI_NO` |
-| **Ad Soyad** | `AD SOYAD` |
-| **Ders Grubu** | `DERS_GRUBU` |
-| **GitHub Linki** | `https://github.com/KULLANICI/koko-veteriner` |
+| **Öğrenci No** | `g231210551` |
+| **Ad Soyad** | `Ahmad ALTURUK` |
+| **Ders Grubu** | `2.A` |
+| **GitHub Linki** | `https://github.com/Ahmed-ALTURUK/WebProjectKokoClinic` |
 
 ---
 
