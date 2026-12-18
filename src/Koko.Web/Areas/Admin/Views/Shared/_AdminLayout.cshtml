@@ -25,108 +25,161 @@
     }
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
-<body class="@(isRtl ? "font-cairo" : "font-montserrat") bg-light">
+<body class="@(isRtl ? "font-cairo" : "font-montserrat") koko-admin-body">
+    <partial name="~/Views/Shared/_BackgroundDecor.cshtml" />
     <div class="koko-admin-shell d-flex min-vh-100">
-        @* Desktop Sidebar *@
+        @* Desktop Sticky Sidebar *@
         <aside class="koko-admin-sidebar d-none d-lg-flex flex-column p-3">
             <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index"
-               class="bg-white rounded-3 p-2 text-center mb-3 text-decoration-none shadow-sm">
+               class="koko-admin-brand mb-3 text-decoration-none">
                 <img src="~/img/logo.svg" alt="@L["App_Name"]" height="36" />
+                <span class="koko-admin-brand-badge">@L["Nav_AdminPanel"]</span>
             </a>
 
-            <nav class="nav flex-column gap-1 flex-grow-1">
+            <nav class="nav flex-column gap-1 flex-grow-1 koko-admin-nav">
                 <a class="nav-link koko-admin-link @(currentController == "Dashboard" ? "active" : "")"
-                   asp-area="Admin" asp-controller="Dashboard" asp-action="Index">@L["Admin_Dashboard"]</a>
-
-                <div class="koko-admin-group mt-2">@L["Admin_MenuClinic"]</div>
-                <a class="nav-link koko-admin-link @(currentController == "Hizmetler" ? "active" : "")"
-                   asp-area="Admin" asp-controller="Hizmetler" asp-action="Index">@L["Nav_Services"]</a>
-                <a class="nav-link koko-admin-link @(currentController == "UzmanlikAlanlari" ? "active" : "")"
-                   asp-area="Admin" asp-controller="UzmanlikAlanlari" asp-action="Index">@L["Admin_Specialties"]</a>
-                <a class="nav-link koko-admin-link @(currentController == "CalismaSaatleri" ? "active" : "")"
-                   asp-area="Admin" asp-controller="CalismaSaatleri" asp-action="Index">@L["Admin_WorkingHours"]</a>
-                <a class="nav-link koko-admin-link @(currentController == "KlinikBilgi" ? "active" : "")"
-                   asp-area="Admin" asp-controller="KlinikBilgi" asp-action="Edit">@L["Admin_ClinicInfo"]</a>
-
-                <div class="koko-admin-group mt-2">@L["Admin_MenuTeam"]</div>
-                <a class="nav-link koko-admin-link @(currentController == "Veterinerler" ? "active" : "")"
-                   asp-area="Admin" asp-controller="Veterinerler" asp-action="Index">@L["Nav_Vets"]</a>
-                <a class="nav-link koko-admin-link @(currentController == "Musaitlikler" ? "active" : "")"
-                   asp-area="Admin" asp-controller="Musaitlikler" asp-action="Index">@L["Admin_Availability"]</a>
-
-                <div class="koko-admin-group mt-2">@L["Admin_MenuContent"]</div>
-                <a class="nav-link koko-admin-link @(currentController == "BlogYazilari" ? "active" : "")"
-                   asp-area="Admin" asp-controller="BlogYazilari" asp-action="Index">@L["Nav_Blog"]</a>
-                <a class="nav-link koko-admin-link @(currentController == "Sssler" ? "active" : "")"
-                   asp-area="Admin" asp-controller="Sssler" asp-action="Index">@L["Nav_Faq"]</a>
-                <a class="nav-link koko-admin-link @(currentController == "MusteriYorumlari" ? "active" : "")"
-                   asp-area="Admin" asp-controller="MusteriYorumlari" asp-action="Index">@L["Admin_Reviews"]</a>
-                <a class="nav-link koko-admin-link @(currentController == "GaleriFotolar" ? "active" : "")"
-                   asp-area="Admin" asp-controller="GaleriFotolar" asp-action="Index">@L["Nav_Gallery"]</a>
-                <a class="nav-link koko-admin-link @(currentController == "IletisimMesajlari" ? "active" : "")"
-                   asp-area="Admin" asp-controller="IletisimMesajlari" asp-action="Index">@L["Admin_Messages"]</a>
+                   asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                    <svg class="koko-admin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+                    <span>@L["Admin_Dashboard"]</span>
+                </a>
 
                 <div class="koko-admin-group mt-2">@L["Admin_MenuUsers"]</div>
                 <a class="nav-link koko-admin-link @(currentController == "Randevular" ? "active" : "")"
-                   asp-area="Admin" asp-controller="Randevular" asp-action="Index">@L["Admin_Appointments"]</a>
+                   asp-area="Admin" asp-controller="Randevular" asp-action="Index">
+                    <svg class="koko-admin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    <span>@L["Admin_Appointments"]</span>
+                </a>
                 <a class="nav-link koko-admin-link @(currentController == "Uyeler" ? "active" : "")"
-                   asp-area="Admin" asp-controller="Uyeler" asp-action="Index">@L["Admin_Members"]</a>
+                   asp-area="Admin" asp-controller="Uyeler" asp-action="Index">
+                    <svg class="koko-admin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span>@L["Admin_Members"]</span>
+                </a>
                 <a class="nav-link koko-admin-link @(currentController == "AsiKayitlari" ? "active" : "")"
-                   asp-area="Admin" asp-controller="AsiKayitlari" asp-action="Index">@L["Admin_Vaccines"]</a>
+                   asp-area="Admin" asp-controller="AsiKayitlari" asp-action="Index">
+                    <svg class="koko-admin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    <span>@L["Admin_Vaccines"]</span>
+                </a>
+
+                <div class="koko-admin-group mt-2">@L["Admin_MenuClinic"]</div>
+                <a class="nav-link koko-admin-link @(currentController == "Hizmetler" ? "active" : "")"
+                   asp-area="Admin" asp-controller="Hizmetler" asp-action="Index">
+                    <svg class="koko-admin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    <span>@L["Nav_Services"]</span>
+                </a>
+                <a class="nav-link koko-admin-link @(currentController == "UzmanlikAlanlari" ? "active" : "")"
+                   asp-area="Admin" asp-controller="UzmanlikAlanlari" asp-action="Index">
+                    <svg class="koko-admin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                    <span>@L["Admin_Specialties"]</span>
+                </a>
+                <a class="nav-link koko-admin-link @(currentController == "CalismaSaatleri" ? "active" : "")"
+                   asp-area="Admin" asp-controller="CalismaSaatleri" asp-action="Index">
+                    <svg class="koko-admin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    <span>@L["Admin_WorkingHours"]</span>
+                </a>
+                <a class="nav-link koko-admin-link @(currentController == "KlinikBilgi" ? "active" : "")"
+                   asp-area="Admin" asp-controller="KlinikBilgi" asp-action="Edit">
+                    <svg class="koko-admin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01"/></svg>
+                    <span>@L["Admin_ClinicInfo"]</span>
+                </a>
+
+                <div class="koko-admin-group mt-2">@L["Admin_MenuTeam"]</div>
+                <a class="nav-link koko-admin-link @(currentController == "Veterinerler" ? "active" : "")"
+                   asp-area="Admin" asp-controller="Veterinerler" asp-action="Index">
+                    <svg class="koko-admin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span>@L["Nav_Vets"]</span>
+                </a>
+                <a class="nav-link koko-admin-link @(currentController == "Musaitlikler" ? "active" : "")"
+                   asp-area="Admin" asp-controller="Musaitlikler" asp-action="Index">
+                    <svg class="koko-admin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M9 16l2 2 4-4"/></svg>
+                    <span>@L["Admin_Availability"]</span>
+                </a>
+
+                <div class="koko-admin-group mt-2">@L["Admin_MenuContent"]</div>
+                <a class="nav-link koko-admin-link @(currentController == "BlogYazilari" ? "active" : "")"
+                   asp-area="Admin" asp-controller="BlogYazilari" asp-action="Index">
+                    <svg class="koko-admin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+                    <span>@L["Nav_Blog"]</span>
+                </a>
+                <a class="nav-link koko-admin-link @(currentController == "Sssler" ? "active" : "")"
+                   asp-area="Admin" asp-controller="Sssler" asp-action="Index">
+                    <svg class="koko-admin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+                    <span>@L["Nav_Faq"]</span>
+                </a>
+                <a class="nav-link koko-admin-link @(currentController == "MusteriYorumlari" ? "active" : "")"
+                   asp-area="Admin" asp-controller="MusteriYorumlari" asp-action="Index">
+                    <svg class="koko-admin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <span>@L["Admin_Reviews"]</span>
+                </a>
+                <a class="nav-link koko-admin-link @(currentController == "GaleriFotolar" ? "active" : "")"
+                   asp-area="Admin" asp-controller="GaleriFotolar" asp-action="Index">
+                    <svg class="koko-admin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <span>@L["Nav_Gallery"]</span>
+                </a>
+                <a class="nav-link koko-admin-link @(currentController == "IletisimMesajlari" ? "active" : "")"
+                   asp-area="Admin" asp-controller="IletisimMesajlari" asp-action="Index">
+                    <svg class="koko-admin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg>
+                    <span>@L["Admin_Messages"]</span>
+                </a>
             </nav>
 
-            <div class="pt-3 border-top border-light border-opacity-25">
-                <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-sm btn-light w-100 rounded-pill fw-semibold">
-                    @L["Admin_BackToSite"]
+            <div class="pt-2 mt-2 border-top border-light border-opacity-20">
+                <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-sm koko-admin-back-btn w-100 rounded-pill fw-semibold">
+                    &larr; @L["Admin_BackToSite"]
                 </a>
             </div>
         </aside>
 
         @* Main Area *@
-        <div class="flex-grow-1 d-flex flex-column min-w-0">
-            <header class="bg-white border-bottom px-3 px-md-4 py-2 d-flex flex-wrap align-items-center justify-content-between gap-2 shadow-sm">
-                <div class="d-flex align-items-center gap-2">
-                    <button class="btn btn-sm btn-outline-primary d-lg-none" type="button"
+        <div class="flex-grow-1 d-flex flex-column min-w-0 koko-admin-content">
+            <header class="koko-admin-topbar sticky-top px-3 px-md-4 py-2 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-sm btn-outline-primary rounded-pill d-lg-none px-3" type="button"
                             data-bs-toggle="offcanvas" data-bs-target="#adminMobileNav" aria-controls="adminMobileNav">
                         ☰
                     </button>
-                    <h1 class="h5 fw-bold mb-0" style="color: var(--koko-dark);">@ViewData["Title"]</h1>
+                    <div>
+                        <div class="small text-muted fw-semibold lh-1 mb-1">@L["Nav_AdminPanel"]</div>
+                        <h1 class="h5 fw-bold mb-0" style="color: var(--koko-dark);">@ViewData["Title"]</h1>
+                    </div>
                 </div>
 
-                <div class="d-flex align-items-center gap-3">
-                    <div class="lang-switcher">
+                <div class="d-flex align-items-center gap-2 gap-md-3">
+                    <div class="koko-admin-lang">
                         @foreach (var code in AppCultures.Supported)
                         {
-                            <a class="lang-link @(code == lang ? "active border" : "")"
-                               style="color: var(--koko-dark); @(code == lang ? "background-color: #eaf4fb;" : "")"
+                            <a class="koko-admin-lang-item @(code == lang ? "active" : "")"
                                asp-area="" asp-controller="Language" asp-action="Set"
                                asp-route-culture="@code" asp-route-returnUrl="@returnUrl">@code.ToUpperInvariant()</a>
                         }
                     </div>
+                    <span class="d-none d-md-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-white border small fw-semibold text-dark">
+                        <span class="koko-admin-avatar" aria-hidden="true">A</span>
+                        <span class="text-truncate" style="max-width: 170px;">@User.Identity?.Name</span>
+                    </span>
                     <form class="d-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" method="post">
-                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">@L["Nav_Logout"]</button>
+                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-semibold">@L["Nav_Logout"]</button>
                     </form>
                 </div>
             </header>
 
-            <main class="p-3 p-md-4 flex-grow-1">
+            <main class="p-3 p-md-4 flex-grow-1 koko-admin-main">
                 @if (TempData["AdminSuccess"] is string successMsg)
                 {
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <div class="alert alert-success alert-dismissible fade show koko-admin-alert" role="alert">
                         @successMsg
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@L["Common_Close"]"></button>
                     </div>
                 }
                 @if (TempData["AdminInfo"] is string infoMsg)
                 {
-                    <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    <div class="alert alert-info alert-dismissible fade show koko-admin-alert" role="alert">
                         @infoMsg
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@L["Common_Close"]"></button>
                     </div>
                 }
                 @if (TempData["AdminError"] is string errMsg)
                 {
-                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <div class="alert alert-danger alert-dismissible fade show koko-admin-alert" role="alert">
                         @errMsg
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@L["Common_Close"]"></button>
                     </div>
@@ -138,27 +191,27 @@
 
     @* Mobile Offcanvas Sidebar *@
     <div class="offcanvas offcanvas-start koko-admin-sidebar text-white" tabindex="-1" id="adminMobileNav">
-        <div class="offcanvas-header">
+        <div class="offcanvas-header border-bottom border-light border-opacity-20">
             <span class="fw-bold">@L["Nav_AdminPanel"]</span>
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="@L["Common_Close"]"></button>
         </div>
         <div class="offcanvas-body d-flex flex-column gap-1">
-            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">@L["Admin_Dashboard"]</a>
-            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="Hizmetler" asp-action="Index">@L["Nav_Services"]</a>
-            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="UzmanlikAlanlari" asp-action="Index">@L["Admin_Specialties"]</a>
-            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="CalismaSaatleri" asp-action="Index">@L["Admin_WorkingHours"]</a>
-            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="KlinikBilgi" asp-action="Edit">@L["Admin_ClinicInfo"]</a>
-            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="Veterinerler" asp-action="Index">@L["Nav_Vets"]</a>
-            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="Musaitlikler" asp-action="Index">@L["Admin_Availability"]</a>
-            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="BlogYazilari" asp-action="Index">@L["Nav_Blog"]</a>
-            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="Sssler" asp-action="Index">@L["Nav_Faq"]</a>
-            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="MusteriYorumlari" asp-action="Index">@L["Admin_Reviews"]</a>
-            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="GaleriFotolar" asp-action="Index">@L["Nav_Gallery"]</a>
-            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="IletisimMesajlari" asp-action="Index">@L["Admin_Messages"]</a>
-            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="Randevular" asp-action="Index">@L["Admin_Appointments"]</a>
-            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="Uyeler" asp-action="Index">@L["Admin_Members"]</a>
-            <a class="nav-link koko-admin-link" asp-area="Admin" asp-controller="AsiKayitlari" asp-action="Index">@L["Admin_Vaccines"]</a>
-            <hr class="border-light border-opacity-25" />
+            <a class="nav-link koko-admin-link @(currentController == "Dashboard" ? "active" : "")" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">@L["Admin_Dashboard"]</a>
+            <a class="nav-link koko-admin-link @(currentController == "Randevular" ? "active" : "")" asp-area="Admin" asp-controller="Randevular" asp-action="Index">@L["Admin_Appointments"]</a>
+            <a class="nav-link koko-admin-link @(currentController == "Uyeler" ? "active" : "")" asp-area="Admin" asp-controller="Uyeler" asp-action="Index">@L["Admin_Members"]</a>
+            <a class="nav-link koko-admin-link @(currentController == "AsiKayitlari" ? "active" : "")" asp-area="Admin" asp-controller="AsiKayitlari" asp-action="Index">@L["Admin_Vaccines"]</a>
+            <a class="nav-link koko-admin-link @(currentController == "Hizmetler" ? "active" : "")" asp-area="Admin" asp-controller="Hizmetler" asp-action="Index">@L["Nav_Services"]</a>
+            <a class="nav-link koko-admin-link @(currentController == "UzmanlikAlanlari" ? "active" : "")" asp-area="Admin" asp-controller="UzmanlikAlanlari" asp-action="Index">@L["Admin_Specialties"]</a>
+            <a class="nav-link koko-admin-link @(currentController == "CalismaSaatleri" ? "active" : "")" asp-area="Admin" asp-controller="CalismaSaatleri" asp-action="Index">@L["Admin_WorkingHours"]</a>
+            <a class="nav-link koko-admin-link @(currentController == "KlinikBilgi" ? "active" : "")" asp-area="Admin" asp-controller="KlinikBilgi" asp-action="Edit">@L["Admin_ClinicInfo"]</a>
+            <a class="nav-link koko-admin-link @(currentController == "Veterinerler" ? "active" : "")" asp-area="Admin" asp-controller="Veterinerler" asp-action="Index">@L["Nav_Vets"]</a>
+            <a class="nav-link koko-admin-link @(currentController == "Musaitlikler" ? "active" : "")" asp-area="Admin" asp-controller="Musaitlikler" asp-action="Index">@L["Admin_Availability"]</a>
+            <a class="nav-link koko-admin-link @(currentController == "BlogYazilari" ? "active" : "")" asp-area="Admin" asp-controller="BlogYazilari" asp-action="Index">@L["Nav_Blog"]</a>
+            <a class="nav-link koko-admin-link @(currentController == "Sssler" ? "active" : "")" asp-area="Admin" asp-controller="Sssler" asp-action="Index">@L["Nav_Faq"]</a>
+            <a class="nav-link koko-admin-link @(currentController == "MusteriYorumlari" ? "active" : "")" asp-area="Admin" asp-controller="MusteriYorumlari" asp-action="Index">@L["Admin_Reviews"]</a>
+            <a class="nav-link koko-admin-link @(currentController == "GaleriFotolar" ? "active" : "")" asp-area="Admin" asp-controller="GaleriFotolar" asp-action="Index">@L["Nav_Gallery"]</a>
+            <a class="nav-link koko-admin-link @(currentController == "IletisimMesajlari" ? "active" : "")" asp-area="Admin" asp-controller="IletisimMesajlari" asp-action="Index">@L["Admin_Messages"]</a>
+            <hr class="border-light opacity-25" />
             <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-sm btn-light rounded-pill fw-semibold">@L["Admin_BackToSite"]</a>
         </div>
     </div>

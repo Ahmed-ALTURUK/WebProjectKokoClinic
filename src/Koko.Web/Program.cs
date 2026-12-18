@@ -118,6 +118,8 @@ builder.Services.AddScoped<IRandevuService, RandevuService>();
 builder.Services.AddScoped<IMuayeneNotuService, MuayeneNotuService>();
 builder.Services.AddScoped<IKisiselErisimAnahtariService, KisiselErisimAnahtariService>();
 builder.Services.AddScoped<IRaporService, RaporService>();
+builder.Services.Configure<SmtpAyarlari>(builder.Configuration.GetSection("Smtp"));
+builder.Services.AddScoped<IEpostaGonderici, SmtpEpostaGonderici>();
 
 // Localization: texts come from Localization/Resources/SharedResource*.resx
 builder.Services.AddLocalization(options => options.ResourcesPath = "Localization/Resources");

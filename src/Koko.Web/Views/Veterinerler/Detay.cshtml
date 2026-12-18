@@ -11,7 +11,7 @@
     <div class="col-lg-4">
         <div class="card koko-card overflow-hidden">
             <img src="@(string.IsNullOrWhiteSpace(Model.FotografYolu) ? "/img/vet-1.svg" : Model.FotografYolu)"
-                 alt="@Model.AdSoyad" class="koko-vet-img" style="height: 280px;" />
+                 alt="@Model.AdSoyad" class="koko-vet-img" />
             <div class="card-body p-4">
                 <h2 class="h4 fw-bold mb-1">@Model.AdSoyad</h2>
                 <p class="text-primary fw-semibold mb-3">@Model.Unvan</p>
@@ -61,11 +61,25 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach (var m in Model.Musaitlikler)
+                        @{
+                            var gunGruplari = Model.Musaitlikler
+                                .GroupBy(m => m.Gun)
+                                .OrderBy(g => g.Key == DayOfWeek.Sunday ? 7 : (int)g.Key);
+                        }
+                        @foreach (var gun in gunGruplari)
                         {
                             <tr>
-                                <td class="fw-semibold">@m.Gun.ToDisplayName(L)</td>
-                                <td class="text-end">@m.BaslangicSaati.ToString("HH:mm") – @m.BitisSaati.ToString("HH:mm")</td>
+                                <td class="fw-semibold">@gun.Key.ToDisplayName(L)</td>
+                                <td class="text-end">
+                                    <div class="d-inline-flex flex-wrap justify-content-end gap-2">
+                                        @foreach (var m in gun.OrderBy(x => x.BaslangicSaati))
+                                        {
+                                            <span class="badge rounded-pill fw-semibold px-3 py-2" style="background-color: #eaf4fb; color: var(--koko-dark);">
+                                                @m.BaslangicSaati.ToString("HH:mm") – @m.BitisSaati.ToString("HH:mm")
+                                            </span>
+                                        }
+                                    </div>
+                                </td>
                             </tr>
                         }
                     </tbody>

@@ -30,7 +30,7 @@ public class FileUploadServiceTests : IDisposable
     public async Task UploadImageAsync_ValidPng_SavesUnderUploadsAndDeletesOldUploadOnReplace()
     {
         var pngBytes = new byte[] { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00 };
-        var first = await _service.UploadImageAsync(CreateFormFile(pngBytes, "a.png"), "veterinerler.");
+        var first = await _service.UploadImageAsync(CreateFormFile(pngBytes, "a.png"), "veterinerler");
         Assert.True(first.BasariliMi);
         Assert.StartsWith("/uploads/veterinerler/", first.Deger);
 

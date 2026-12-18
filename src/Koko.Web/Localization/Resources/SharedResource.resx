@@ -318,4 +318,24 @@
   <data name="Error_500Title" xml:space="preserve"><value>Bir Hata Oluştu</value></data>
   <data name="Error_500Message" xml:space="preserve"><value>İsteğiniz işlenirken beklenmeyen bir hata oluştu. Lütfen daha sonra tekrar deneyiniz.</value></data>
   <data name="Error_BackHome" xml:space="preserve"><value>Anasayfaya Dön</value></data>
+  <data name="Auth_ForgotPassword" xml:space="preserve"><value>Şifremi Unuttum?</value></data>
+  <data name="Auth_ForgotPasswordTitle" xml:space="preserve"><value>Şifre Sıfırlama</value></data>
+  <data name="Auth_ForgotPasswordSubtitle" xml:space="preserve"><value>Kayıtlı e-posta adresinizi girin, size şifre sıfırlama bağlantısı gönderelim.</value></data>
+  <data name="Auth_SendResetLink" xml:space="preserve"><value>Sıfırlama Bağlantısı Gönder</value></data>
+  <data name="Auth_BackToLogin" xml:space="preserve"><value>Giriş sayfasına dön</value></data>
+  <data name="Auth_ForgotConfirmationTitle" xml:space="preserve"><value>E-postanızı Kontrol Edin</value></data>
+  <data name="Auth_ForgotConfirmationText" xml:space="preserve"><value>Eğer bu e-posta adresi sistemimizde kayıtlıysa, şifre sıfırlama bağlantısı gönderildi. Lütfen gelen kutunuzu ve spam klasörünüzü kontrol edin.</value></data>
+  <data name="Auth_DevResetNotice" xml:space="preserve"><value>Geliştirme Modu (SMTP ayarlanmadı): Test etmek için aşağıdaki sıfırlama bağlantısını kullanabilirsiniz.</value></data>
+  <data name="Auth_DevOpenResetLink" xml:space="preserve"><value>Şifre Sıfırlama Sayfasını Aç</value></data>
+  <data name="Auth_ResetPasswordTitle" xml:space="preserve"><value>Yeni Şifre Belirle</value></data>
+  <data name="Auth_ResetPasswordSubtitle" xml:space="preserve"><value>Hesabınız için yeni bir şifre oluşturun.</value></data>
+  <data name="Auth_ResetPasswordButton" xml:space="preserve"><value>Şifreyi Güncelle</value></data>
+  <data name="Auth_ResetInvalidToken" xml:space="preserve"><value>Şifre sıfırlama bağlantısı geçersiz veya süresi dolmuş. Lütfen yeni bir bağlantı isteyin.</value></data>
+  <data name="Auth_ResetSuccessTitle" xml:space="preserve"><value>Şifreniz Güncellendi</value></data>
+  <data name="Auth_ResetSuccessText" xml:space="preserve"><value>Şifreniz başarıyla değiştirildi. Artık yeni şifrenizle giriş yapabilirsiniz.</value></data>
+  <data name="Auth_ResetEmailSubject" xml:space="preserve"><value>KOKO Veteriner Kliniği — Şifre Sıfırlama</value></data>
+  <data name="Auth_ResetEmailBodyIntro" xml:space="preserve"><value>Hesabınız için şifre sıfırlama talebinde bulundunuz. Yeni şifrenizi belirlemek için aşağıdaki düğmeye tıklayın:</value></data>
+  <data name="Auth_ResetEmailButton" xml:space="preserve"><value>Şifremi Sıfırla</value></data>
+  <data name="Auth_ResetEmailFooter" xml:space="preserve"><value>Bu talebi siz oluşturmadıysanız bu e-postayı güvenle görmezden gelebilirsiniz.</value></data>
+  <data name="Field_YeniSifre" xml:space="preserve"><value>Yeni Şifre</value></data>
 </root>

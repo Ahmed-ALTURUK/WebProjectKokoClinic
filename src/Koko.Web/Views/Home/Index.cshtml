@@ -1,9 +1,10 @@
 @model HomeViewModel
 @{
     ViewData["Title"] = L["Nav_Home"].Value;
-    string IconPath(string ikonAdi) => ikonAdi switch
+    string ServiceImgPath(string ikonAdi) => ikonAdi switch
     {
-        "stethoscope" or "syringe" or "scissors" or "tooth" or "grooming" => $"/img/icon-{ikonAdi}.svg",
+        "stethoscope" or "syringe" or "scissors" or "tooth" => $"/img/service-{ikonAdi}.jpg",
+        "grooming" => "/img/service-grooming.svg",
         _ => "/img/icon-paw.svg"
     };
 }
@@ -22,39 +23,39 @@
                 <div class="carousel-inner py-3">
                     <div class="carousel-item active">
                         <div class="row align-items-center g-4">
-                            <div class="col-lg-7 text-center text-lg-start">
+                            <div class="col-lg-6 text-center text-lg-start">
                                 <h1 class="koko-hero-headline mb-3">@L["Hero1_Title"]</h1>
                                 <p class="lead opacity-90 mb-4">@L["Hero1_Sub"]</p>
                                 <a class="koko-hero-cta" asp-controller="Randevu" asp-action="Al">@L["Hero1_Cta"]</a>
                             </div>
-                            <div class="col-lg-5 text-center">
-                                <img src="~/img/hero-1.svg" alt="@L["App_Name"]" class="koko-hero-img" />
+                            <div class="col-lg-6 text-center">
+                                <img src="~/img/CatDoctor.png" alt="@L["App_Name"]" class="koko-hero-img koko-hero-img-lg" />
                             </div>
                         </div>
                     </div>
 
                     <div class="carousel-item">
                         <div class="row align-items-center g-4">
-                            <div class="col-lg-7 text-center text-lg-start">
+                            <div class="col-lg-6 text-center text-lg-start">
                                 <h2 class="koko-hero-headline mb-3">@L["Hero2_Title"]</h2>
                                 <p class="lead opacity-90 mb-4">@L["Hero2_Sub"]</p>
                                 <a class="koko-hero-cta" asp-controller="Hizmetler" asp-action="Index">@L["Hero2_Cta"]</a>
                             </div>
-                            <div class="col-lg-5 text-center">
-                                <img src="~/img/hero-2.svg" alt="@L["Home_ServicesTitle"]" class="koko-hero-img" />
+                            <div class="col-lg-6 text-center">
+                                <img src="~/img/hero-2.svg" alt="@L["Home_ServicesTitle"]" class="koko-hero-img koko-hero-img-lg" />
                             </div>
                         </div>
                     </div>
 
                     <div class="carousel-item">
                         <div class="row align-items-center g-4">
-                            <div class="col-lg-7 text-center text-lg-start">
+                            <div class="col-lg-6 text-center text-lg-start">
                                 <h2 class="koko-hero-headline mb-3">@L["Hero3_Title"]</h2>
                                 <p class="lead opacity-90 mb-4">@L["Hero3_Sub"]</p>
                                 <a class="koko-hero-cta" asp-controller="Veterinerler" asp-action="Index">@L["Hero3_Cta"]</a>
                             </div>
-                            <div class="col-lg-5 text-center">
-                                <img src="~/img/hero-3.svg" alt="@L["Home_VetsTitle"]" class="koko-hero-img" />
+                            <div class="col-lg-6 text-center">
+                                <img src="~/img/hero-3.svg" alt="@L["Home_VetsTitle"]" class="koko-hero-img koko-hero-img-lg" />
                             </div>
                         </div>
                     </div>
@@ -145,20 +146,20 @@
         @foreach (var h in Model.Hizmetler)
         {
             <div class="col-md-6 col-lg-4">
-                <div class="card koko-card h-100 p-4 bg-white">
-                    <div class="d-flex align-items-center gap-3 mb-3">
-                        <img src="@IconPath(h.IkonAdi)" alt="@h.Ad" width="52" height="52" />
-                        <div>
-                            <h3 class="h5 fw-bold mb-1">@h.Ad</h3>
-                            <span class="badge rounded-pill text-bg-light border">
+                <div class="card koko-card h-100 bg-white overflow-hidden">
+                    <img src="@ServiceImgPath(h.IkonAdi)" alt="@h.Ad" class="koko-service-img" />
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                            <h3 class="h5 fw-bold mb-0">@h.Ad</h3>
+                            <span class="badge rounded-pill text-bg-light border text-nowrap">
                                 @h.SureDakika @L["Common_Minutes"] · @h.Ucret.ToString("0.##") ₺
                             </span>
                         </div>
-                    </div>
-                    <p class="text-muted small flex-grow-1">@h.Aciklama</p>
-                    <div>
-                        <a asp-controller="Hizmetler" asp-action="Detay" asp-route-id="@h.Id"
-                           class="fw-semibold text-decoration-none">@L["Common_Details"] &rarr;</a>
+                        <p class="text-muted small flex-grow-1">@h.Aciklama</p>
+                        <div>
+                            <a asp-controller="Hizmetler" asp-action="Detay" asp-route-id="@h.Id"
+                               class="fw-semibold text-decoration-none">@L["Common_Details"] &rarr;</a>
+                        </div>
                     </div>
                 </div>
             </div>

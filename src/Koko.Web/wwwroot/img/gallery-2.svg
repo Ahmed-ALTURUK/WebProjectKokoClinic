@@ -1,1 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280"><rect width="400" height="280" rx="18" fill="#F2F2F2"/><circle cx="200" cy="115" r="52" fill="#8CC63F" opacity="0.2"/><circle cx="200" cy="115" r="32" fill="#8CC63F"/><text x="200" y="225" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#164A9E">KOKO Galeri 2</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="g2Bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6FBFF"/>
+      <stop offset="55%" stop-color="#EBF5FD"/>
+      <stop offset="100%" stop-color="#DCEEFB"/>
+    </linearGradient>
+    <linearGradient id="g2LampBeam" x1="400" y1="110" x2="400" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF5C8" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#FFF5C8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g2Bg)"/>
+  <path d="M0 0 H260 C210 75, 195 140, 110 175 C55 198, 22 225, 0 265 Z" fill="#CFE7F7" opacity="0.7"/>
+  <path d="M0 230 C35 195, 78 172, 138 150 C208 124, 228 62, 275 0" stroke="#2C6EB5" stroke-opacity="0.32" stroke-width="2" stroke-linecap="round"/>
+  <path d="M0 390 C170 350, 340 430, 530 410 C670 395, 740 365, 800 385 L800 500 L0 500 Z" fill="#C7E3F6" opacity="0.72"/>
+  <path d="M0 415 C175 378, 345 452, 535 432 C675 418, 745 390, 800 408" stroke="#2C6EB5" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Soft overhead surgical care lamp -->
+  <polygon points="330,115 470,115 585,390 215,390" fill="url(#g2LampBeam)"/>
+  <rect x="394" y="0" width="12" height="56" fill="#164A9E"/>
+  <path d="M322 108 C322 66, 356 48, 400 48 C444 48, 478 66, 478 108 Z" fill="#4091CA" stroke="#164A9E" stroke-width="3"/>
+  <ellipse cx="400" cy="108" rx="78" ry="14" fill="#FFFFFF" stroke="#164A9E" stroke-width="3"/>
+  <circle cx="366" cy="108" r="8" fill="#FFEBA8"/>
+  <circle cx="400" cy="108" r="9" fill="#FFEBA8"/>
+  <circle cx="434" cy="108" r="8" fill="#FFEBA8"/>
+
+  <!-- Sterile Care Shield Badge (left) -->
+  <g transform="translate(105 192)">
+    <path d="M56 10 L102 28 V68 C102 100, 80 124, 56 136 C32 124, 10 100, 10 68 V28 Z" fill="#FFFFFF" stroke="#4091CA" stroke-width="3.5"/>
+    <path d="M56 22 L90 36 V66 C90 91, 74 110, 56 120 C38 110, 22 91, 22 66 V36 Z" fill="#EAF7DB"/>
+    <rect x="49" y="48" width="14" height="44" rx="5" fill="#8CC63F"/>
+    <rect x="34" y="63" width="44" height="14" rx="5" fill="#8CC63F"/>
+  </g>
+
+  <!-- Cozy recovery bed + peacefully resting puppy -->
+  <g transform="translate(230 236)">
+    <!-- Bed base -->
+    <rect x="20" y="132" width="300" height="44" rx="22" fill="#4091CA" stroke="#164A9E" stroke-width="3"/>
+    <rect x="36" y="114" width="268" height="34" rx="17" fill="#FFFFFF" stroke="#2C6EB5" stroke-width="2.5"/>
+    <!-- Cozy green blanket -->
+    <path d="M130 98 C165 78, 255 82, 286 116 C294 126, 290 144, 274 144 H126 C116 144, 118 106, 130 98 Z" fill="#8CC63F" stroke="#5E9424" stroke-width="3"/>
+    <path d="M148 116 H262" stroke="#D9F1B8" stroke-width="4" stroke-linecap="round"/>
+    <!-- Cute sleeping puppy head -->
+    <ellipse cx="108" cy="96" rx="44" ry="38" fill="#E8B87D" stroke="#9E6A32" stroke-width="3"/>
+    <!-- Floppy ears -->
+    <ellipse cx="66" cy="102" rx="16" ry="28" transform="rotate(14 66 102)" fill="#C68B4B" stroke="#9E6A32" stroke-width="3"/>
+    <ellipse cx="148" cy="100" rx="15" ry="26" transform="rotate(-18 148 100)" fill="#C68B4B" stroke="#9E6A32" stroke-width="3"/>
+    <!-- Muzzle -->
+    <ellipse cx="108" cy="108" rx="22" ry="15" fill="#FFF1DC"/>
+    <ellipse cx="108" cy="102" rx="7.5" ry="5.5" fill="#4A3219"/>
+    <!-- Peaceful closed eyes -->
+    <path d="M86 88 Q94 96 102 88" stroke="#4A3219" stroke-width="3" stroke-linecap="round"/>
+    <path d="M114 88 Q122 96 130 88" stroke="#4A3219" stroke-width="3" stroke-linecap="round"/>
+    <!-- Soft smile & blush -->
+    <path d="M100 112 Q108 119 116 112" stroke="#4A3219" stroke-width="2.4" stroke-linecap="round"/>
+    <ellipse cx="80" cy="102" rx="7" ry="4" fill="#FF9EAB" opacity="0.65"/>
+    <ellipse cx="136" cy="102" rx="7" ry="4" fill="#FF9EAB" opacity="0.65"/>
+    <!-- Gentle floating Zzz / heart -->
+    <path d="M214 48 C214 40, 226 36, 232 45 C238 36, 250 40, 250 48 C250 60, 232 70, 232 70 C232 70, 214 60, 214 48 Z" fill="#8CC63F"/>
+  </g>
+
+  <!-- Sterile tray icon (right) -->
+  <g transform="translate(606 238)">
+    <rect x="0" y="72" width="110" height="16" rx="8" fill="#FFFFFF" stroke="#2C6EB5" stroke-width="3"/>
+    <rect x="18" y="34" width="28" height="38" rx="8" fill="#79BCE5" stroke="#164A9E" stroke-width="2.5"/>
+    <rect x="24" y="24" width="16" height="12" rx="4" fill="#FFFFFF" stroke="#164A9E" stroke-width="2.5"/>
+    <circle cx="74" cy="52" r="20" fill="#EBF7DB" stroke="#8CC63F" stroke-width="3"/>
+    <path d="M66 52 L72 58 L84 44" stroke="#5E9424" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Sparkles -->
+  <path d="M565 148 L570 162 L584 167 L570 172 L565 186 L560 172 L546 167 L560 162 Z" fill="#4091CA" opacity="0.65"/>
+  <path d="M235 138 L239 148 L249 152 L239 156 L235 166 L231 156 L221 152 L231 148 Z" fill="#8CC63F" opacity="0.75"/>
+</svg>

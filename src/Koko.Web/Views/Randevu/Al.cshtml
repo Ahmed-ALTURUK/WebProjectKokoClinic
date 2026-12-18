@@ -5,7 +5,15 @@
 }
 
 <div class="card koko-card shadow-sm p-4 p-md-5 mx-auto" style="max-width: 860px;">
-    <h2 class="h4 koko-section-title mb-4">@L["Nav_BookAppointment"]</h2>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+        <h2 class="h4 koko-section-title mb-0">@L["Nav_BookAppointment"]</h2>
+        @if (Model.Hayvanlar.Count > 0)
+        {
+            <a asp-controller="Hayvanlarim" asp-action="Create" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">
+                + @L["Booking_AddPetLink"]
+            </a>
+        }
+    </div>
 
     @if (Model.Hayvanlar.Count == 0)
     {

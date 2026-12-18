@@ -1,1 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280"><rect width="400" height="280" rx="18" fill="#F2F2F2"/><circle cx="200" cy="115" r="52" fill="#8CC63F" opacity="0.2"/><circle cx="200" cy="115" r="32" fill="#8CC63F"/><text x="200" y="225" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#164A9E">KOKO Galeri 1</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="g1Bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="55%" stop-color="#F1F8FE"/>
+      <stop offset="100%" stop-color="#E1F0FB"/>
+    </linearGradient>
+    <radialGradient id="g1Sun" cx="12%" cy="10%" r="65%">
+      <stop offset="0%" stop-color="#FFEBA8" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFEBA8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Pastel storybook background -->
+  <rect width="800" height="500" fill="url(#g1Bg)"/>
+  <circle cx="95" cy="50" r="320" fill="url(#g1Sun)"/>
+  <path d="M520 0 C560 70, 540 140, 625 180 C705 215, 750 245, 800 300 L800 0 Z" fill="#D5ECFA" opacity="0.7"/>
+  <path d="M620 0 C655 55, 675 95, 745 125 C775 138, 790 155, 800 175 L800 0 Z" fill="#79BCE5" opacity="0.45"/>
+  <path d="M555 0 C595 62, 585 128, 668 164 C735 194, 770 222, 800 264" stroke="#2C6EB5" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+  <path d="M0 375 C135 340, 260 420, 430 410 C600 400, 690 355, 800 385 L800 500 L0 500 Z" fill="#CFE7F7" opacity="0.75"/>
+  <path d="M0 402 C140 372, 265 444, 435 432 C605 420, 695 382, 800 408" stroke="#2C6EB5" stroke-opacity="0.32" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Clinic wall monitor -->
+  <rect x="88" y="88" width="168" height="118" rx="18" fill="#FFFFFF" stroke="#4091CA" stroke-width="3"/>
+  <rect x="102" y="102" width="140" height="74" rx="10" fill="#EBF6FD"/>
+  <path d="M114 142 H142 L154 118 L168 162 L180 132 L192 142 H230" stroke="#8CC63F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="222" cy="118" r="6" fill="#4091CA"/>
+  <rect x="128" y="186" width="88" height="8" rx="4" fill="#CBE4F6"/>
+
+  <!-- Potted plant -->
+  <g transform="translate(620 218)">
+    <path d="M35 108 C22 72, 12 48, 22 24 C36 44, 46 72, 46 108 Z" fill="#8CC63F"/>
+    <path d="M46 108 C48 64, 62 32, 80 16 C82 48, 70 78, 56 108 Z" fill="#6FB32E"/>
+    <path d="M52 108 C72 80, 92 64, 108 60 C96 86, 78 102, 58 108 Z" fill="#A2D65E"/>
+    <path d="M22 106 H82 L74 152 C73 158, 68 162, 62 162 H42 C36 162, 31 158, 30 152 Z" fill="#4091CA" stroke="#164A9E" stroke-width="2.5"/>
+    <rect x="16" y="98" width="72" height="14" rx="7" fill="#79BCE5" stroke="#164A9E" stroke-width="2.5"/>
+  </g>
+
+  <!-- Modern Exam Table -->
+  <rect x="235" y="328" width="330" height="24" rx="12" fill="#FFFFFF" stroke="#2C6EB5" stroke-width="3"/>
+  <rect x="255" y="352" width="290" height="16" rx="8" fill="#8BC4EA"/>
+  <rect x="372" y="368" width="56" height="84" rx="10" fill="#4091CA" stroke="#164A9E" stroke-width="2.5"/>
+  <rect x="318" y="446" width="164" height="16" rx="8" fill="#164A9E"/>
+
+  <!-- Cute Orange Tabby Cat sitting happily on exam table -->
+  <g transform="translate(320 148)">
+    <!-- Tail -->
+    <path d="M132 155 C166 155, 178 122, 162 100 C152 88, 138 98, 146 112" stroke="#F49B42" stroke-width="16" stroke-linecap="round"/>
+    <!-- Body -->
+    <ellipse cx="82" cy="138" rx="52" ry="44" fill="#F8AD55" stroke="#B5651D" stroke-width="3"/>
+    <ellipse cx="82" cy="146" rx="30" ry="28" fill="#FFE6C2"/>
+    <!-- Paws -->
+    <ellipse cx="56" cy="176" rx="14" ry="10" fill="#FFE6C2" stroke="#B5651D" stroke-width="2.5"/>
+    <ellipse cx="108" cy="176" rx="14" ry="10" fill="#FFE6C2" stroke="#B5651D" stroke-width="2.5"/>
+    <!-- Ears -->
+    <path d="M36 62 L28 16 L68 42 Z" fill="#F8AD55" stroke="#B5651D" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M39 54 L35 28 L59 44 Z" fill="#FFCBD2"/>
+    <path d="M128 62 L136 16 L96 42 Z" fill="#F8AD55" stroke="#B5651D" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M125 54 L129 28 L105 44 Z" fill="#FFCBD2"/>
+    <!-- Head -->
+    <ellipse cx="82" cy="74" rx="50" ry="42" fill="#F8AD55" stroke="#B5651D" stroke-width="3"/>
+    <!-- Forehead stripes -->
+    <path d="M82 34 V48 M68 38 L72 50 M96 38 L92 50" stroke="#D97B27" stroke-width="4" stroke-linecap="round"/>
+    <!-- Eyes -->
+    <circle cx="63" cy="72" r="7.5" fill="#222222"/>
+    <circle cx="65.5" cy="69.5" r="2.5" fill="#FFFFFF"/>
+    <circle cx="101" cy="72" r="7.5" fill="#222222"/>
+    <circle cx="103.5" cy="69.5" r="2.5" fill="#FFFFFF"/>
+    <!-- Blush -->
+    <ellipse cx="48" cy="84" rx="8" ry="5" fill="#FF9EAB" opacity="0.7"/>
+    <ellipse cx="116" cy="84" rx="8" ry="5" fill="#FF9EAB" opacity="0.7"/>
+    <!-- Nose & Smile -->
+    <path d="M77 82 H87 L82 88 Z" fill="#E87A88"/>
+    <path d="M82 88 C78 95, 70 95, 68 90 M82 88 C86 95, 94 95, 96 90" stroke="#7A4414" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Whiskers -->
+    <path d="M36 78 H16 M38 86 H18 M128 78 H148 M126 86 H146" stroke="#B5651D" stroke-width="2" stroke-linecap="round"/>
+    <!-- Cute green collar -->
+    <path d="M46 108 Q82 122 118 108" stroke="#8CC63F" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="82" cy="118" r="7" fill="#FFD15C" stroke="#B5651D" stroke-width="2"/>
+  </g>
+
+  <!-- Stethoscope resting on table -->
+  <g transform="translate(245 268)">
+    <path d="M18 56 C18 26, 54 16, 62 42 C68 62, 42 74, 24 66" stroke="#164A9E" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="20" cy="60" r="13" fill="#4091CA" stroke="#164A9E" stroke-width="3"/>
+    <circle cx="20" cy="60" r="6" fill="#EBF6FD"/>
+  </g>
+
+  <!-- Floating bokeh & heart -->
+  <circle cx="290" cy="112" r="14" fill="#FFEBA8" opacity="0.65"/>
+  <circle cx="536" cy="126" r="18" fill="#BFE2F7" opacity="0.6"/>
+  <path d="M512 186 C512 176, 526 172, 532 182 C538 172, 552 176, 552 186 C552 200, 532 212, 532 212 C532 212, 512 200, 512 186 Z" fill="#8CC63F" opacity="0.85"/>
+</svg>

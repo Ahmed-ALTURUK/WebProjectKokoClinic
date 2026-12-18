@@ -318,4 +318,24 @@
   <data name="Error_500Title" xml:space="preserve"><value>Something Went Wrong</value></data>
   <data name="Error_500Message" xml:space="preserve"><value>An unexpected error occurred while processing your request. Please try again later.</value></data>
   <data name="Error_BackHome" xml:space="preserve"><value>Back to Home</value></data>
+  <data name="Auth_ForgotPassword" xml:space="preserve"><value>Forgot Password?</value></data>
+  <data name="Auth_ForgotPasswordTitle" xml:space="preserve"><value>Reset Password</value></data>
+  <data name="Auth_ForgotPasswordSubtitle" xml:space="preserve"><value>Enter your registered email address and we will send you a password reset link.</value></data>
+  <data name="Auth_SendResetLink" xml:space="preserve"><value>Send Reset Link</value></data>
+  <data name="Auth_BackToLogin" xml:space="preserve"><value>Back to login</value></data>
+  <data name="Auth_ForgotConfirmationTitle" xml:space="preserve"><value>Check Your Email</value></data>
+  <data name="Auth_ForgotConfirmationText" xml:space="preserve"><value>If an account with that email exists, a password reset link has been sent. Please check your inbox and spam folder.</value></data>
+  <data name="Auth_DevResetNotice" xml:space="preserve"><value>Development Mode (SMTP not configured): Use the reset link below to test.</value></data>
+  <data name="Auth_DevOpenResetLink" xml:space="preserve"><value>Open Reset Password Page</value></data>
+  <data name="Auth_ResetPasswordTitle" xml:space="preserve"><value>Set New Password</value></data>
+  <data name="Auth_ResetPasswordSubtitle" xml:space="preserve"><value>Create a new password for your account.</value></data>
+  <data name="Auth_ResetPasswordButton" xml:space="preserve"><value>Update Password</value></data>
+  <data name="Auth_ResetInvalidToken" xml:space="preserve"><value>The password reset link is invalid or has expired. Please request a new one.</value></data>
+  <data name="Auth_ResetSuccessTitle" xml:space="preserve"><value>Password Updated</value></data>
+  <data name="Auth_ResetSuccessText" xml:space="preserve"><value>Your password has been changed successfully. You can now log in with your new password.</value></data>
+  <data name="Auth_ResetEmailSubject" xml:space="preserve"><value>KOKO Veterinary Clinic — Password Reset</value></data>
+  <data name="Auth_ResetEmailBodyIntro" xml:space="preserve"><value>You requested a password reset for your account. Click the button below to set a new password:</value></data>
+  <data name="Auth_ResetEmailButton" xml:space="preserve"><value>Reset My Password</value></data>
+  <data name="Auth_ResetEmailFooter" xml:space="preserve"><value>If you did not request this, you can safely ignore this email.</value></data>
+  <data name="Field_YeniSifre" xml:space="preserve"><value>New Password</value></data>
 </root>

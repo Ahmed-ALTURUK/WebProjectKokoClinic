@@ -3,27 +3,41 @@
 @inject SignInManager<ApplicationUser> SignInManager
 @inject UserManager<ApplicationUser> UserManager
 
-@* Top bar authentication links: shows full name (or email) + Logout when signed in, or Register + Login when signed out. *@
-<div class="d-flex align-items-center gap-2 koko-auth-links">
-    @if (SignInManager.IsSignedIn(User))
-    {
-        var currentUser = await UserManager.GetUserAsync(User);
-        var displayName = !string.IsNullOrWhiteSpace(currentUser?.AdSoyad)
-            ? currentUser.AdSoyad
-            : UserManager.GetUserName(User);
+@if (SignInManager.IsSignedIn(User))
+{
+    var currentUser = await UserManager.GetUserAsync(User);
+    var displayName = !string.IsNullOrWhiteSpace(currentUser?.AdSoyad)
+        ? currentUser.AdSoyad
+        : UserManager.GetUserName(User);
 
-        <a class="koko-topbar-link fw-semibold" asp-area="Identity" asp-page="/Account/Manage/Index">
-            @displayName
-        </a>
-        <span class="opacity-50">|</span>
-        <form class="d-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" method="post">
-            <button type="submit" class="btn btn-link p-0 koko-topbar-link text-decoration-none">@L["Nav_Logout"]</button>
-        </form>
-    }
-    else
-    {
-        <a class="koko-topbar-link" asp-area="Identity" asp-page="/Account/Register">@L["Nav_Register"]</a>
-        <span class="opacity-50">|</span>
-        <a class="koko-topbar-link fw-semibold" asp-area="Identity" asp-page="/Account/Login">@L["Nav_Login"]</a>
-    }
-</div>
+    <div class="dropdown">
+        <button class="koko-nav-chip dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"></path>
+            </svg>
+            <span class="koko-user-name">@displayName</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end koko-dropdown shadow-lg border-0 mt-2">
+            <li>
+                <a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Index">@L["Profile_Title"]</a>
+            </li>
+            <li>
+                <a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Tokens">@L["Tokens_Title"]</a>
+            </li>
+            <li><hr class="dropdown-divider" /></li>
+            <li>
+                <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" method="post">
+                    <button type="submit" class="dropdown-item text-danger fw-semibold">@L["Nav_Logout"]</button>
+                </form>
+            </li>
+        </ul>
+    </div>
+}
+else
+{
+    <div class="d-flex align-items-center gap-2">
+        <a class="koko-nav-chip" asp-area="Identity" asp-page="/Account/Login">@L["Nav_Login"]</a>
+        <a class="koko-nav-chip koko-nav-chip-outline" asp-area="Identity" asp-page="/Account/Register">@L["Nav_Register"]</a>
+    </div>
+}

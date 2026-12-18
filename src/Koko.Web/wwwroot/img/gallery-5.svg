@@ -1,1 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280"><rect width="400" height="280" rx="18" fill="#F2F2F2"/><circle cx="200" cy="115" r="52" fill="#8CC63F" opacity="0.2"/><circle cx="200" cy="115" r="32" fill="#8CC63F"/><text x="200" y="225" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#164A9E">KOKO Galeri 5</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="g5Bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="55%" stop-color="#EFF8FE"/>
+      <stop offset="100%" stop-color="#DCF0FC"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g5Bg)"/>
+  <path d="M510 0 C555 68, 545 145, 628 185 C705 222, 755 248, 800 310 L800 0 Z" fill="#D5ECFA" opacity="0.72"/>
+  <path d="M545 0 C590 62, 582 132, 662 168 C730 198, 768 224, 800 278" stroke="#2C6EB5" stroke-opacity="0.34" stroke-width="2" stroke-linecap="round"/>
+  <path d="M0 388 C160 355, 310 432, 490 412 C645 395, 725 362, 800 388 L800 500 L0 500 Z" fill="#CBE6F7" opacity="0.76"/>
+  <path d="M0 416 C165 385, 315 456, 495 436 C650 420, 730 388, 800 414" stroke="#2C6EB5" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Cute Fluffy White Puppy in Spa Bath -->
+  <g transform="translate(215 112)">
+    <!-- Fluffy head & cloud ears -->
+    <circle cx="116" cy="96" r="28" fill="#FFFFFF" stroke="#6E8CA3" stroke-width="3"/>
+    <circle cx="234" cy="96" r="28" fill="#FFFFFF" stroke="#6E8CA3" stroke-width="3"/>
+    <circle cx="132" cy="70" r="26" fill="#FFFFFF" stroke="#6E8CA3" stroke-width="3"/>
+    <circle cx="218" cy="70" r="26" fill="#FFFFFF" stroke="#6E8CA3" stroke-width="3"/>
+    <circle cx="175" cy="56" r="30" fill="#FFFFFF" stroke="#6E8CA3" stroke-width="3"/>
+    <ellipse cx="175" cy="112" rx="58" ry="48" fill="#FFFFFF" stroke="#6E8CA3" stroke-width="3"/>
+    <!-- Soap bubble crown on head -->
+    <circle cx="175" cy="26" r="18" fill="#E3F4FD" stroke="#79BCE5" stroke-width="2.5"/>
+    <circle cx="195" cy="34" r="11" fill="#E3F4FD" stroke="#79BCE5" stroke-width="2"/>
+    <!-- Happy eyes -->
+    <circle cx="155" cy="108" r="7.5" fill="#222222"/>
+    <circle cx="157.5" cy="105.5" r="2.5" fill="#FFFFFF"/>
+    <circle cx="195" cy="108" r="7.5" fill="#222222"/>
+    <circle cx="197.5" cy="105.5" r="2.5" fill="#FFFFFF"/>
+    <ellipse cx="138" cy="122" rx="8" ry="5" fill="#FF9EAB" opacity="0.72"/>
+    <ellipse cx="212" cy="122" rx="8" ry="5" fill="#FF9EAB" opacity="0.72"/>
+    <ellipse cx="175" cy="122" rx="7.5" ry="5.5" fill="#3D2610"/>
+    <path d="M164 132 Q175 142 186 132" stroke="#3D2610" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Foam bubbles along tub rim -->
+    <circle cx="56" cy="176" r="26" fill="#FFFFFF" stroke="#79BCE5" stroke-width="2.5"/>
+    <circle cx="98" cy="168" r="30" fill="#FFFFFF" stroke="#79BCE5" stroke-width="2.5"/>
+    <circle cx="146" cy="174" r="28" fill="#FFFFFF" stroke="#79BCE5" stroke-width="2.5"/>
+    <circle cx="204" cy="174" r="28" fill="#FFFFFF" stroke="#79BCE5" stroke-width="2.5"/>
+    <circle cx="252" cy="168" r="30" fill="#FFFFFF" stroke="#79BCE5" stroke-width="2.5"/>
+    <circle cx="294" cy="176" r="24" fill="#FFFFFF" stroke="#79BCE5" stroke-width="2.5"/>
+
+    <!-- Cute Yellow Rubber Duck on rim -->
+    <g transform="translate(262 126)">
+      <ellipse cx="26" cy="34" rx="22" ry="15" fill="#FFD55A" stroke="#C48B1A" stroke-width="2.5"/>
+      <circle cx="18" cy="18" r="13" fill="#FFD55A" stroke="#C48B1A" stroke-width="2.5"/>
+      <ellipse cx="6" cy="20" rx="6" ry="3.5" fill="#F48B36"/>
+      <circle cx="15" cy="15" r="2.4" fill="#222222"/>
+    </g>
+
+    <!-- Pastel Blue Spa Bathtub -->
+    <path d="M22 184 H328 L308 286 C303 310, 282 326, 258 326 H92 C68 326, 47 310, 42 286 Z" fill="#4091CA" stroke="#164A9E" stroke-width="3.5"/>
+    <rect x="10" y="174" width="330" height="22" rx="11" fill="#79BCE5" stroke="#164A9E" stroke-width="3.5"/>
+    <path d="M84 326 L72 346 M266 326 L278 346" stroke="#164A9E" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Grooming comb (left) & floating bubbles -->
+  <g transform="translate(90 218) rotate(-24)">
+    <rect x="0" y="0" width="96" height="20" rx="10" fill="#8CC63F" stroke="#5E9424" stroke-width="2.8"/>
+    <path d="M16 20 V42 M30 20 V42 M44 20 V42 M58 20 V42 M72 20 V42 M84 20 V42" stroke="#5E9424" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <circle cx="156" cy="126" r="20" fill="#FFFFFF" stroke="#79BCE5" stroke-width="2.5" opacity="0.88"/>
+  <circle cx="196" cy="96" r="11" fill="#FFFFFF" stroke="#8CC63F" stroke-width="2.2" opacity="0.88"/>
+  <circle cx="634" cy="150" r="24" fill="#FFFFFF" stroke="#79BCE5" stroke-width="2.5" opacity="0.88"/>
+  <circle cx="672" cy="204" r="14" fill="#FFFFFF" stroke="#8CC63F" stroke-width="2.2" opacity="0.88"/>
+  <path d="M620 264 L625 278 L639 283 L625 288 L620 302 L615 288 L601 283 L615 278 Z" fill="#8CC63F" opacity="0.8"/>
+</svg>

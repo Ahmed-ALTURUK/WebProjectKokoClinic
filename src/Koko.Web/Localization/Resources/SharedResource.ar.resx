@@ -318,4 +318,24 @@
   <data name="Error_500Title" xml:space="preserve"><value>حدث خطأ غير متوقع</value></data>
   <data name="Error_500Message" xml:space="preserve"><value>حدث خطأ أثناء معالجة طلبك. يرجى المحاولة مرة أخرى لاحقاً.</value></data>
   <data name="Error_BackHome" xml:space="preserve"><value>العودة إلى الرئيسية</value></data>
+  <data name="Auth_ForgotPassword" xml:space="preserve"><value>نسيت كلمة المرور؟</value></data>
+  <data name="Auth_ForgotPasswordTitle" xml:space="preserve"><value>إعادة تعيين كلمة المرور</value></data>
+  <data name="Auth_ForgotPasswordSubtitle" xml:space="preserve"><value>أدخل بريدك الإلكتروني المسجّل وسنرسل لك رابط إعادة تعيين كلمة المرور.</value></data>
+  <data name="Auth_SendResetLink" xml:space="preserve"><value>إرسال رابط إعادة التعيين</value></data>
+  <data name="Auth_BackToLogin" xml:space="preserve"><value>العودة إلى تسجيل الدخول</value></data>
+  <data name="Auth_ForgotConfirmationTitle" xml:space="preserve"><value>تحقق من بريدك الإلكتروني</value></data>
+  <data name="Auth_ForgotConfirmationText" xml:space="preserve"><value>إذا كان هذا البريد الإلكتروني مسجّلاً لدينا، فقد تم إرسال رابط إعادة تعيين كلمة المرور. يرجى التحقق من صندوق الوارد والرسائل غير المرغوب فيها.</value></data>
+  <data name="Auth_DevResetNotice" xml:space="preserve"><value>وضع التطوير (لم يتم إعداد SMTP): يمكنك استخدام رابط إعادة التعيين أدناه للتجربة.</value></data>
+  <data name="Auth_DevOpenResetLink" xml:space="preserve"><value>فتح صفحة إعادة تعيين كلمة المرور</value></data>
+  <data name="Auth_ResetPasswordTitle" xml:space="preserve"><value>تعيين كلمة مرور جديدة</value></data>
+  <data name="Auth_ResetPasswordSubtitle" xml:space="preserve"><value>أنشئ كلمة مرور جديدة لحسابك.</value></data>
+  <data name="Auth_ResetPasswordButton" xml:space="preserve"><value>تحديث كلمة المرور</value></data>
+  <data name="Auth_ResetInvalidToken" xml:space="preserve"><value>رابط إعادة تعيين كلمة المرور غير صالح أو منتهي الصلاحية. يرجى طلب رابط جديد.</value></data>
+  <data name="Auth_ResetSuccessTitle" xml:space="preserve"><value>تم تحديث كلمة المرور</value></data>
+  <data name="Auth_ResetSuccessText" xml:space="preserve"><value>تم تغيير كلمة المرور بنجاح. يمكنك الآن تسجيل الدخول بكلمة المرور الجديدة.</value></data>
+  <data name="Auth_ResetEmailSubject" xml:space="preserve"><value>عيادة كوكو البيطرية — إعادة تعيين كلمة المرور</value></data>
+  <data name="Auth_ResetEmailBodyIntro" xml:space="preserve"><value>لقد طلبت إعادة تعيين كلمة المرور لحسابك. اضغط على الزر أدناه لتعيين كلمة مرور جديدة:</value></data>
+  <data name="Auth_ResetEmailButton" xml:space="preserve"><value>إعادة تعيين كلمة المرور</value></data>
+  <data name="Auth_ResetEmailFooter" xml:space="preserve"><value>إذا لم تطلب ذلك، يمكنك تجاهل هذه الرسالة بأمان.</value></data>
+  <data name="Field_YeniSifre" xml:space="preserve"><value>كلمة المرور الجديدة</value></data>
 </root>

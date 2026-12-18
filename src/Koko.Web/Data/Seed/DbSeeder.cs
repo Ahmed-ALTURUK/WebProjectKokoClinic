@@ -243,7 +243,7 @@ public static class DbSeeder
             AdSoyad = "Dr. Elif Kaya",
             Unvan = "Başhekim · Cerrahi Uzmanı",
             Biyografi = "10 yılı aşkın deneyimiyle küçük hayvan cerrahisi ve iç hastalıkları alanında hizmet vermektedir.",
-            FotografYolu = "/img/vet-1.svg",
+            FotografYolu = "/img/vet-1.jpg",
             KullaniciId = vet1User.Id,
             AktifMi = true,
             UzmanlikAlanlari = new List<UzmanlikAlani> { uzmanliklar["Küçük Hayvan"], uzmanliklar["Cerrahi"] },
@@ -270,7 +270,7 @@ public static class DbSeeder
             AdSoyad = "Dr. Mert Demir",
             Unvan = "Veteriner Hekim · Dermatoloji",
             Biyografi = "Deri hastalıkları, alerji yönetimi, ağız-diş sağlığı ve medikal bakım konularında uzmanlaşmıştır.",
-            FotografYolu = "/img/vet-2.svg",
+            FotografYolu = "/img/vet-2.jpg",
             KullaniciId = vet2User.Id,
             AktifMi = true,
             UzmanlikAlanlari = new List<UzmanlikAlani> { uzmanliklar["Küçük Hayvan"], uzmanliklar["Dermatoloji"] },
@@ -291,7 +291,7 @@ public static class DbSeeder
             AdSoyad = "Dr. Zeynep Arslan",
             Unvan = "Veteriner Hekim · Egzotik Dostlar",
             Biyografi = "Kuş, tavşan, hamster gibi egzotik dostların yanı sıra kedi ve köpek koruyucu hekimliği ile ilgilenmektedir.",
-            FotografYolu = "/img/vet-3.svg",
+            FotografYolu = "/img/vet-3.jpg",
             KullaniciId = vet3User.Id,
             AktifMi = true,
             UzmanlikAlanlari = new List<UzmanlikAlani> { uzmanliklar["Egzotik Hayvan"], uzmanliklar["Küçük Hayvan"] },
@@ -528,7 +528,7 @@ public static class DbSeeder
                     Ozet = "Evde yaşayan kedilerin bile ölümcül viral hastalıklardan korunması için düzenli aşılama şarttır.",
                     Icerik = "Kediler dışarı çıkmasa bile ayakkabı ve kıyafetlerle taşınabilen virüslere maruz kalabilir. " +
                              "Karma aşı ve kuduz aşısı, dostunuzun bağışıklık sistemini güçlü tutar ve uzun ömürlü olmasını sağlar.",
-                    GorselYolu = "/img/blog-1.svg",
+                    GorselYolu = "/img/blog-1.jpg",
                     YayinTarihi = now.AddDays(-20)
                 },
                 new BlogYazisi
@@ -537,7 +537,7 @@ public static class DbSeeder
                     Ozet = "Ağız kokusu ve diş eti kızarıklığı, evcil dostunuzda diş taşı birikiminin ilk işaretleri olabilir.",
                     Icerik = "Düzenli fırçalama ve yıllık veteriner diş kontrolleri, hem diş kayıplarını hem de diş eti kaynaklı " +
                              "enfeksiyonların iç organlara yayılmasını önler.",
-                    GorselYolu = "/img/blog-2.svg",
+                    GorselYolu = "/img/blog-2.jpg",
                     YayinTarihi = now.AddDays(-10)
                 },
                 new BlogYazisi
@@ -546,7 +546,7 @@ public static class DbSeeder
                     Ozet = "Ani sıcaklık değişimleri ve hava akımları egzotik kuşlarda solunum yolu sorunlarına yol açabilir.",
                     Icerik = "Kafes konumunun cereyandan uzak tutulması, taze su ve dengeli tohum-sebze beslenmesi mevsim " +
                              "geçişlerinde kuşların direncini korur.",
-                    GorselYolu = "/img/blog-3.svg",
+                    GorselYolu = "/img/blog-3.jpg",
                     YayinTarihi = now.AddDays(-3)
                 });
         }

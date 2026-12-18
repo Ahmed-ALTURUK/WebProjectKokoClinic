@@ -1,1 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280"><rect width="400" height="280" rx="18" fill="#F2F2F2"/><circle cx="200" cy="115" r="52" fill="#8CC63F" opacity="0.2"/><circle cx="200" cy="115" r="32" fill="#8CC63F"/><text x="200" y="225" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#164A9E">KOKO Galeri 6</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="g6Bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF3"/>
+      <stop offset="55%" stop-color="#F1F9FE"/>
+      <stop offset="100%" stop-color="#DCEFFB"/>
+    </linearGradient>
+    <radialGradient id="g6Sun" cx="15%" cy="10%" r="70%">
+      <stop offset="0%" stop-color="#FFEBA8" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFEBA8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g6Bg)"/>
+  <circle cx="110" cy="52" r="340" fill="url(#g6Sun)"/>
+  <path d="M525 0 C568 72, 558 144, 636 184 C710 220, 756 248, 800 308 L800 0 Z" fill="#D5ECFA" opacity="0.72"/>
+  <path d="M558 0 C600 64, 592 132, 668 168 C735 198, 772 225, 800 278" stroke="#2C6EB5" stroke-opacity="0.34" stroke-width="2" stroke-linecap="round"/>
+  <path d="M0 370 C150 335, 305 420, 485 402 C635 388, 720 356, 800 384 L800 500 L0 500 Z" fill="#CBE6F7" opacity="0.76"/>
+  <path d="M0 398 C155 365, 310 444, 490 426 C640 412, 725 382, 800 408" stroke="#2C6EB5" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Cozy round clinic rug -->
+  <ellipse cx="400" cy="408" rx="285" ry="44" fill="#8CC63F" opacity="0.34"/>
+  <ellipse cx="400" cy="404" rx="236" ry="30" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- Happy Golden Dog (center) -->
+  <g transform="translate(298 134)">
+    <ellipse cx="102" cy="204" rx="64" ry="56" fill="#F2BE68" stroke="#A66D24" stroke-width="3.5"/>
+    <ellipse cx="102" cy="212" rx="38" ry="36" fill="#FFF1D4"/>
+    <ellipse cx="38" cy="118" rx="20" ry="42" transform="rotate(14 38 118)" fill="#DC9F44" stroke="#A66D24" stroke-width="3.2"/>
+    <ellipse cx="166" cy="118" rx="20" ry="42" transform="rotate(-14 166 118)" fill="#DC9F44" stroke="#A66D24" stroke-width="3.2"/>
+    <ellipse cx="102" cy="108" rx="58" ry="50" fill="#F2BE68" stroke="#A66D24" stroke-width="3.5"/>
+    <circle cx="80" cy="98" r="7.5" fill="#222222"/>
+    <circle cx="82.5" cy="95.5" r="2.5" fill="#FFFFFF"/>
+    <circle cx="124" cy="98" r="7.5" fill="#222222"/>
+    <circle cx="126.5" cy="95.5" r="2.5" fill="#FFFFFF"/>
+    <ellipse cx="62" cy="114" rx="9" ry="5" fill="#FF9EAB" opacity="0.7"/>
+    <ellipse cx="142" cy="114" rx="9" ry="5" fill="#FF9EAB" opacity="0.7"/>
+    <ellipse cx="102" cy="124" rx="28" ry="18" fill="#FFF3DC"/>
+    <ellipse cx="102" cy="112" rx="8.5" ry="6" fill="#3D2610"/>
+    <path d="M88 126 Q102 140 116 126" stroke="#3D2610" stroke-width="3" stroke-linecap="round"/>
+    <path d="M60 154 Q102 172 144 154" stroke="#4091CA" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="102" cy="168" r="8" fill="#FFD15C" stroke="#A66D24" stroke-width="2"/>
+  </g>
+
+  <!-- Cute Orange Cat (left) -->
+  <g transform="translate(132 198)">
+    <ellipse cx="76" cy="152" rx="46" ry="42" fill="#F8AD55" stroke="#B5651D" stroke-width="3"/>
+    <ellipse cx="76" cy="158" rx="26" ry="26" fill="#FFE6C2"/>
+    <path d="M36 86 L28 46 L64 68 Z" fill="#F8AD55" stroke="#B5651D" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M116 86 L124 46 L88 68 Z" fill="#F8AD55" stroke="#B5651D" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="76" cy="96" rx="44" ry="38" fill="#F8AD55" stroke="#B5651D" stroke-width="3"/>
+    <circle cx="60" cy="94" r="6.5" fill="#222222"/>
+    <circle cx="62" cy="92" r="2" fill="#FFFFFF"/>
+    <circle cx="92" cy="94" r="6.5" fill="#222222"/>
+    <circle cx="94" cy="92" r="2" fill="#FFFFFF"/>
+    <ellipse cx="46" cy="105" rx="7" ry="4.5" fill="#FF9EAB" opacity="0.7"/>
+    <ellipse cx="106" cy="105" rx="7" ry="4.5" fill="#FF9EAB" opacity="0.7"/>
+    <path d="M71 103 H81 L76 109 Z" fill="#E87A88"/>
+    <path d="M76 109 C72 115, 65 115, 63 111 M76 109 C80 115, 87 115, 89 111" stroke="#7A4414" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Cute Green & Blue Budgie Bird (right) -->
+  <g transform="translate(524 218)">
+    <!-- Perch branch -->
+    <path d="M-12 146 Q64 134 154 148" stroke="#9C6B3B" stroke-width="10" stroke-linecap="round"/>
+    <ellipse cx="132" cy="134" rx="14" ry="6" transform="rotate(-26 132 134)" fill="#8CC63F"/>
+    <!-- Tail -->
+    <path d="M72 144 L96 184 L80 186 L58 148 Z" fill="#4091CA" stroke="#164A9E" stroke-width="2.5"/>
+    <!-- Body -->
+    <ellipse cx="64" cy="104" rx="36" ry="44" fill="#79BCE5" stroke="#2C6EB5" stroke-width="3"/>
+    <!-- Green wings -->
+    <path d="M30 88 C22 112, 26 138, 44 144 C48 124, 46 102, 30 88 Z" fill="#8CC63F" stroke="#5E9424" stroke-width="2.5"/>
+    <path d="M98 88 C106 112, 102 138, 84 144 C80 124, 82 102, 98 88 Z" fill="#8CC63F" stroke="#5E9424" stroke-width="2.5"/>
+    <!-- Head -->
+    <circle cx="64" cy="54" r="30" fill="#9DD454" stroke="#5E9424" stroke-width="3"/>
+    <circle cx="52" cy="50" r="5.5" fill="#222222"/>
+    <circle cx="53.5" cy="48.5" r="2" fill="#FFFFFF"/>
+    <circle cx="76" cy="50" r="5.5" fill="#222222"/>
+    <circle cx="77.5" cy="48.5" r="2" fill="#FFFFFF"/>
+    <ellipse cx="42" cy="60" rx="6" ry="4" fill="#FF9EAB" opacity="0.7"/>
+    <ellipse cx="86" cy="60" rx="6" ry="4" fill="#FF9EAB" opacity="0.7"/>
+    <!-- Beak -->
+    <path d="M58 56 H70 L64 70 Z" fill="#F4A536" stroke="#A66212" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Floating hearts & paws celebrating happy pets -->
+  <path d="M382 78 C382 66, 398 62, 406 74 C414 62, 430 66, 430 78 C430 96, 406 110, 406 110 C406 110, 382 96, 382 78 Z" fill="#FF7B8C"/>
+  <path d="M234 140 C234 132, 244 130, 250 138 C256 130, 266 132, 266 140 C266 152, 250 162, 250 162 C250 162, 234 152, 234 140 Z" fill="#8CC63F"/>
+  <path d="M536 146 C536 138, 546 136, 552 144 C558 136, 568 138, 568 146 C568 158, 552 168, 552 168 C552 168, 536 158, 536 146 Z" fill="#4091CA"/>
+</svg>

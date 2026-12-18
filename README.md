@@ -335,8 +335,8 @@ Proje kökündeki `.vscode/mcp.json` dosyası hazırdır (gerçek anahtar içerm
 
 ### Adımlar
 ```bash
-git clone https://github.com/KULLANICI/koko-veteriner.git
-cd koko-veteriner
+git clone https://github.com/Ahmed-ALTURUK/WebProjectKokoClinic.git
+cd WebProjectKokoClinic
 dotnet ef database update --project src/Koko.Web
 dotnet run --project src/Koko.Web --launch-profile http
 ```

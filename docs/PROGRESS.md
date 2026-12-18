@@ -180,6 +180,17 @@
 - Verification (end of day): clean build OK (0 warnings, 0 errors), tests 61/61, fresh DB drop + recreate + seed + live smoke test PASSED.
 - Suggested commit message(s): `Güvenlik ve dil denetimi, 404/500 hata sayfaları ve final proje raporu (README)`
 
+### 2026-12-18 — Post-Day 10 UI Polish, Password Reset via SMTP & Final Screenshots
+- Done:
+  - Unified responsive sticky blue navbar (`Views/Shared/_Layout.cshtml`, `Views/Shared/_LoginPartial.cshtml`, `wwwroot/css/site.css`); removed redundant inner title banner; unified hero slide sizes (`Home/Index.cshtml`, `CatDoctor.png`).
+  - Added storybook pastel scroll-animated background (`Views/Shared/_BackgroundDecor.cshtml`, `wwwroot/js/site.js`, `wwwroot/css/site.css`) with bounded harmonic wave motion and RTL mirroring.
+  - Added cohesive cartoon illustrations for vets (`vet-1..3.jpg`), blog posts (`blog-1..3.jpg`), services (`service-*.jpg`, `service-grooming.svg`), and gallery (`gallery-1..6.svg`); updated `DbSeeder.cs` and `KokoVet` DB.
+  - UX improvements: added `+ Hayvan Ekle` link in `Views/Randevu/Al.cshtml`; grouped weekly vet availability by weekday in `Views/Veterinerler/Detay.cshtml`.
+  - Upgraded Admin (`_AdminLayout.cshtml`, `Admin/Dashboard/Index.cshtml`) and Veteriner (`_VeterinerLayout.cshtml`, `Veteriner/Dashboard/Index.cshtml`) panels with docked fixed sidebar, SVG icons, frosted topbar, KPI cards, and animated backdrop.
+  - Implemented full email-based password reset flow (`Services/IEpostaGonderici.cs`, `Services/SmtpEpostaGonderici.cs`, `Areas/Identity/Pages/Account/ForgotPassword*`, `ResetPassword*`, `Login.cshtml`, 20 synced keys in `SharedResource*.resx`, `tests/Koko.Tests/PasswordResetTests.cs`); verified live Gmail SMTP via `dotnet user-secrets` (no secrets committed).
+  - Student captured all 8 final screenshots in `docs/screenshots/01-anasayfa-tr.png` .. `08-vscode-mcp.png`.
+- Verification: `dotnet test Koko.sln -c Release` → **64/64 tests pass**, 0 build errors.
+
 ## Key locations
 - Business rules: `Models/Result.cs` (`Result`, `Result<T>`), `Services/KlinikOkumaService.cs`, `Services/IletisimService.cs`, `Services/FileUploadService.cs`, `Services/AdminDashboardService.cs`, `Services/ClinicAdminServices.cs`, `Services/VeterinerService.cs`, `Services/VeterinerMusaitlikService.cs`, `Services/IcerikYonetimService.cs`, `Services/EvcilHayvanService.cs`, `Services/AsiKaydiService.cs`, `Services/RandevuService.cs`, `Services/MuayeneNotuService.cs`, `Services/KisiselErisimAnahtariService.cs`, `Services/RaporService.cs`; entities/configs in `Models/Entities/` & `Data/Configurations/`; ER diagram in `docs/ER.md`
 - Auth/ownership: `Services/ICurrentUser.cs` + `HttpContextCurrentUser.cs`; `Authentication/KokoTokenAuthenticationHandler.cs` (`KokoToken`, `ApiAccess`, `McpAccess`); Identity in `src/Koko.Web/Program.cs`; custom localized Identity pages in `Areas/Identity/Pages/Account/` (`Register`, `Manage/Index`, `Manage/Tokens`); roles in `Models/Roles.cs`; seeding in `Data/Seed/DbSeeder.cs`
