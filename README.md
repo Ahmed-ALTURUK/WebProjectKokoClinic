@@ -201,7 +201,9 @@ erDiagram
 ![Anasayfa](docs/screenshots/01-anasayfa-tr.png)
 ![Anasayfa Arapça RTL](docs/screenshots/02-anasayfa-ar-rtl.png)
 ![Randevu Al](docs/screenshots/03-randevu-al.png)
+![Evcil Hayvan Detay](docs/screenshots/04-hayvan-detay.png)
 ![Veteriner Paneli](docs/screenshots/05-veteriner-panel.png)
+![Yönetici Paneli](docs/screenshots/06-admin-panel.png)
 ![Swagger UI](docs/screenshots/07-swagger-api.png)
 ![VS Code MCP](docs/screenshots/08-vscode-mcp.png)
 
